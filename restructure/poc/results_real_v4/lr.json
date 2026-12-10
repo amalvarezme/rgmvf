@@ -1,0 +1,11 @@
+{
+ "cimmyt-wheat-genomics-phenomics": {
+  "rgate10": 0.001
+ },
+ "forage-grasses-drought": {
+  "rgate10": 0.003
+ },
+ "wheat-breeding-multimodal": {
+  "rgate10": 0.003
+ }
+}

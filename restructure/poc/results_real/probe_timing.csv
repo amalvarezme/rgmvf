@@ -1,0 +1,16 @@
+dataset,seed,fold,regime,arm,epochs,seconds
+forage-grasses-drought,42,0,aug,concat,22,2.586796760559082
+forage-grasses-drought,42,0,aug,late_avg,23,4.753239631652832
+forage-grasses-drought,42,0,aug,hgb,100,7.409220933914185
+forage-grasses-drought,42,0,aug,tmc,37,7.219482898712158
+forage-grasses-drought,42,0,aug,qmf,51,5.9708428382873535
+forage-grasses-drought,42,0,aug,pdf,57,10.05925178527832
+forage-grasses-drought,42,0,aug,gate,33,6.036612033843994
+forage-grasses-drought,42,0,aug,mgcecdl,62,9.347262620925903
+forage-grasses-drought,42,0,aug,consensus_mreg,57,23.69758629798889
+forage-grasses-drought,42,0,aug,consensus_mreg_notyp,51,24.262251377105713
+forage-grasses-drought,42,0,aug,consensus_mreg_noagr,69,29.344598054885864
+forage-grasses-drought,42,0,aug,consensus_mreg_nodistill,44,23.452181577682495
+forage-grasses-drought,42,0,aug,consensus_typ_nores,51,25.947208881378174
+forage-grasses-drought,42,0,aug,consensus_mreg_gce,31,20.040234804153442
+forage-grasses-drought,42,0,aug,consensus_mreg_masked,37,24.046010494232178

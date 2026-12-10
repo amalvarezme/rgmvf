@@ -1,0 +1,50 @@
+{
+ "cimmyt-wheat-genomics-phenomics": {
+  "concat": 0.001,
+  "consensus_mreg": 0.001,
+  "consensus_mreg_gce": 0.001,
+  "consensus_mreg_masked": 0.001,
+  "consensus_mreg_noagr": 0.001,
+  "consensus_mreg_nodistill": 0.001,
+  "consensus_mreg_notyp": 0.001,
+  "consensus_typ_nores": 0.001,
+  "gate": 0.0003,
+  "late_avg": 0.001,
+  "mgcecdl": 0.003,
+  "pdf": 0.001,
+  "qmf": 0.0003,
+  "tmc": 0.003
+ },
+ "forage-grasses-drought": {
+  "concat": 0.001,
+  "consensus_mreg": 0.003,
+  "consensus_mreg_gce": 0.003,
+  "consensus_mreg_masked": 0.003,
+  "consensus_mreg_noagr": 0.003,
+  "consensus_mreg_nodistill": 0.003,
+  "consensus_mreg_notyp": 0.003,
+  "consensus_typ_nores": 0.003,
+  "gate": 0.003,
+  "late_avg": 0.003,
+  "mgcecdl": 0.003,
+  "pdf": 0.003,
+  "qmf": 0.003,
+  "tmc": 0.003
+ },
+ "wheat-breeding-multimodal": {
+  "concat": 0.003,
+  "consensus_mreg": 0.003,
+  "consensus_mreg_gce": 0.003,
+  "consensus_mreg_masked": 0.003,
+  "consensus_mreg_noagr": 0.003,
+  "consensus_mreg_nodistill": 0.003,
+  "consensus_mreg_notyp": 0.003,
+  "consensus_typ_nores": 0.003,
+  "gate": 0.003,
+  "late_avg": 0.003,
+  "mgcecdl": 0.003,
+  "pdf": 0.003,
+  "qmf": 0.003,
+  "tmc": 0.003
+ }
+}

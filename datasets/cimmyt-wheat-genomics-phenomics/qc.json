@@ -1,0 +1,353 @@
+{
+  "rows": 19379,
+  "columns": 69,
+  "missing": {
+    "section": 210,
+    "ms_early_BLUE": 319,
+    "ms_early_GREEN": 319,
+    "ms_early_RED": 319,
+    "ms_early_REDEDGE": 319,
+    "ms_early_NIR": 319,
+    "ms_early_NDVI": 319,
+    "ms_early_NDRE": 319,
+    "ms_early_GNDVI": 319,
+    "ms_mid_BLUE": 500,
+    "ms_mid_GREEN": 500,
+    "ms_mid_RED": 500,
+    "ms_mid_REDEDGE": 500,
+    "ms_mid_NIR": 500,
+    "ms_mid_NDVI": 500,
+    "ms_mid_NDRE": 500,
+    "ms_mid_GNDVI": 500,
+    "ms_late_BLUE": 850,
+    "ms_late_GREEN": 850,
+    "ms_late_RED": 850,
+    "ms_late_REDEDGE": 850,
+    "ms_late_NIR": 850,
+    "ms_late_NDVI": 850,
+    "ms_late_NDRE": 850,
+    "ms_late_GNDVI": 850,
+    "ct1": 210,
+    "ct2": 210,
+    "DTHD": 9689,
+    "DAYSMT": 9689,
+    "PH": 9689,
+    "PC1": 8,
+    "PC2": 8,
+    "PC3": 8,
+    "PC4": 8,
+    "PC5": 8,
+    "PC6": 8,
+    "PC7": 8,
+    "PC8": 8,
+    "PC9": 8,
+    "PC10": 8,
+    "PC11": 8,
+    "PC12": 8,
+    "PC13": 8,
+    "PC14": 8,
+    "PC15": 8,
+    "PC16": 8,
+    "PC17": 8,
+    "PC18": 8,
+    "PC19": 8,
+    "PC20": 8,
+    "PC21": 8,
+    "PC22": 8,
+    "PC23": 8,
+    "PC24": 8,
+    "PC25": 8,
+    "PC26": 8,
+    "PC27": 8,
+    "PC28": 8,
+    "PC29": 8,
+    "PC30": 8
+  },
+  "constant_columns": [],
+  "duplicates": 0,
+  "ranges": {
+    "gid": {
+      "min": 62526.0,
+      "max": 8249606.0
+    },
+    "rep": {
+      "min": 1.0,
+      "max": 2.0
+    },
+    "plot_no": {
+      "min": 101.0,
+      "max": 32360.0
+    },
+    "col": {
+      "min": 1.0,
+      "max": 270.0
+    },
+    "row": {
+      "min": 2.0,
+      "max": 43.0
+    },
+    "GRYLD": {
+      "min": 0.861,
+      "max": 10.192
+    },
+    "yield3": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "ms_early_BLUE": {
+      "min": 0.0155,
+      "max": 0.061
+    },
+    "ms_early_GREEN": {
+      "min": 0.0315,
+      "max": 0.119
+    },
+    "ms_early_RED": {
+      "min": 0.015,
+      "max": 0.059
+    },
+    "ms_early_REDEDGE": {
+      "min": 0.077,
+      "max": 0.206
+    },
+    "ms_early_NIR": {
+      "min": 0.2715,
+      "max": 0.693
+    },
+    "ms_early_NDVI": {
+      "min": 0.426,
+      "max": 0.929
+    },
+    "ms_early_NDRE": {
+      "min": 0.448,
+      "max": 0.697
+    },
+    "ms_early_GNDVI": {
+      "min": 0.323,
+      "max": 0.855
+    },
+    "ms_mid_BLUE": {
+      "min": 0.0165,
+      "max": 0.055
+    },
+    "ms_mid_GREEN": {
+      "min": 0.038,
+      "max": 0.12
+    },
+    "ms_mid_RED": {
+      "min": 0.021,
+      "max": 0.077
+    },
+    "ms_mid_REDEDGE": {
+      "min": 0.077,
+      "max": 0.237
+    },
+    "ms_mid_NIR": {
+      "min": 0.25,
+      "max": 0.682
+    },
+    "ms_mid_NDVI": {
+      "min": 0.604,
+      "max": 0.923
+    },
+    "ms_mid_NDRE": {
+      "min": 0.3555,
+      "max": 0.667
+    },
+    "ms_mid_GNDVI": {
+      "min": 0.5925,
+      "max": 0.841
+    },
+    "ms_late_BLUE": {
+      "min": 0.018,
+      "max": 0.059
+    },
+    "ms_late_GREEN": {
+      "min": 0.039,
+      "max": 0.121
+    },
+    "ms_late_RED": {
+      "min": 0.022,
+      "max": 0.121
+    },
+    "ms_late_REDEDGE": {
+      "min": 0.079,
+      "max": 0.212
+    },
+    "ms_late_NIR": {
+      "min": 0.2485,
+      "max": 0.506
+    },
+    "ms_late_NDVI": {
+      "min": 0.425,
+      "max": 0.899
+    },
+    "ms_late_NDRE": {
+      "min": 0.248,
+      "max": 0.645
+    },
+    "ms_late_GNDVI": {
+      "min": 0.478,
+      "max": 0.819
+    },
+    "ct1": {
+      "min": 28.0,
+      "max": 98.0
+    },
+    "ct2": {
+      "min": 25.0,
+      "max": 103.0
+    },
+    "DTHD": {
+      "min": 65.0,
+      "max": 98.0
+    },
+    "DAYSMT": {
+      "min": 106.0,
+      "max": 146.0
+    },
+    "PH": {
+      "min": 80.0,
+      "max": 115.0
+    },
+    "PC1": {
+      "min": -85.349174,
+      "max": 70.71947
+    },
+    "PC2": {
+      "min": -64.31074,
+      "max": 80.76091
+    },
+    "PC3": {
+      "min": -82.08891,
+      "max": 63.547825
+    },
+    "PC4": {
+      "min": -64.749435,
+      "max": 96.22435
+    },
+    "PC5": {
+      "min": -60.70808,
+      "max": 67.34932
+    },
+    "PC6": {
+      "min": -47.139576,
+      "max": 67.06271
+    },
+    "PC7": {
+      "min": -42.98405,
+      "max": 76.59111
+    },
+    "PC8": {
+      "min": -60.679855,
+      "max": 57.51957
+    },
+    "PC9": {
+      "min": -45.443546,
+      "max": 47.54173
+    },
+    "PC10": {
+      "min": -56.685547,
+      "max": 47.763775
+    },
+    "PC11": {
+      "min": -43.227413,
+      "max": 50.29587
+    },
+    "PC12": {
+      "min": -43.969776,
+      "max": 43.19035
+    },
+    "PC13": {
+      "min": -42.631077,
+      "max": 54.362186
+    },
+    "PC14": {
+      "min": -38.182243,
+      "max": 49.82941
+    },
+    "PC15": {
+      "min": -40.859493,
+      "max": 51.434765
+    },
+    "PC16": {
+      "min": -39.205853,
+      "max": 53.844074
+    },
+    "PC17": {
+      "min": -39.537346,
+      "max": 44.00808
+    },
+    "PC18": {
+      "min": -33.73789,
+      "max": 35.20977
+    },
+    "PC19": {
+      "min": -35.604095,
+      "max": 33.99077
+    },
+    "PC20": {
+      "min": -33.032387,
+      "max": 39.582844
+    },
+    "PC21": {
+      "min": -31.065786,
+      "max": 36.233482
+    },
+    "PC22": {
+      "min": -32.459686,
+      "max": 33.037933
+    },
+    "PC23": {
+      "min": -42.17796,
+      "max": 34.08921
+    },
+    "PC24": {
+      "min": -34.593094,
+      "max": 35.308136
+    },
+    "PC25": {
+      "min": -33.386837,
+      "max": 33.771137
+    },
+    "PC26": {
+      "min": -28.05333,
+      "max": 39.3159
+    },
+    "PC27": {
+      "min": -35.504322,
+      "max": 31.993895
+    },
+    "PC28": {
+      "min": -27.546024,
+      "max": 31.669273
+    },
+    "PC29": {
+      "min": -35.072662,
+      "max": 35.38808
+    },
+    "PC30": {
+      "min": -30.723078,
+      "max": 44.028484
+    }
+  },
+  "class_balance": {
+    "0": 6455,
+    "1": 6457,
+    "2": 6467
+  },
+  "groups": {
+    "count": 9017,
+    "min_size": 1,
+    "max_size": 646,
+    "single_class_groups": 5555
+  },
+  "status": "warn",
+  "reasons": [
+    "missing values in ['DAYSMT', 'DTHD', 'PC1', 'PC10', 'PC11', 'PC12', 'PC13', 'PC14', 'PC15', 'PC16', 'PC17', 'PC18', 'PC19', 'PC2', 'PC20', 'PC21', 'PC22', 'PC23', 'PC24', 'PC25', 'PC26', 'PC27', 'PC28', 'PC29', 'PC3', 'PC30', 'PC4', 'PC5', 'PC6', 'PC7', 'PC8', 'PC9', 'PH', 'ct1', 'ct2', 'ms_early_BLUE', 'ms_early_GNDVI', 'ms_early_GREEN', 'ms_early_NDRE', 'ms_early_NDVI', 'ms_early_NIR', 'ms_early_RED', 'ms_early_REDEDGE', 'ms_late_BLUE', 'ms_late_GNDVI', 'ms_late_GREEN', 'ms_late_NDRE', 'ms_late_NDVI', 'ms_late_NIR', 'ms_late_RED', 'ms_late_REDEDGE', 'ms_mid_BLUE', 'ms_mid_GNDVI', 'ms_mid_GREEN', 'ms_mid_NDRE', 'ms_mid_NDVI', 'ms_mid_NIR', 'ms_mid_RED', 'ms_mid_REDEDGE', 'section']"
+  ],
+  "file": "datasets/cimmyt-wheat-genomics-phenomics/prepared/cimmyt_yt.csv",
+  "sha256": "886be4e7e9afa806364d5ab434a07b84d05694826e5e7471b4a3935e48c737fd",
+  "checked": "2026-12-06",
+  "domain_checks": []
+}

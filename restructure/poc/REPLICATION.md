@@ -1,0 +1,16 @@
+# Baseline fidelity
+
+All baselines are reimplemented in `models.py` with the same per-view encoder (Linear 64, BatchNorm, ReLU, Linear 32, ReLU) and the same training harness for every model (`run.py`: AdamW, lr 3e-3, weight decay 1e-4, batch 128, early stopping on validation balanced accuracy, patience 15, at most 150 epochs). The shared encoder and optimizer are protocol choices, not method changes; the official codes use their own backbones and Adam with lr 1e-4 to 3e-4.
+
+On 2026-12-06 the method equations were audited against the official code, and the mismatches found were fixed. The fixes are pinned by tests in `tests/test_models.py`.
+
+| Method | Official code (commit) | Audit result | Fixed |
+|---|---|---|---|
+| TMC | github.com/Han-Zongbo/TMC (a3272b87; formerly hanmenghan/TMC) | softplus evidence, alpha = e + 1, reduced Dempster-Shafer combination folded left over views, digamma loss with annealed KL per view and combined, argmax prediction: all match | KL annealing over 10 epochs (TPAMI code) instead of 50 (ICLR code, which trains 500 fixed epochs), so early stopping cannot select a half-annealed model |
+| QMF | github.com/QingyangZhang/QMF (fe6c4c6), RGBD-scene-recognition variant | energy confidence logsumexp/10 weighting each view's logits, fused + per-view CE, ranking weight 0.1, sample paired with the next one, history updated after the ranking loss: match | the ranking loss now ranks the live (not detached) energy confidence instead of the max softmax probability; the history accumulates per-sample CE loss instead of 0/1 correctness; min-max normalization over the whole history; target sign(l1 - l2), margin added to the partner, MarginRankingLoss(margin 0) with target -sign, as in `rank_loss`. Guard: the ranking term is skipped while the history is empty (the official code divides 0 by 0 there) |
+| PDF | github.com/Yinan-Xia/PDF (864867426cde) | confidence predictor on detached features regressing the true-class probability; Mono = predicted confidence; Holo = sum of the other views' -log confidence over the total; Co-Belief = Mono + Holo; softmax over views; weighted logits: match | relative calibration is applied only to the final test predictions (training, validation and checkpoint selection run without it, as in `train_pdf.py` / `test_pdf.py`); it uses distribution uniformity DU = mean_k abs(p_k - 1/K) with k_m = min(1, DU_m (M-1) / sum of the other DU), not normalized entropy; the confidence loss is L1 per view summed over views, as in the code (the paper writes MSE) |
+| gate, mgcecdl | thesis chapter 9 | as `restructure/pilot/mg_aug.py`; mgcecdl uses GCE q = 0.605 and the thesis regularizer weights | latent correlation term L_corr omitted; temperature T = 1 |
+
+Per-view reliability scores used for detection: TMC 1 - K/S of each view's Dirichlet opinion (the paper's uncertainty; the code defines no score); QMF the energy confidence; PDF the fusion weight.
+
+Other invariants pinned by `tests/test_models.py`: log-probabilities normalize; fusion weights sum to 1; a vacuous Dirichlet opinion is neutral under the DS combination and belief plus uncertainty sum to 1; PDF calibration only down-weights; view Shapley values are efficient.

@@ -1,0 +1,154 @@
+{
+  "rows": 4989,
+  "columns": 35,
+  "missing": {
+    "CH": 305,
+    "LAI": 1007,
+    "HS_NDVI": 1830,
+    "HS_SAVI": 1830,
+    "HS_kNDVI": 1830,
+    "HS_NIRv": 1830,
+    "HS_PSRI": 1830,
+    "SPAD": 2532,
+    "yield_kg_ha": 1830,
+    "heads_per_016m2": 1830,
+    "lodging_level": 216
+  },
+  "constant_columns": [],
+  "duplicates": 0,
+  "ranges": {
+    "MS_NDVI": {
+      "min": 0.11603426519087483,
+      "max": 0.9361415799894018
+    },
+    "MS_SAVI": {
+      "min": 0.05111671891848864,
+      "max": 0.8116457212174755
+    },
+    "MS_kNDVI": {
+      "min": 0.01346313718483192,
+      "max": 0.7045916229237164
+    },
+    "MS_NIRv": {
+      "min": 0.013461465802449182,
+      "max": 0.6280273000091582
+    },
+    "MS_PSRI": {
+      "min": -0.1086322931951786,
+      "max": 0.16670687644558102
+    },
+    "CH": {
+      "min": 0.0,
+      "max": 1.3359999999999999
+    },
+    "CV_average": {
+      "min": 0.01,
+      "max": 12.0
+    },
+    "CV_lowest": {
+      "min": 0.01,
+      "max": 2.36
+    },
+    "FVC": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "LAI": {
+      "min": 0.0,
+      "max": 7.91
+    },
+    "W_tmean": {
+      "min": 2.8500000000000005,
+      "max": 22.63
+    },
+    "W_tmax": {
+      "min": 7.68,
+      "max": 28.00857142857143
+    },
+    "W_tmin": {
+      "min": -1.0085714285714285,
+      "max": 17.85
+    },
+    "W_precip": {
+      "min": 0.22,
+      "max": 73.06
+    },
+    "W_dewpoint": {
+      "min": -5.04,
+      "max": 16.90285714285714
+    },
+    "W_wind": {
+      "min": 1.48,
+      "max": 2.4614285714285713
+    },
+    "W_radiation": {
+      "min": 63083836.0,
+      "max": 137562020.0
+    },
+    "HS_NDVI": {
+      "min": 0.26778715697441036,
+      "max": 0.9696361077045254
+    },
+    "HS_SAVI": {
+      "min": 0.1665846026062215,
+      "max": 0.8222535943139838
+    },
+    "HS_kNDVI": {
+      "min": 0.06760675914998267,
+      "max": 0.7317387900209429
+    },
+    "HS_NIRv": {
+      "min": 0.05870912290817166,
+      "max": 0.6274660037217842
+    },
+    "HS_PSRI": {
+      "min": -0.08496895623451263,
+      "max": 0.16749924519420037
+    },
+    "SPAD": {
+      "min": 0.0,
+      "max": 73.9
+    },
+    "yield_kg_ha": {
+      "min": 0.0,
+      "max": 6733.5
+    },
+    "heads_per_016m2": {
+      "min": 0.0,
+      "max": 81.0
+    },
+    "weed_level": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "lodging_level": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "no_crop_flag": {
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "class_balance": {
+    "0": 1027,
+    "1": 317,
+    "2": 963,
+    "3": 2682
+  },
+  "groups": {
+    "count": 351,
+    "min_size": 9,
+    "max_size": 15,
+    "single_class_groups": 0
+  },
+  "status": "warn",
+  "reasons": [
+    "missing values in ['CH', 'HS_NDVI', 'HS_NIRv', 'HS_PSRI', 'HS_SAVI', 'HS_kNDVI', 'LAI', 'SPAD', 'heads_per_016m2', 'lodging_level', 'yield_kg_ha']",
+    "class imbalance above 3:1"
+  ],
+  "file": "datasets/wheat-breeding-multimodal/prepared/wbmd.csv",
+  "sha256": "52fd054474f1f8a7b5a1e80095433c99a8805cf7df4d63a74130e7256d82c50c",
+  "checked": "2026-12-06",
+  "domain_checks": []
+}
