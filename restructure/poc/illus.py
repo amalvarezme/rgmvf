@@ -24,9 +24,9 @@ import torch.nn.functional as F
 from joblib import Parallel, delayed
 from sklearn.metrics import balanced_accuracy_score
 
-from models import MODELS
+from models import MODELS, RGateConflict, RGateRelevance
 from real import DATASETS, conditions, fold_indices, inner_split, load_dataset, standardize
-from run import BATCH, MAX_EPOCHS, PATIENCE, WD
+from run import BATCH, MAX_EPOCHS, PATIENCE, WD, augment, augment_generic
 from toy import corrupt
 
 ARMS = ["rgate10", "late_avg", "gate", "tmc"]
@@ -59,17 +59,24 @@ def rgate10_terms(net, out, y) -> dict:
     return t
 
 
+def has_terms(net) -> bool:
+    """rgate10_terms reproduces RGate.loss followed by RGateConflict.loss, so it applies to every RGateConflict arm
+    (rgate9_vdrop, rgate10 and the E-A1 variants) except RGateRelevance, whose loss adds a Shapley term."""
+    return isinstance(net, RGateConflict) and not isinstance(net, RGateRelevance)
+
+
 def loss_terms(arm, net, out, y, epoch) -> dict:
-    if arm == "rgate10":
+    if has_terms(net):
         t = rgate10_terms(net, out, y)
         t["total"] = sum(t.values())
         return t
     return {"total": net.loss(out, y, epoch=epoch)}
 
 
-def train_logged(arm, views, K, Xtr, ytr, Xva, yva, seed, lr):
-    """run.train_torch for regime `clean`, plus a per-epoch history. The validation pass restores the global RNG
-    state, so the trained model is the one the campaign trained."""
+def train_logged(arm, views, K, Xtr, ytr, Xva, yva, seed, lr, regime="clean"):
+    """run.train_torch for regime `clean` or `aug` (the same batches, augmentation draws and early stopping), plus a
+    per-epoch history. The validation pass restores the global RNG state, so the trained model is the one
+    run.train_torch trains (tests/test_e_a1.py)."""
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed)
@@ -83,7 +90,13 @@ def train_logged(arm, views, K, Xtr, ytr, Xva, yva, seed, lr):
         acc, n = {}, 0
         for s in range(0, len(perm) - 8, BATCH):
             j = perm[s: s + BATCH]
-            xb, mask = Xt[j], torch.zeros(len(j), len(views), dtype=torch.bool)
+            if regime == "aug":
+                if getattr(net, "aug_kind", "gauss") == "generic":
+                    xb, mask = augment_generic(Xt[j], views, gen)
+                else:
+                    xb, mask = augment(Xt[j], views, gen, return_mask=True)
+            else:
+                xb, mask = Xt[j], torch.zeros(len(j), len(views), dtype=torch.bool)
             if getattr(net, "wants_mask", False):
                 net.aug_mask = mask
             terms = loss_terms(arm, net, net(xb), yt[j], ep)
@@ -91,7 +104,7 @@ def train_logged(arm, views, K, Xtr, ytr, Xva, yva, seed, lr):
             terms["total"].backward()
             opt.step()
             for k, v in terms.items():
-                acc[k] = acc.get(k, 0.0) + float(v) * len(j)
+                acc[k] = acc.get(k, 0.0) + float(v.detach()) * len(j)
             n += len(j)
         net.eval()
         rng = torch.get_rng_state()

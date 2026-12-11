@@ -1,0 +1,4007 @@
+[
+ {
+  "metric": "bacc",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 117.1704545454545,
+  "p": 5.065750652479537e-21,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "rgate10": 1.84375,
+   "gate": 2.84375,
+   "late_avg": 4.65625,
+   "qmf": 5.5625,
+   "consensus_mreg": 5.59375,
+   "tmc": 5.75,
+   "mgcecdl": 6.40625,
+   "pdf": 7.21875,
+   "concat": 7.375,
+   "hgb": 7.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 5.466840621004254,
+    "rank_diff": 5.53125,
+    "p_wilcoxon": 9.313225746154785e-10,
+    "p_holm": 7.450580596923828e-09,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 4.0370158575228015,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 5.122274160385132e-08,
+    "p_holm": 2.561137080192566e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 2.5375905542648702,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.0837108832783997,
+    "p_holm": 0.0837108832783997,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 6.79367901511583,
+    "rank_diff": 5.90625,
+    "p_wilcoxon": 4.397472366690636e-05,
+    "p_holm": 0.00011848658323287964,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 3.4048467642176687,
+    "rank_diff": 2.8125,
+    "p_wilcoxon": 3.259629011154175e-09,
+    "p_holm": 1.955777406692505e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 4.976305599110411,
+    "rank_diff": 4.5625,
+    "p_wilcoxon": 3.949552774429321e-05,
+    "p_holm": 0.00011848658323287964,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 5.917744117058259,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 4.656612873077393e-10,
+    "p_holm": 4.190951585769653e-09,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 4.227518833887918,
+    "rank_diff": 3.71875,
+    "p_wilcoxon": 9.639188647270203e-08,
+    "p_holm": 3.855675458908081e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 4.896765281568067,
+    "rank_diff": 3.90625,
+    "p_wilcoxon": 9.313225746154785e-10,
+    "p_holm": 7.450580596923828e-09,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 31.71818181818179,
+  "p": 0.00022273915594978576,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 2.25,
+   "gate": 2.875,
+   "late_avg": 3.5,
+   "hgb": 5.5,
+   "consensus_mreg": 5.5,
+   "tmc": 6.25,
+   "pdf": 6.5,
+   "qmf": 7.0,
+   "concat": 7.375,
+   "mgcecdl": 8.25
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 5.148538523515669,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.078125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 2.4220375874121602,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.078125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.3730599835408741,
+    "rank_diff": 0.625,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.1871396853173728,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.9453125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 1.0650202502965396,
+    "rank_diff": 1.25,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.1640625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 4.8041800758549265,
+    "rank_diff": 6.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 3.5168122067723724,
+    "rank_diff": 4.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 3.4747914818583485,
+    "rank_diff": 4.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 3.019594752929237,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 43.71818181818179,
+  "p": 1.5906040515160864e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 1.625,
+   "gate": 2.875,
+   "consensus_mreg": 3.25,
+   "qmf": 4.0,
+   "late_avg": 6.0,
+   "pdf": 6.875,
+   "hgb": 6.875,
+   "concat": 7.375,
+   "tmc": 7.75,
+   "mgcecdl": 8.375
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 4.922455330873602,
+    "rank_diff": 5.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 2.5682225799141847,
+    "rank_diff": 1.625,
+    "p_wilcoxon": 0.109375,
+    "p_holm": 0.328125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 3.2436731025190175,
+    "rank_diff": 1.25,
+    "p_wilcoxon": 0.546875,
+    "p_holm": 0.546875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 6.047759843272532,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 4.766250223239474,
+    "rank_diff": 4.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 7.448324864579587,
+    "rank_diff": 6.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 6.61891031358899,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 3.3466571336239035,
+    "rank_diff": 2.375,
+    "p_wilcoxon": 0.109375,
+    "p_holm": 0.328125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 7.216491991438306,
+    "rank_diff": 6.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 41.94545454545454,
+  "p": 3.3628657934826503e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 1.625,
+   "gate": 2.75,
+   "tmc": 4.625,
+   "qmf": 4.875,
+   "late_avg": 5.125,
+   "mgcecdl": 5.125,
+   "consensus_mreg": 6.125,
+   "concat": 7.625,
+   "pdf": 8.125,
+   "hgb": 9.0
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 5.83324379316694,
+    "rank_diff": 6.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 4.748406807417433,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 3.418140402609005,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 0.4609375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 8.012612713150126,
+    "rank_diff": 7.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 4.23761277429198,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 4.809580400254951,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 6.672555898243414,
+    "rank_diff": 6.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 4.072441929682055,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 5.107622360256824,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 47.23636363636365,
+  "p": 3.546163094773955e-07,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 1.875,
+   "gate": 2.875,
+   "mgcecdl": 3.875,
+   "late_avg": 4.0,
+   "tmc": 4.375,
+   "qmf": 6.375,
+   "concat": 7.125,
+   "pdf": 7.375,
+   "consensus_mreg": 7.5,
+   "hgb": 9.625
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 5.963124836460806,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 6.409396455347428,
+    "rank_diff": 5.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 3.115488728390585,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.25,
+    "p_holm": 0.5,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 12.92720381872329,
+    "rank_diff": 7.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 3.55050380904268,
+    "rank_diff": 2.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 2.8431370557521785,
+    "rank_diff": 2.0,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 0.640625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 6.862698049628261,
+    "rank_diff": 5.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 6.0161847903873635,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 4.243352021647902,
+    "rank_diff": 2.5,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 46.793181818181665,
+  "p": 4.2885538177985367e-07,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "rgate10": 4.0625,
+   "gate": 4.34375,
+   "qmf": 4.4375,
+   "tmc": 4.75,
+   "late_avg": 5.1875,
+   "consensus_mreg": 5.5625,
+   "pdf": 5.71875,
+   "mgcecdl": 6.0,
+   "hgb": 7.1875,
+   "concat": 7.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.05683315355330706,
+    "rank_diff": 3.6875,
+    "p_wilcoxon": 1.7331913113594055e-06,
+    "p_holm": 1.559872180223465e-05,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.003807360939681521,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.1437781504355371,
+    "p_holm": 0.4009168683551252,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.11837590508162975,
+    "rank_diff": 0.28125,
+    "p_wilcoxon": 0.4104635491967201,
+    "p_holm": 0.4104635491967201,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.0357152148741786,
+    "rank_diff": 3.125,
+    "p_wilcoxon": 0.00021386053413152695,
+    "p_holm": 0.0017108842730522156,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.006674243360757821,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.030921863857656717,
+    "p_holm": 0.1546093192882836,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.6227078206092119,
+    "rank_diff": 1.9375,
+    "p_wilcoxon": 0.015647762920707464,
+    "p_holm": 0.09388657752424479,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.02569240354001522,
+    "rank_diff": 1.65625,
+    "p_wilcoxon": 0.0007131760939955711,
+    "p_holm": 0.004992232657968998,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.30504966910928494,
+    "rank_diff": 0.375,
+    "p_wilcoxon": 0.13363895611837506,
+    "p_holm": 0.4009168683551252,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.05314188547432424,
+    "rank_diff": 0.6875,
+    "p_wilcoxon": 0.09838791796937585,
+    "p_holm": 0.3935516718775034,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 35.618181818181824,
+  "p": 4.633200028991686e-05,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "late_avg": 2.5,
+   "consensus_mreg": 3.125,
+   "pdf": 4.0,
+   "rgate10": 4.25,
+   "concat": 5.625,
+   "hgb": 5.75,
+   "tmc": 6.375,
+   "gate": 6.75,
+   "qmf": 6.875,
+   "mgcecdl": 9.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.08141884326934812,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.07359162211418152,
+    "rank_diff": -1.125,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.46875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.481901091337204,
+    "rank_diff": 2.5,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.1640625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.08519998133161244,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.10148825153708459,
+    "rank_diff": -1.75,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.46875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -2.082838111817837,
+    "rank_diff": 5.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.03057021796703338,
+    "rank_diff": -0.25,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -1.229326472580433,
+    "rank_diff": 2.625,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.0819829276204109,
+    "rank_diff": 2.125,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 64.47272727272724,
+  "p": 1.8268260438889608e-10,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 1.875,
+   "qmf": 2.25,
+   "consensus_mreg": 2.75,
+   "rgate10": 4.125,
+   "pdf": 4.625,
+   "late_avg": 5.625,
+   "concat": 6.75,
+   "tmc": 8.25,
+   "hgb": 8.75,
+   "mgcecdl": 10.0
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.04866746529936789,
+    "rank_diff": 2.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.008063927143812176,
+    "rank_diff": -1.375,
+    "p_wilcoxon": 0.109375,
+    "p_holm": 0.4375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.004937151670455928,
+    "rank_diff": -2.25,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.1808014546883229,
+    "rank_diff": 4.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.032701870054006564,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.649927096068859,
+    "rank_diff": 5.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.017455329895019522,
+    "rank_diff": 0.5,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 0.008330969959497468,
+    "rank_diff": -1.875,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.16173045724630353,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 42.57272727272726,
+  "p": 2.5818188002031647e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "tmc": 2.125,
+   "mgcecdl": 3.25,
+   "rgate10": 3.75,
+   "qmf": 3.75,
+   "gate": 4.75,
+   "hgb": 6.0,
+   "pdf": 7.0,
+   "late_avg": 7.25,
+   "consensus_mreg": 7.75,
+   "concat": 9.375
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.05790567636489871,
+    "rank_diff": 5.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.0342574480175972,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.004218918979167943,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 0.9375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.020174246953872918,
+    "rank_diff": 2.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.032602778077125555,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.013140427321195594,
+    "rank_diff": -0.5,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.9375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.033981766104698205,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 0.0022523027658462175,
+    "rank_diff": 0.0,
+    "p_wilcoxon": 0.3125,
+    "p_holm": 0.9375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.013271578848361928,
+    "rank_diff": -1.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 60.92727272727274,
+  "p": 8.881261379678954e-10,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "mgcecdl": 1.0,
+   "tmc": 2.25,
+   "gate": 4.0,
+   "rgate10": 4.125,
+   "qmf": 4.875,
+   "late_avg": 5.375,
+   "pdf": 7.25,
+   "hgb": 8.25,
+   "consensus_mreg": 8.625,
+   "concat": 9.25
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.039340629279613515,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.032168657481670415,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.007679238319396986,
+    "rank_diff": -0.125,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 0.7421875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.027085139186131063,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.1171875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.009486629962921184,
+    "rank_diff": 1.25,
+    "p_wilcoxon": 0.3125,
+    "p_holm": 0.625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.22879349812865257,
+    "rank_diff": -3.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.02076230019330977,
+    "rank_diff": 3.125,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.3125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.0014554765820503218,
+    "rank_diff": 0.75,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.017874264121055583,
+    "rank_diff": -1.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "pooled",
+  "blocks": 28,
+  "arms": 7,
+  "chi2": 76.01020408163265,
+  "p": 2.37734441592015e-14,
+  "cd": 1.7026059438402061,
+  "ranks": {
+   "rgate10": 1.1785714285714286,
+   "consensus_mreg": 2.9285714285714284,
+   "tmc": 4.428571428571429,
+   "gate": 4.642857142857143,
+   "pdf": 4.678571428571429,
+   "mgcecdl": 4.75,
+   "qmf": 5.392857142857143
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 21.47123067840634,
+    "rank_diff": 1.7499999999999998,
+    "p_wilcoxon": 4.2110681533813477e-05,
+    "p_holm": 4.2110681533813477e-05,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 33.8902300250568,
+    "rank_diff": 3.4642857142857144,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 34.764752703165456,
+    "rank_diff": 3.571428571428571,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 33.43406039045707,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 1.4901161193847656e-08,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 37.04897131180325,
+    "rank_diff": 4.214285714285714,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 33.041679333338166,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "clean",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 16.040816326530603,
+  "p": 0.01353655867169139,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "tmc": 3.857142857142857,
+   "gate": 4.0,
+   "mgcecdl": 4.428571428571429,
+   "qmf": 4.571428571428571,
+   "consensus_mreg": 5.0,
+   "pdf": 5.0
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 52.58791707893372,
+    "rank_diff": 3.857142857142857,
+    "p_wilcoxon": 0.03125,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 43.04561501222545,
+    "rank_diff": 2.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 48.527025061541885,
+    "rank_diff": 3.285714285714286,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 50.36151781859007,
+    "rank_diff": 3.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 50.65696074136349,
+    "rank_diff": 3.4285714285714284,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 47.46728229603177,
+    "rank_diff": 2.7142857142857144,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 28.775510204081627,
+  "p": 6.708542439132066e-05,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "consensus_mreg": 2.142857142857143,
+   "pdf": 4.0,
+   "gate": 4.428571428571429,
+   "tmc": 4.714285714285714,
+   "qmf": 5.285714285714286,
+   "mgcecdl": 6.285714285714286
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 5.6594051325515595,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.296875,
+    "p_holm": 0.296875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 28.67825772883328,
+    "rank_diff": 3.285714285714286,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 34.42964087102668,
+    "rank_diff": 5.142857142857142,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 26.754262893850747,
+    "rank_diff": 2.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 28.614193240684564,
+    "rank_diff": 4.142857142857142,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 27.91165699173814,
+    "rank_diff": 3.5714285714285716,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln20",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 25.959183673469397,
+  "p": 0.00022657420837111442,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "consensus_mreg": 2.142857142857143,
+   "mgcecdl": 4.428571428571429,
+   "gate": 4.571428571428571,
+   "tmc": 4.857142857142857,
+   "pdf": 5.0,
+   "qmf": 5.857142857142857
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 13.289105892830094,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 31.071634860901842,
+    "rank_diff": 3.4285714285714284,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 29.66603545746685,
+    "rank_diff": 3.285714285714286,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 27.277818484714942,
+    "rank_diff": 3.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 31.781359863391692,
+    "rank_diff": 4.7142857142857135,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 27.64014915961156,
+    "rank_diff": 3.714285714285714,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln40",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 24.551020408163254,
+  "p": 0.00041337420304495584,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.2857142857142858,
+   "consensus_mreg": 2.4285714285714284,
+   "mgcecdl": 3.857142857142857,
+   "tmc": 4.285714285714286,
+   "pdf": 4.714285714285714,
+   "gate": 5.571428571428571,
+   "qmf": 5.857142857142857
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 14.348494609309979,
+    "rank_diff": 1.1428571428571426,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 32.76541249826662,
+    "rank_diff": 4.285714285714286,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 26.436309422626408,
+    "rank_diff": 2.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 29.34264236467254,
+    "rank_diff": 3.428571428571429,
+    "p_wilcoxon": 0.03125,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 37.143371401773244,
+    "rank_diff": 4.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 29.147628885971177,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "forage-grasses-drought",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 132.92727272727257,
+  "p": 2.963008110166638e-24,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "rgate10": 2.53125,
+   "late_avg": 2.90625,
+   "gate": 3.46875,
+   "hgb": 4.96875,
+   "mgcecdl": 5.03125,
+   "qmf": 6.28125,
+   "concat": 6.625,
+   "tmc": 7.25,
+   "consensus_mreg": 7.34375,
+   "pdf": 8.59375
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 6.178357931935375,
+    "rank_diff": 4.09375,
+    "p_wilcoxon": 1.1781230568885803e-07,
+    "p_holm": 5.890615284442902e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 6.140328957105974,
+    "rank_diff": 4.8125,
+    "p_wilcoxon": 8.847564458847046e-09,
+    "p_holm": 5.3085386753082275e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 1.0205555240134312,
+    "rank_diff": 0.9375,
+    "p_wilcoxon": 0.33092476380988955,
+    "p_holm": 0.3801888758316636,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 2.9268660875163697,
+    "rank_diff": 2.4375,
+    "p_wilcoxon": 0.0007729628123342991,
+    "p_holm": 0.0030918512493371964,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.965358508102623,
+    "rank_diff": 0.375,
+    "p_wilcoxon": 0.1900944379158318,
+    "p_holm": 0.3801888758316636,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 2.8101526603822125,
+    "rank_diff": 2.5,
+    "p_wilcoxon": 0.0033791903406381607,
+    "p_holm": 0.010137571021914482,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 7.488142160889974,
+    "rank_diff": 6.0625,
+    "p_wilcoxon": 4.656612873077393e-10,
+    "p_holm": 4.190951585769653e-09,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 4.91641266690281,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 4.6566128730773926e-09,
+    "p_holm": 3.259629011154175e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 6.276716205972373,
+    "rank_diff": 4.71875,
+    "p_wilcoxon": 2.3283064365386963e-09,
+    "p_holm": 1.862645149230957e-08,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 36.19090909090909,
+  "p": 3.6670072354742945e-05,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 2.375,
+   "rgate10": 3.25,
+   "hgb": 4.125,
+   "mgcecdl": 4.375,
+   "late_avg": 4.75,
+   "concat": 4.875,
+   "qmf": 7.125,
+   "consensus_mreg": 7.75,
+   "tmc": 7.75,
+   "pdf": 8.625
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 2.5157774539156033,
+    "rank_diff": 1.625,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.9765625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 5.963020965241192,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -2.2843227622231086,
+    "rank_diff": -0.875,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.22133891156854402,
+    "rank_diff": 0.875,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 1.654674475684164,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.3125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.5572683826742213,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.84375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 7.292712806336489,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 5.3108500457050685,
+    "rank_diff": 3.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 6.516127099804904,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.140625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 42.10909090909087,
+  "p": 3.139026318450352e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "late_avg": 1.75,
+   "rgate10": 2.625,
+   "hgb": 3.875,
+   "gate": 4.0,
+   "qmf": 5.875,
+   "concat": 6.75,
+   "mgcecdl": 6.75,
+   "consensus_mreg": 6.75,
+   "tmc": 7.875,
+   "pdf": 8.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 7.607352344920151,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 6.856500050045205,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.078125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 2.758258995428789,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 2.7644790366144143,
+    "rank_diff": 1.25,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.5859375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.2794416301867946,
+    "rank_diff": -0.875,
+    "p_wilcoxon": 0.84375,
+    "p_holm": 0.84375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 6.147695219351866,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 8.725619854480453,
+    "rank_diff": 6.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 5.436596369005766,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.078125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 8.144957579067906,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 36.76363636363635,
+  "p": 2.9000684238441287e-05,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 2.0,
+   "late_avg": 2.75,
+   "gate": 4.25,
+   "hgb": 4.5,
+   "mgcecdl": 5.25,
+   "qmf": 6.0,
+   "consensus_mreg": 6.875,
+   "tmc": 7.125,
+   "concat": 7.375,
+   "pdf": 8.875
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 7.79746004109438,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 5.6593133988087985,
+    "rank_diff": 4.875,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 2.8548792204274873,
+    "rank_diff": 2.25,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.390625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 3.129058381538961,
+    "rank_diff": 2.5,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.1640625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 1.212297565643798,
+    "rank_diff": 0.75,
+    "p_wilcoxon": 0.25,
+    "p_holm": 0.390625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 3.691287213667656,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 8.018510250463748,
+    "rank_diff": 6.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 4.72678400007622,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 5.944043936850088,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 43.69090909090909,
+  "p": 1.6090956029405315e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 2.25,
+   "late_avg": 2.375,
+   "gate": 3.25,
+   "mgcecdl": 3.75,
+   "qmf": 6.125,
+   "tmc": 6.25,
+   "hgb": 7.375,
+   "concat": 7.5,
+   "consensus_mreg": 8.0,
+   "pdf": 8.125
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 6.792841887811365,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 6.082481414328701,
+    "rank_diff": 5.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.7534066424205568,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.84375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 5.592588020343561,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.7150203608957355,
+    "rank_diff": 0.125,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.8443598258351077,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 5.915725732279207,
+    "rank_diff": 5.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 4.191420252824185,
+    "rank_diff": 3.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 4.501736208166594,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 62.311363636363694,
+  "p": 4.796325757509345e-10,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "late_avg": 3.46875,
+   "rgate10": 3.5625,
+   "gate": 4.78125,
+   "qmf": 4.9375,
+   "hgb": 5.28125,
+   "consensus_mreg": 5.625,
+   "pdf": 6.125,
+   "concat": 6.15625,
+   "mgcecdl": 7.53125,
+   "tmc": 7.53125
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.11260137401521203,
+    "rank_diff": 2.59375,
+    "p_wilcoxon": 9.054644033312798e-05,
+    "p_holm": 0.0008149179629981518,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.05025641288608311,
+    "rank_diff": 2.0625,
+    "p_wilcoxon": 0.004710245877504349,
+    "p_holm": 0.023551229387521744,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.017589973025023922,
+    "rank_diff": 1.21875,
+    "p_wilcoxon": 0.030921863857656717,
+    "p_holm": 0.09276559157297015,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.11830407341714654,
+    "rank_diff": 1.71875,
+    "p_wilcoxon": 0.08720785705372691,
+    "p_holm": 0.17441571410745382,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.013610589802265156,
+    "rank_diff": -0.09375,
+    "p_wilcoxon": 0.8464598199352622,
+    "p_holm": 0.8464598199352622,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.6640920606255531,
+    "rank_diff": 3.96875,
+    "p_wilcoxon": 9.998539462685585e-05,
+    "p_holm": 0.0008149179629981518,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.076752617508173,
+    "rank_diff": 2.5625,
+    "p_wilcoxon": 0.0025649620220065117,
+    "p_holm": 0.017954734154045582,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.4057669852674007,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.003615216352045536,
+    "p_holm": 0.021691298112273216,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.15374876707792284,
+    "rank_diff": 3.96875,
+    "p_wilcoxon": 0.018431528005748987,
+    "p_holm": 0.07372611202299595,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 21.4909090909091,
+  "p": 0.010640323089793386,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "tmc": 3.75,
+   "rgate10": 3.875,
+   "consensus_mreg": 4.25,
+   "gate": 5.25,
+   "pdf": 5.375,
+   "late_avg": 5.375,
+   "hgb": 5.5,
+   "concat": 5.5,
+   "qmf": 6.625,
+   "mgcecdl": 9.5
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.17892933249473564,
+    "rank_diff": 1.625,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.06768837496638297,
+    "rank_diff": 0.375,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.014634717702865535,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.7141865875154485,
+    "rank_diff": 1.625,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.07718050688505168,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -1.1046338899433612,
+    "rank_diff": 5.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.17431250423192984,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -1.5969388341903685,
+    "rank_diff": 2.75,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.4375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 1.020801265388727,
+    "rank_diff": -0.125,
+    "p_wilcoxon": 0.25,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 40.581818181818164,
+  "p": 5.9590502012421035e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "late_avg": 2.625,
+   "rgate10": 3.125,
+   "qmf": 3.625,
+   "consensus_mreg": 4.25,
+   "gate": 4.875,
+   "pdf": 5.5,
+   "concat": 6.75,
+   "hgb": 7.0,
+   "tmc": 7.25,
+   "mgcecdl": 10.0
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.14566614389419558,
+    "rank_diff": 3.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.0026262769103050296,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.04798640027642248,
+    "rank_diff": 1.75,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.234375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.1909241252340289,
+    "rank_diff": 3.875,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.007636333107948326,
+    "rank_diff": -0.5,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -1.367549108415842,
+    "rank_diff": 6.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.01099972456693648,
+    "rank_diff": 2.375,
+    "p_wilcoxon": 0.25,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 0.008890851736068725,
+    "rank_diff": 0.5,
+    "p_wilcoxon": 0.4609375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.08545753642916679,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.9765625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 40.41818181818178,
+  "p": 6.381049522664091e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "late_avg": 2.625,
+   "rgate10": 3.25,
+   "hgb": 3.625,
+   "qmf": 3.75,
+   "gate": 5.0,
+   "consensus_mreg": 5.75,
+   "concat": 6.5,
+   "pdf": 6.625,
+   "mgcecdl": 8.625,
+   "tmc": 9.25
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.08213309049606325,
+    "rank_diff": 3.25,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.234375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.05194695830345156,
+    "rank_diff": 2.5,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.390625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.014326943755149854,
+    "rank_diff": 1.75,
+    "p_wilcoxon": 0.25,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.027894086888656036,
+    "rank_diff": 0.375,
+    "p_wilcoxon": 0.84375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.007792570888996098,
+    "rank_diff": -0.625,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.3581792601943017,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.05741830259561538,
+    "rank_diff": 3.375,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.1640625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.0012953692674636946,
+    "rank_diff": 0.5,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.15097903698682785,
+    "rank_diff": 6.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 44.69999999999999,
+  "p": 1.0483364354015638e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "mgcecdl": 2.0,
+   "late_avg": 3.25,
+   "gate": 4.0,
+   "rgate10": 4.0,
+   "hgb": 5.0,
+   "qmf": 5.75,
+   "concat": 5.875,
+   "pdf": 7.0,
+   "consensus_mreg": 8.25,
+   "tmc": 9.875
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.043676929175853724,
+    "rank_diff": 1.875,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.3125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.08401659518480296,
+    "rank_diff": 4.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.006588169634342195,
+    "rank_diff": 0.0,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.02215208172417743,
+    "rank_diff": 1.0,
+    "p_wilcoxon": 0.546875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.007309243679046631,
+    "rank_diff": -0.75,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.1739940160512924,
+    "rank_diff": -2.0,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.1953125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.06427993863821027,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.033724589347839326,
+    "rank_diff": 1.75,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.140625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.16936962366104122,
+    "rank_diff": 5.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "pooled",
+  "blocks": 28,
+  "arms": 7,
+  "chi2": 51.33673469387759,
+  "p": 2.534794659187345e-09,
+  "cd": 1.7026059438402061,
+  "ranks": {
+   "rgate10": 1.6071428571428572,
+   "tmc": 3.8214285714285716,
+   "gate": 3.857142857142857,
+   "consensus_mreg": 4.214285714285714,
+   "mgcecdl": 4.357142857142857,
+   "pdf": 4.678571428571429,
+   "qmf": 5.464285714285714
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 18.182004040506296,
+    "rank_diff": 2.607142857142857,
+    "p_wilcoxon": 2.2351741790771484e-08,
+    "p_holm": 8.940696716308594e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 21.12251655804777,
+    "rank_diff": 2.25,
+    "p_wilcoxon": 4.830211400985718e-05,
+    "p_holm": 4.830211400985718e-05,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 23.376964971274624,
+    "rank_diff": 2.7499999999999996,
+    "p_wilcoxon": 1.043081283569336e-07,
+    "p_holm": 3.129243850708008e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 25.709466256390026,
+    "rank_diff": 3.0714285714285716,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 32.9890966376987,
+    "rank_diff": 3.857142857142857,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 22.873024650975548,
+    "rank_diff": 2.2142857142857144,
+    "p_wilcoxon": 3.330409526824951e-06,
+    "p_holm": 6.660819053649902e-06,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "clean",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 16.530612244897952,
+  "p": 0.011172296993004432,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "consensus_mreg": 3.857142857142857,
+   "mgcecdl": 4.0,
+   "gate": 4.142857142857143,
+   "tmc": 4.714285714285714,
+   "pdf": 5.0,
+   "qmf": 5.142857142857143
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 32.72628767755202,
+    "rank_diff": 2.7142857142857144,
+    "p_wilcoxon": 0.046875,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 24.759278135880315,
+    "rank_diff": 3.0000000000000004,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 30.347812257131846,
+    "rank_diff": 2.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 39.44259818605581,
+    "rank_diff": 3.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 41.41038136282153,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 43.75397006889419,
+    "rank_diff": 3.5714285714285716,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 14.265306122448976,
+  "p": 0.02680894796595528,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.7142857142857142,
+   "tmc": 3.4285714285714284,
+   "gate": 3.5714285714285716,
+   "consensus_mreg": 4.0,
+   "pdf": 4.857142857142857,
+   "mgcecdl": 5.0,
+   "qmf": 5.428571428571429
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 12.903368531941254,
+    "rank_diff": 2.2857142857142856,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 17.34199407771934,
+    "rank_diff": 1.8571428571428574,
+    "p_wilcoxon": 0.375,
+    "p_holm": 0.375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 23.880250690918533,
+    "rank_diff": 3.2857142857142856,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 20.93960239779297,
+    "rank_diff": 3.1428571428571423,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 25.21675061048602,
+    "rank_diff": 3.7142857142857144,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 17.305650181785126,
+    "rank_diff": 1.7142857142857142,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln20",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 15.551020408163254,
+  "p": 0.01637784530589439,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.5714285714285714,
+   "tmc": 3.4285714285714284,
+   "gate": 3.5714285714285716,
+   "pdf": 4.428571428571429,
+   "consensus_mreg": 4.571428571428571,
+   "mgcecdl": 4.714285714285714,
+   "qmf": 5.714285714285714
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 13.310609400511868,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 20.140606272321993,
+    "rank_diff": 2.0,
+    "p_wilcoxon": 0.109375,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 21.960346634256524,
+    "rank_diff": 3.1428571428571432,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 20.787188363986882,
+    "rank_diff": 2.8571428571428577,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 31.476913338397168,
+    "rank_diff": 4.142857142857143,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 15.02872143399951,
+    "rank_diff": 1.857142857142857,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln40",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 10.530612244897952,
+  "p": 0.10401268515925338,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 2.0,
+   "mgcecdl": 3.7142857142857144,
+   "tmc": 3.7142857142857144,
+   "gate": 4.142857142857143,
+   "pdf": 4.428571428571429,
+   "consensus_mreg": 4.428571428571429,
+   "qmf": 5.571428571428571
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 13.787750552020052,
+    "rank_diff": 2.428571428571429,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 22.248187746269444,
+    "rank_diff": 2.1428571428571432,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.234375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 17.3194503027916,
+    "rank_diff": 1.7142857142857144,
+    "p_wilcoxon": 0.21875,
+    "p_holm": 0.234375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 21.668476077724446,
+    "rank_diff": 2.428571428571429,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 33.852341239090066,
+    "rank_diff": 3.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 15.403756919223394,
+    "rank_diff": 1.7142857142857144,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.234375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "wheat-breeding-multimodal",
+  "held_out": false,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 82.85454545454536,
+  "p": 4.370761436966881e-14,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "gate": 3.34375,
+   "rgate10": 3.375,
+   "late_avg": 4.25,
+   "consensus_mreg": 4.59375,
+   "pdf": 5.25,
+   "tmc": 5.3125,
+   "qmf": 6.84375,
+   "mgcecdl": 7.15625,
+   "concat": 7.3125,
+   "hgb": 7.5625
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 2.1755189659106597,
+    "rank_diff": 3.9375,
+    "p_wilcoxon": 6.51925802230835e-09,
+    "p_holm": 5.8673322200775146e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.7552751488402336,
+    "rank_diff": 1.21875,
+    "p_wilcoxon": 0.007333340588957071,
+    "p_holm": 0.022000021766871214,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.23988880431578008,
+    "rank_diff": -0.03125,
+    "p_wilcoxon": 0.8609301364049315,
+    "p_holm": 0.8609301364049315,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 2.52089773238315,
+    "rank_diff": 4.1875,
+    "p_wilcoxon": 3.175297752022743e-05,
+    "p_holm": 0.00022227084264159203,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.5030373990653796,
+    "rank_diff": 0.875,
+    "p_wilcoxon": 0.03758717514574528,
+    "p_holm": 0.07517435029149055,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 1.8837432742299205,
+    "rank_diff": 3.78125,
+    "p_wilcoxon": 4.397472366690636e-05,
+    "p_holm": 0.00026384834200143814,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 0.9248419147173381,
+    "rank_diff": 1.875,
+    "p_wilcoxon": 0.0029474091716110706,
+    "p_holm": 0.014737045858055353,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 1.5572353510380996,
+    "rank_diff": 3.46875,
+    "p_wilcoxon": 4.021450877189636e-06,
+    "p_holm": 3.217160701751709e-05,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.5424309080018979,
+    "rank_diff": 1.9375,
+    "p_wilcoxon": 0.0041310470551252365,
+    "p_holm": 0.016524188220500946,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 12.736363636363649,
+  "p": 0.1749028568348974,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 2.875,
+   "late_avg": 4.25,
+   "hgb": 4.625,
+   "tmc": 5.125,
+   "gate": 5.875,
+   "concat": 5.875,
+   "consensus_mreg": 6.25,
+   "mgcecdl": 6.625,
+   "qmf": 6.75,
+   "pdf": 6.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 1.32214622170007,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.2109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 2.292881777793145,
+    "rank_diff": 3.375,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.2109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 1.507018881502355,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.2109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.06929283825138821,
+    "rank_diff": 1.75,
+    "p_wilcoxon": 1.0,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 1.0927709905170904,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.2109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 1.7298161035105046,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.21875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 2.623261722517765,
+    "rank_diff": 3.875,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.2109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 3.0700478165097493,
+    "rank_diff": 3.875,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.21875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.6209929325871695,
+    "rank_diff": 2.25,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.765625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 39.89999999999998,
+  "p": 7.922139459808862e-06,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 2.625,
+   "rgate10": 2.75,
+   "late_avg": 2.875,
+   "pdf": 4.625,
+   "consensus_mreg": 4.625,
+   "tmc": 6.75,
+   "qmf": 7.25,
+   "hgb": 7.25,
+   "mgcecdl": 8.125,
+   "concat": 8.125
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 3.0122248876264477,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.7483655333713379,
+    "rank_diff": 1.875,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.21875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 0.2127346068322451,
+    "rank_diff": -0.125,
+    "p_wilcoxon": 1.0,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 2.3329472461931946,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.2286918348614435,
+    "rank_diff": 0.125,
+    "p_wilcoxon": 0.84375,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 2.9139572441966175,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.078125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 0.8984330909024996,
+    "rank_diff": 1.875,
+    "p_wilcoxon": 0.0546875,
+    "p_holm": 0.21875,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 1.591926999873417,
+    "rank_diff": 4.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 1.2330239121132678,
+    "rank_diff": 4.0,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 36.627272727272725,
+  "p": 3.066908275272742e-05,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 2.5,
+   "rgate10": 3.0,
+   "consensus_mreg": 3.625,
+   "pdf": 4.5,
+   "late_avg": 4.5,
+   "tmc": 5.875,
+   "qmf": 7.125,
+   "concat": 7.625,
+   "mgcecdl": 7.875,
+   "hgb": 8.375
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 2.455394159006021,
+    "rank_diff": 4.625,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 0.14705639181072083,
+    "rank_diff": 0.625,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.2093991100582313,
+    "rank_diff": -0.5,
+    "p_wilcoxon": 0.25,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 2.8022100174184885,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.5149819716244277,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.1953125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 2.259283285890782,
+    "rank_diff": 4.875,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.1953125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 0.23439119360051386,
+    "rank_diff": 1.5,
+    "p_wilcoxon": 0.3125,
+    "p_holm": 0.78125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 1.2365166627180937,
+    "rank_diff": 4.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.6225007291493299,
+    "rank_diff": 2.875,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.140625,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "bacc",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 37.118181818181824,
+  "p": 2.5070432267183293e-05,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 2.375,
+   "tmc": 3.5,
+   "consensus_mreg": 3.875,
+   "rgate10": 4.875,
+   "pdf": 5.125,
+   "late_avg": 5.375,
+   "mgcecdl": 6.0,
+   "qmf": 6.25,
+   "concat": 7.625,
+   "hgb": 10.0
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 1.9123105953101005,
+    "rank_diff": 2.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.16720310761426926,
+    "rank_diff": -1.0,
+    "p_wilcoxon": 0.546875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.5507991610132486,
+    "rank_diff": -2.5,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 4.879140827669528,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": 0.17570479925855675,
+    "rank_diff": 0.5,
+    "p_wilcoxon": 0.7421875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.6319164633217778,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.546875,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.05671834815142596,
+    "rank_diff": 0.25,
+    "p_wilcoxon": 0.9453125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 0.33044992505113857,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.3067939418421757,
+    "rank_diff": -1.375,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "pooled",
+  "blocks": 32,
+  "arms": 10,
+  "chi2": 107.49545454545455,
+  "p": 4.752704818748308e-19,
+  "cd": 2.3948714300911162,
+  "ranks": {
+   "rgate10": 2.53125,
+   "late_avg": 3.0625,
+   "gate": 3.59375,
+   "hgb": 5.34375,
+   "concat": 5.4375,
+   "pdf": 6.25,
+   "consensus_mreg": 6.9375,
+   "tmc": 7.0,
+   "qmf": 7.1875,
+   "mgcecdl": 7.65625
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.01626402430236342,
+    "rank_diff": 2.90625,
+    "p_wilcoxon": 5.433475598692894e-05,
+    "p_holm": 0.0002716737799346447,
+    "beyond_cd": true
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.10473660364747049,
+    "rank_diff": 4.40625,
+    "p_wilcoxon": 6.51925802230835e-09,
+    "p_holm": 4.563480615615845e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.15428286284208298,
+    "rank_diff": 1.0625,
+    "p_wilcoxon": 0.019448095466941595,
+    "p_holm": 0.022000021766871214,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.0597114864003767,
+    "rank_diff": 2.8125,
+    "p_wilcoxon": 0.007333340588957071,
+    "p_holm": 0.022000021766871214,
+    "beyond_cd": true
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.018265215009450924,
+    "rank_diff": 0.53125,
+    "p_wilcoxon": 0.003615216352045536,
+    "p_holm": 0.014460865408182144,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.4899111571907997,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 2.312939614057541e-06,
+    "p_holm": 1.3877637684345245e-05,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.05769231379032136,
+    "rank_diff": 3.71875,
+    "p_wilcoxon": 4.6566128730773926e-09,
+    "p_holm": 4.190951585769653e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.32866279050707814,
+    "rank_diff": 4.65625,
+    "p_wilcoxon": 4.6566128730773926e-09,
+    "p_holm": 4.190951585769653e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.033168630003929125,
+    "rank_diff": 4.46875,
+    "p_wilcoxon": 0.007333340588957071,
+    "p_holm": 0.022000021766871214,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "clean",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 27.599999999999966,
+  "p": 0.0011122238446943371,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "rgate10": 2.875,
+   "late_avg": 4.0,
+   "hgb": 4.25,
+   "tmc": 4.75,
+   "pdf": 5.25,
+   "concat": 5.25,
+   "consensus_mreg": 5.875,
+   "gate": 6.375,
+   "qmf": 6.625,
+   "mgcecdl": 9.75
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": 0.01739643126726151,
+    "rank_diff": 2.375,
+    "p_wilcoxon": 0.546875,
+    "p_holm": 0.75,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.28090510934591295,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.140625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.6082672384381294,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": 0.3231916170476453,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.3125,
+    "p_holm": 0.75,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.05970852166414263,
+    "rank_diff": 1.125,
+    "p_wilcoxon": 0.0390625,
+    "p_holm": 0.15625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -1.5153297924995421,
+    "rank_diff": 6.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.10254346281290054,
+    "rank_diff": 2.375,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.109375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -1.1694302782416344,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.140625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 0.28472777038812636,
+    "rank_diff": 1.875,
+    "p_wilcoxon": 0.25,
+    "p_holm": 0.75,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 52.74545454545455,
+  "p": 3.2663409197575405e-08,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "gate": 1.875,
+   "late_avg": 2.375,
+   "rgate10": 2.75,
+   "qmf": 5.0,
+   "consensus_mreg": 5.625,
+   "hgb": 6.25,
+   "pdf": 6.5,
+   "concat": 6.5,
+   "tmc": 8.125,
+   "mgcecdl": 10.0
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.038740108013153085,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.028843591511249544,
+    "rank_diff": 2.875,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.001455806791782352,
+    "rank_diff": -0.875,
+    "p_wilcoxon": 0.640625,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.03515100646896596,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.0027656942605972235,
+    "rank_diff": -0.375,
+    "p_wilcoxon": 1.0,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.38129282355308536,
+    "rank_diff": 7.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.03254684090614317,
+    "rank_diff": 3.75,
+    "p_wilcoxon": 0.0234375,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.023081524074077597,
+    "rank_diff": 2.25,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.053751337826251966,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln20",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 58.5,
+  "p": 2.60568547959695e-09,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "late_avg": 2.125,
+   "rgate10": 2.125,
+   "gate": 2.375,
+   "hgb": 5.0,
+   "concat": 5.0,
+   "pdf": 5.5,
+   "qmf": 7.25,
+   "consensus_mreg": 7.375,
+   "tmc": 8.375,
+   "mgcecdl": 9.875
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.02610342442989351,
+    "rank_diff": 2.875,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.053875205218791966,
+    "rank_diff": 5.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.001164354085922234,
+    "rank_diff": 0.25,
+    "p_wilcoxon": 1.0,
+    "p_holm": 1.0,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.02666833969715364,
+    "rank_diff": 2.875,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.003782002031803136,
+    "rank_diff": 0.0,
+    "p_wilcoxon": 0.3828125,
+    "p_holm": 0.765625,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": -0.10162656158208848,
+    "rank_diff": 7.75,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.05022227615118026,
+    "rank_diff": 3.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.054772386848926546,
+    "rank_diff": 5.125,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.05699691772460938,
+    "rank_diff": 6.25,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "nll",
+  "regime": "aug_ln40",
+  "blocks": 8,
+  "arms": 10,
+  "chi2": 64.30909090909091,
+  "p": 1.9655891778981395e-10,
+  "cd": 4.7897428601822325,
+  "ranks": {
+   "mgcecdl": 1.0,
+   "rgate10": 2.375,
+   "late_avg": 3.75,
+   "gate": 3.75,
+   "concat": 5.0,
+   "hgb": 5.875,
+   "tmc": 6.75,
+   "pdf": 7.75,
+   "consensus_mreg": 8.875,
+   "qmf": 9.875
+  },
+  "posthoc": [
+   {
+    "arm": "concat",
+    "mean_diff": -0.017608996033668597,
+    "rank_diff": 2.625,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": -0.05532250851392749,
+    "rank_diff": 6.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": -0.006244052052497895,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.1484375,
+    "p_holm": 0.1484375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "hgb",
+    "mean_diff": -0.02252632528001898,
+    "rank_diff": 3.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "late_avg",
+    "mean_diff": -0.006804642081260706,
+    "rank_diff": 1.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 0.03860454887151715,
+    "rank_diff": -1.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": -0.04545667529106147,
+    "rank_diff": 5.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": -0.0673669728636742,
+    "rank_diff": 7.5,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": -0.04130499482154852,
+    "rank_diff": 4.375,
+    "p_wilcoxon": 0.0078125,
+    "p_holm": 0.0703125,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "pooled",
+  "blocks": 28,
+  "arms": 7,
+  "chi2": 67.71428571428567,
+  "p": 1.202099875356635e-12,
+  "cd": 1.7026059438402061,
+  "ranks": {
+   "rgate10": 1.1785714285714286,
+   "consensus_mreg": 3.8214285714285716,
+   "mgcecdl": 4.0,
+   "gate": 4.214285714285714,
+   "tmc": 4.464285714285714,
+   "pdf": 4.75,
+   "qmf": 5.571428571428571
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 24.8476810256147,
+    "rank_diff": 2.6428571428571432,
+    "p_wilcoxon": 2.4586915969848633e-07,
+    "p_holm": 2.4586915969848633e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 27.209599829511152,
+    "rank_diff": 3.0357142857142856,
+    "p_wilcoxon": 1.043081283569336e-07,
+    "p_holm": 2.086162567138672e-07,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 22.883004566145956,
+    "rank_diff": 2.821428571428571,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 31.92222118258301,
+    "rank_diff": 3.571428571428571,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 41.05887162008561,
+    "rank_diff": 4.392857142857142,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 26.714198015724996,
+    "rank_diff": 3.2857142857142856,
+    "p_wilcoxon": 7.450580596923828e-09,
+    "p_holm": 4.470348358154297e-08,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "regime x condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "clean",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 16.959183673469397,
+  "p": 0.009434426689156384,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.0,
+   "gate": 4.0,
+   "mgcecdl": 4.0,
+   "consensus_mreg": 4.571428571428571,
+   "qmf": 4.714285714285714,
+   "pdf": 4.857142857142857,
+   "tmc": 4.857142857142857
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 46.81988589493572,
+    "rank_diff": 3.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 39.81658070665417,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 35.388414809587495,
+    "rank_diff": 3.0,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 48.64306312270963,
+    "rank_diff": 3.8571428571428568,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 47.733842588197966,
+    "rank_diff": 3.7142857142857144,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 44.48734797833514,
+    "rank_diff": 3.8571428571428568,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 20.081632653061206,
+  "p": 0.0026782396681564267,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "consensus_mreg": 3.5714285714285716,
+   "mgcecdl": 3.857142857142857,
+   "tmc": 4.0,
+   "pdf": 4.714285714285714,
+   "gate": 4.714285714285714,
+   "qmf": 6.0
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 15.995560822300742,
+    "rank_diff": 2.428571428571429,
+    "p_wilcoxon": 0.03125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 23.15140119133411,
+    "rank_diff": 3.5714285714285716,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 18.054525878226144,
+    "rank_diff": 2.7142857142857144,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 24.637483251881406,
+    "rank_diff": 3.5714285714285716,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 38.93314574758745,
+    "rank_diff": 4.857142857142858,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 19.640820226504445,
+    "rank_diff": 2.857142857142857,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln20",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 18.122448979591837,
+  "p": 0.005933365274102952,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.1428571428571428,
+   "consensus_mreg": 3.5714285714285716,
+   "mgcecdl": 4.142857142857143,
+   "gate": 4.285714285714286,
+   "tmc": 4.428571428571429,
+   "pdf": 4.714285714285714,
+   "qmf": 5.714285714285714
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 16.974181042778795,
+    "rank_diff": 2.428571428571429,
+    "p_wilcoxon": 0.03125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 22.13406222997991,
+    "rank_diff": 3.142857142857143,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 17.71805679251666,
+    "rank_diff": 3.0000000000000004,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 25.456533008065986,
+    "rank_diff": 3.5714285714285716,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 39.02582634497758,
+    "rank_diff": 4.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 21.761915361574246,
+    "rank_diff": 3.285714285714286,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ },
+ {
+  "metric": "detect_auroc",
+  "regime": "aug_ln40",
+  "blocks": 7,
+  "arms": 7,
+  "chi2": 16.65306122448979,
+  "p": 0.01064653444713808,
+  "cd": 3.4052118876804123,
+  "ranks": {
+   "rgate10": 1.4285714285714286,
+   "consensus_mreg": 3.5714285714285716,
+   "gate": 3.857142857142857,
+   "mgcecdl": 4.0,
+   "tmc": 4.571428571428571,
+   "pdf": 4.714285714285714,
+   "qmf": 5.857142857142857
+  },
+  "posthoc": [
+   {
+    "arm": "consensus_mreg",
+    "mean_diff": 19.60109634244355,
+    "rank_diff": 2.1428571428571432,
+    "p_wilcoxon": 0.03125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "gate",
+    "mean_diff": 23.73635519007642,
+    "rank_diff": 2.428571428571429,
+    "p_wilcoxon": 0.078125,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "mgcecdl",
+    "mean_diff": 20.371020784253524,
+    "rank_diff": 2.571428571428571,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "pdf",
+    "mean_diff": 28.951805347675023,
+    "rank_diff": 3.2857142857142856,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   },
+   {
+    "arm": "qmf",
+    "mean_diff": 38.542671799579445,
+    "rank_diff": 4.428571428571428,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": true
+   },
+   {
+    "arm": "tmc",
+    "mean_diff": 20.966708496486156,
+    "rank_diff": 3.1428571428571423,
+    "p_wilcoxon": 0.015625,
+    "p_holm": 0.09375,
+    "beyond_cd": false
+   }
+  ],
+  "dataset": "cimmyt-wheat-genomics-phenomics",
+  "held_out": true,
+  "blocks_are": "condition"
+ }
+]

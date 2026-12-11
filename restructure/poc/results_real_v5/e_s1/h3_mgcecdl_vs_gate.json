@@ -1,0 +1,91 @@
+{
+ "experiment": "H3 declared reading (Section 4.1): mgcecdl vs gate under label noise",
+ "source": "restructure/poc/results_real/main_metrics.csv",
+ "correction": "holm over the 6 dataset x regime tests",
+ "rows": [
+  {
+   "dataset": "cimmyt-wheat-genomics-phenomics",
+   "regime": "aug_ln20",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 57.45928751153077,
+   "gate": 59.70617183890113,
+   "mean_diff": -2.246884327370354,
+   "p": 0.0025381708367704786,
+   "n": 25,
+   "p_holm": 0.015229025020622872
+  },
+  {
+   "dataset": "cimmyt-wheat-genomics-phenomics",
+   "regime": "aug_ln40",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 56.631419381000775,
+   "gate": 57.75053570144477,
+   "mean_diff": -1.1191163204439787,
+   "p": 0.2294206751416063,
+   "n": 25,
+   "p_holm": 1.0
+  },
+  {
+   "dataset": "forage-grasses-drought",
+   "regime": "aug_ln20",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 72.077998646095,
+   "gate": 72.41129450328921,
+   "mean_diff": -0.3332958571942078,
+   "p": 0.7517430724739715,
+   "n": 25,
+   "p_holm": 1.0
+  },
+  {
+   "dataset": "forage-grasses-drought",
+   "regime": "aug_ln40",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 70.91481741603467,
+   "gate": 71.4643142724699,
+   "mean_diff": -0.5494968564352564,
+   "p": 0.5816846679160085,
+   "n": 25,
+   "p_holm": 1.0
+  },
+  {
+   "dataset": "wheat-breeding-multimodal",
+   "regime": "aug_ln20",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 62.549154256575605,
+   "gate": 62.963169424766235,
+   "mean_diff": -0.4140151681906238,
+   "p": 0.6595873244734883,
+   "n": 25,
+   "p_holm": 1.0
+  },
+  {
+   "dataset": "wheat-breeding-multimodal",
+   "regime": "aug_ln40",
+   "condition": "clean",
+   "metric": "bacc",
+   "comparison": "mgcecdl - gate",
+   "test": "corrected t (NB03), test fraction 0.25",
+   "mgcecdl": 61.81416645459948,
+   "gate": 62.91530094865806,
+   "mean_diff": -1.1011344940585825,
+   "p": 0.42002147984278454,
+   "n": 25,
+   "p_holm": 1.0
+  }
+ ]
+}

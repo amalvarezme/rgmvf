@@ -1,0 +1,13 @@
+{
+ "experiment": "E-D1",
+ "inputs": [
+  "results_real",
+  "results_real_v4"
+ ],
+ "table_d1_rows": 540,
+ "table_d2_rows": 360,
+ "tests": 360,
+ "rankings": 16,
+ "dropout_masks_all_zero": true,
+ "illustrative_d": "Figure I-d2 raw material: results_illus_v03 (run I1), restricted to gauss, swap and drift when drawn"
+}

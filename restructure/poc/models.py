@@ -430,8 +430,14 @@ class RGateConflict(RGate):
     """
 
     def __init__(self, views, K, n_train=0, conflict_tau=1.0, rel_out="weight", conflict_beta=None, relevance_lam=None,
-                 vdrop=0.0, vdrop_weight=0.5, **kw):
+                 vdrop=0.0, vdrop_weight=0.5, fusion="both", **kw):
         super().__init__(views, K, n_train, **kw)
+        # fusion: which components set the fusion weight. "both": w = g * conflict factor (every arm before E-A1);
+        # "gate": w = g, the keep gate only; "conflict": w = conflict factor only. Both scorers keep training in every
+        # case: their inputs are detached, so the unused scorer's loss term changes nothing else (E-A1 ablation).
+        if fusion not in ("both", "gate", "conflict"):
+            raise ValueError(f"unknown fusion {fusion!r}")
+        self.fusion = fusion
         # relevance_lam: in eval, also report a relevance channel, the label-free loss-optimal weights for the fused
         # prediction (loss_optimal_weights(lp, y_hat, relevance_lam)); "rel" stays the failure channel.
         self.relevance_lam = relevance_lam
@@ -451,12 +457,19 @@ class RGateConflict(RGate):
         share = self.M * F.softmax(c, 1)
         return share.clamp(max=1.0) if self.conflict_beta is None else share ** self.conflict_beta
 
+    def fusion_weight(self, g, c):
+        if self.fusion == "gate":
+            return g
+        if self.fusion == "conflict":
+            return self.conflict_factor(c)
+        return g * self.conflict_factor(c)
+
     def forward(self, x):
         feats, lp, extra = self.features(x)
         s = self.score(feats)[..., 0]
         c = self.score_c(feats)[..., 0]
         g = torch.sigmoid(s)
-        w = g * self.conflict_factor(c)
+        w = self.fusion_weight(g, c)
         rel = g * self.M * F.softmax(c, 1) if self.rel_out == "share" else w
         zero = torch.stack([(x[:, idx] == 0).all(1) for idx in self.views], 1)
         out = {"logp": self.fuse(lp, w), "rel": rel, "weight": w, "gate": g, "gate_logit": s, "conflict_logit": c,
@@ -649,21 +662,78 @@ class PoEAgree(Base):
         return -lt.mean(0).sum()
 
 
+def failure_scores(agree, z, zero):
+    """The failure scores of protocol E-A1 from the terms of `agree_reliability` (higher = more reliable), each with
+    the same zero check (an all-zero view gets -MISSING_PENALTY):
+    * "two_signal": agree - relu(z), the rgate10 failure channel;
+    * "agreement": the leave-one-out agreement term alone (agreement-only arm);
+    * "energy": -relu(z), the rectified one-sided energy z-score alone (energy-only arm)."""
+    return {"two_signal": (agree - F.relu(z)).masked_fill(zero, -MISSING_PENALTY),
+            "agreement": agree.masked_fill(zero, -MISSING_PENALTY),
+            "energy": (-F.relu(z)).masked_fill(zero, -MISSING_PENALTY)}
+
+
 class RGateAgree(RGateConflict):
     """RGateConflict whose reported failure channel is the two-signal reliability of `agree_reliability`, computed on
     the detached, individually trained probes. The jointly trained gated fusion (and so the accuracy) is unchanged;
-    the reliability no longer comes from the fusion weight."""
+    the reliability no longer comes from the fusion weight.
 
-    def __init__(self, views, K, n_train=0, **kw):
+    score selects the reported failure channel (`failure_scores`): "two_signal" (rgate10), "agreement" or "energy".
+    The reported score enters no loss, so the three choices train the same network (E-A1 (a))."""
+
+    def __init__(self, views, K, n_train=0, score="two_signal", **kw):
         super().__init__(views, K, n_train, probe=True, **kw)
+        if score not in ("two_signal", "agreement", "energy"):
+            raise ValueError(f"unknown failure score {score!r}")
+        self.score_kind = score
         self.etyp = EnergyTypicality(self.M)
 
     def forward(self, x):
         out = super().forward(x)
-        rel, agree, z, _ = agree_reliability(out["lp_probe"], x, self.views, self.etyp,
-                                             self.aug_mask if self.training else None)
+        rel, agree, z, zero = agree_reliability(out["lp_probe"], x, self.views, self.etyp,
+                                                self.aug_mask if self.training else None)
+        if self.score_kind != "two_signal":
+            rel = failure_scores(agree, z, zero)[self.score_kind]
         out.update(rel=rel, agree=agree, typ_one=z)
         return out
+
+
+class SensorCheck:
+    """E-A1 sensor-check detector: the zero check plus the energy z-score, with no trained model.
+
+    fit() takes the median and MAD of each view's log energy, log(mean(x_m^2) + 1e-6), over the training rows whose
+    view is not all-zero (exact statistics, not the running average of EnergyTypicality). score() returns, per view,
+    -relu(z) with z = (e - median) / (1.4826 MAD + 1e-3), the one-sided z-score the protocol's A1 note defines
+    (two_sided=True uses -|z| instead), and -MISSING_PENALTY for an all-zero view. Higher = more reliable. It has no
+    prediction and is read only as a detector."""
+
+    def __init__(self, views, two_sided=False):
+        self.views, self.two_sided = [list(v) for v in views], two_sided
+        self.med = self.mad = None
+
+    def _energy(self, X):
+        X = torch.as_tensor(X, dtype=torch.float32)
+        e = torch.stack([torch.log((X[:, v] ** 2).mean(1) + 1e-6) for v in self.views], 1)
+        zero = torch.stack([(X[:, v] == 0).all(1) for v in self.views], 1)
+        return e, zero
+
+    def fit(self, X):
+        e, zero = self._energy(X)
+        med, mad = [], []
+        for m in range(len(self.views)):
+            v = e[~zero[:, m], m]
+            if len(v) == 0:
+                med.append(torch.tensor(0.0)); mad.append(torch.tensor(1.0))
+                continue
+            med.append(v.median()); mad.append((v - med[-1]).abs().median())
+        self.med, self.mad = torch.stack(med), torch.stack(mad)
+        return self
+
+    def score(self, X):
+        e, zero = self._energy(X)
+        z = (e - self.med) / (1.4826 * self.mad + 1e-3)
+        s = -z.abs() if self.two_sided else -F.relu(z)
+        return s.masked_fill(zero, -MISSING_PENALTY).numpy()
 
 
 MODELS = {
@@ -710,6 +780,12 @@ MODELS = {
     # round 13: rgate9_vdrop fusion, failure channel = probe LOO agreement - relu(one-sided energy z)
     "rgate10": lambda v, K, n_train=0: RGateAgree(v, K, n_train, conflict_tau=2.0, sup=True, norm="sum", pv=0.0,
                                                   miss_target=True, relevance_lam=0.3, vdrop=0.3),
+    # E-A1 (protocol v02, Section 7A): rgate10 with one failure-score term or one fusion component; labels as declared
+    **{name: (lambda kw: lambda v, K, n_train=0: RGateAgree(
+        v, K, n_train, conflict_tau=2.0, sup=True, norm="sum", pv=0.0, miss_target=True, relevance_lam=0.3, vdrop=0.3,
+        **kw))(kw)
+       for name, kw in (("agreement-only", {"score": "agreement"}), ("energy-only", {"score": "energy"}),
+                        ("keep-gate-only", {"fusion": "gate"}), ("conflict-factor-only", {"fusion": "conflict"}))},
     "rgate_sup_gen": lambda v, K, n_train=0: RGate(v, K, n_train, sup=True, aug_kind="generic"),
     "consensus": Consensus,
     "consensus_nores": lambda v, K, n_train=0: Consensus(v, K, n_train, use_res=False),

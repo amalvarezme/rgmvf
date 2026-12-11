@@ -33,9 +33,15 @@ def load(folders: list[Path]) -> pd.DataFrame:
     return m[m.arm.isin(FINAL_ARMS)]
 
 
-def ranking(m: pd.DataFrame, metric: str, regime: str) -> dict | None:
-    sub = m[(m.metric == metric) & (m.regime == regime) & (m.condition != "natural")]
-    block = sub.groupby(["dataset", "condition", "arm"]).value.mean().unstack("arm").dropna(axis=1, how="all").dropna()
+def ranking(m: pd.DataFrame, metric: str, regime: str | None, block_keys=("dataset", "condition"),
+            proposal: str = PROPOSAL) -> dict | None:
+    """Friedman ranking over blocks `block_keys` (block value = mean over fold x seed pairs). regime None pools every
+    regime in m (E-S1 per-dataset ranking over regime x condition blocks: block_keys=("regime", "condition"))."""
+    PROPOSAL = proposal  # noqa: N806
+    sub = m[(m.metric == metric) & (m.condition != "natural")]
+    if regime is not None:
+        sub = sub[sub.regime == regime]
+    block = sub.groupby([*block_keys, "arm"]).value.mean().unstack("arm").dropna(axis=1, how="all").dropna()
     if block.shape[1] < 3 or len(block) < 3 or PROPOSAL not in block:
         return None
     chi, p = stats.friedmanchisquare(*[block[c] for c in block])

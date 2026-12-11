@@ -1,0 +1,15 @@
+{
+ "experiment": "E-A1",
+ "run": "results_real_v5",
+ "tests": 78,
+ "arms": [
+  "agreement-only",
+  "conflict-factor-only",
+  "energy-only",
+  "keep-gate-only",
+  "poe_agree",
+  "rgate10",
+  "rgate9_vdrop",
+  "sensor-check"
+ ]
+}

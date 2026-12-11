@@ -1,0 +1,34 @@
+[
+ {
+  "comparison": "E-R1 Page trend thermal relevance T2<T4<T5",
+  "test": "Page's L trend test (one-sided)",
+  "statistic": 4708.0,
+  "p_value": 2.596965606381365e-05,
+  "p_adjusted": 2.596965606381365e-05,
+  "correction": "none",
+  "effect_size": null,
+  "effect_size_name": "none",
+  "ci_low": null,
+  "ci_high": null,
+  "n": 383,
+  "alpha": 0.05,
+  "hypothesis": "E-R1 external relevance",
+  "experiment": "E-R1"
+ },
+ {
+  "comparison": "E-R1 mixed model date_order slope",
+  "test": "linear mixed model, REML, Wald z",
+  "statistic": 23.922323691659823,
+  "p_value": 1.7942606741972932e-126,
+  "p_adjusted": 1.7942606741972932e-126,
+  "correction": "none",
+  "effect_size": 0.2563829121696939,
+  "effect_size_name": "date_order slope",
+  "ci_low": 0.23537737438912762,
+  "ci_high": 0.27738844995026013,
+  "n": 3174,
+  "alpha": 0.05,
+  "hypothesis": "E-R1 external relevance",
+  "experiment": "E-R1"
+ }
+]

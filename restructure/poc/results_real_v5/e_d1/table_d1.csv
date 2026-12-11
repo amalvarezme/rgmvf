@@ -1,0 +1,541 @@
+Arm,Dataset,Regime,Condition,Detection AUROC mean,sd,Mean rank,n
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug,drift1,89.25262112805142,0.17422506847399363,1.32,25
+TMC,cimmyt-wheat-genomics-phenomics,aug,drift1,61.507445584932675,5.87170710746015,4.56,25
+QMF,cimmyt-wheat-genomics-phenomics,aug,drift1,40.055917471877294,3.108531032965537,6.96,25
+PDF,cimmyt-wheat-genomics-phenomics,aug,drift1,53.01895016591624,5.9000698317379605,5.76,25
+gate,cimmyt-wheat-genomics-phenomics,aug,drift1,76.99708013122425,6.136229704782583,2.92,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug,drift1,85.81159371694949,6.124443863212331,1.8,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug,drift1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug,drift1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug,drift1,59.76668906818847,5.000732868549378,4.68,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug,drift3,88.56456540449953,0.3248094463397525,1.4,25
+TMC,cimmyt-wheat-genomics-phenomics,aug,drift3,61.26260227583576,6.015297786859179,4.48,25
+QMF,cimmyt-wheat-genomics-phenomics,aug,drift3,39.671101255723315,2.9559216662106738,6.96,25
+PDF,cimmyt-wheat-genomics-phenomics,aug,drift3,52.29008149081001,5.798408940074189,5.8,25
+gate,cimmyt-wheat-genomics-phenomics,aug,drift3,76.75254630318214,5.996110328909843,2.96,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug,drift3,86.07631326710555,6.136451107554834,1.68,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug,drift3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug,drift3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug,drift3,58.27814122289688,5.778377166098861,4.72,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug,gauss1,87.63008448798908,0.23210024300493817,1.36,25
+TMC,cimmyt-wheat-genomics-phenomics,aug,gauss1,82.59694679249837,3.58391009960296,3.0,25
+QMF,cimmyt-wheat-genomics-phenomics,aug,gauss1,39.568948895517686,1.9127224309318713,7.0,25
+PDF,cimmyt-wheat-genomics-phenomics,aug,gauss1,72.68865691697752,3.6396427753200964,5.72,25
+gate,cimmyt-wheat-genomics-phenomics,aug,gauss1,82.89394703304094,4.79931472017027,3.0,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug,gauss1,84.09307234033118,3.8843631691961553,2.8,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug,gauss1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug,gauss1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug,gauss1,74.35364441403712,2.068268965689301,5.12,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug,gauss3,87.50376361733495,0.25582053256435394,1.36,25
+TMC,cimmyt-wheat-genomics-phenomics,aug,gauss3,82.58200606350623,3.5113050898740417,3.08,25
+QMF,cimmyt-wheat-genomics-phenomics,aug,gauss3,39.64732376028255,1.7469642792592708,7.0,25
+PDF,cimmyt-wheat-genomics-phenomics,aug,gauss3,72.71049273470112,3.5927768201748966,5.8,25
+gate,cimmyt-wheat-genomics-phenomics,aug,gauss3,82.57319039727257,4.840153034319034,3.16,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug,gauss3,84.29961568555284,4.00623831646313,2.68,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug,gauss3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug,gauss3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug,gauss3,76.50616907465634,2.4472418564144856,4.92,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug,swap1,56.17370749801418,0.8299374429022445,1.96,25
+TMC,cimmyt-wheat-genomics-phenomics,aug,swap1,50.099371283695035,0.5544969986568314,5.6,25
+QMF,cimmyt-wheat-genomics-phenomics,aug,swap1,50.12899165871336,0.6262695861088957,5.2,25
+PDF,cimmyt-wheat-genomics-phenomics,aug,swap1,51.028702492362946,0.5679208086321801,3.08,25
+gate,cimmyt-wheat-genomics-phenomics,aug,swap1,50.066573870913835,0.5472662778697314,5.44,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug,swap1,49.966402010366245,0.5460160646643382,5.68,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug,swap1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug,swap1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug,swap1,58.15127313349272,0.764719528612061,1.04,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,89.31799311922468,0.1735655106452946,1.4,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,62.25091052319889,17.23986437466689,4.52,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,38.1879321547062,4.130749334945384,6.92,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,51.88486766738133,5.70693329814413,5.6,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,81.32993425980997,4.290638006737276,2.84,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,86.94597012910803,3.9961680273125637,1.84,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln20,drift1,57.572357589547856,7.002078654356186,4.88,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,89.07017865434955,0.2149321638799855,1.52,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,62.133555355001455,17.16421884368529,4.44,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,37.905270622771894,4.180460275544983,6.8,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,50.98638555694311,6.168432472517077,5.68,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,81.2223832974335,4.478923229405637,2.84,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,87.80366238438839,3.592980556397715,1.72,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln20,drift3,56.151936071926585,8.470153903190827,5.0,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,87.54250691713344,0.24795599644024596,1.4,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,78.36078595152837,16.572714312452668,3.44,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,37.41296026424351,2.2225261870082154,6.96,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,69.37583187491077,4.068110060563587,5.68,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,86.09664161775623,3.310727432884429,2.4,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,83.2657426390607,2.477129710540735,3.08,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss1,73.36452022505217,2.46425389134588,5.04,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,87.52464506955337,0.24527280077188662,1.36,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,78.24899199334278,16.482994834082476,3.6,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,37.46657751601058,2.1587584105227107,6.96,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,69.20492102105261,4.229919387634482,5.84,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,85.74365753833789,3.3705687233644435,2.52,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,83.60304089480059,2.386428389034959,2.96,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln20,gauss3,75.2120746759885,3.28353830228277,4.76,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,53.67995803735288,0.6494595035535536,1.96,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,50.10726436533573,0.4648192282884802,5.2,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,50.136376718185645,0.6418919086445215,4.96,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,50.83331996330532,0.6483889887853846,3.36,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,49.98057432086856,0.4718449765189619,5.8,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,49.97821452430348,0.555645429239909,5.68,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln20,swap1,56.58030103120394,1.1515140579400318,1.04,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,89.23506888486229,0.15630390246104872,1.48,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,75.39501376606653,18.043554885126387,2.96,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,36.589117858582725,7.132685173680704,6.84,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,46.634871799162475,7.344531645106289,5.76,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,83.5562256736921,5.176312691281929,2.56,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,78.03656233310987,5.012522292608285,3.2,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln40,drift1,53.27777930538532,7.451073815602632,5.2,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,89.10431858512298,0.21357080263330072,1.44,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,75.3081226766405,18.21563085131524,3.0,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,36.50340407932995,7.327867186215841,6.8,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,44.859728976315665,8.654254100166995,5.76,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,83.21584857458234,5.247927109782215,2.72,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,79.99761540937908,4.958331017095966,3.04,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln40,drift3,51.521978064773165,8.201788531408663,5.24,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,87.44377318602069,0.21957366308212292,1.8,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,76.58492111639657,7.233546999521181,3.56,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,37.6955187216278,5.481682094276919,6.92,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,58.80864333682096,8.46381701048324,6.08,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,89.58672724202096,3.751967753830982,1.36,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,77.64189683637413,2.7221112730001,3.44,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss1,67.65304063606442,5.436973764943078,4.84,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,87.46683100718121,0.2077199805782563,1.8,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,76.46800545726376,7.3170464808471785,3.6,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,37.75753687955245,5.305534163722156,6.92,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,58.13138976122426,9.080701933631232,6.04,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,89.21695414140294,3.874200996419144,1.4,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,78.55436345762283,2.687233808470597,3.4,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln40,gauss3,67.64459020716625,6.378193966666315,4.84,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,52.53508793435361,0.602891295774781,1.92,25
+TMC,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,49.9724661677296,0.4926355771491057,5.68,25
+QMF,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,50.15982724239461,0.573542735559821,5.0,25
+PDF,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,50.797613718097,0.6138870365409682,3.44,25
+gate,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,49.897043444732525,0.4595081483233852,5.8,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,50.22190716987241,0.5606719513625921,5.08,25
+late_avg,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,aug_ln40,swap1,56.17206381367073,2.0410833366008565,1.08,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,clean,drift1,88.5864857355467,0.29595972598405523,1.0,25
+TMC,cimmyt-wheat-genomics-phenomics,clean,drift1,32.15529949059373,13.37361928882501,3.56,25
+QMF,cimmyt-wheat-genomics-phenomics,clean,drift1,12.599419153023968,4.711252890301836,5.88,25
+PDF,cimmyt-wheat-genomics-phenomics,clean,drift1,12.186319696855884,4.009310080186578,5.88,25
+gate,cimmyt-wheat-genomics-phenomics,clean,drift1,36.75254319730575,16.91221332334657,3.24,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,clean,drift1,50.89058973113979,13.39821193531095,2.52,25
+late_avg,cimmyt-wheat-genomics-phenomics,clean,drift1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,clean,drift1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,clean,drift1,11.634325423538515,3.643238143781025,5.92,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,clean,drift3,87.90362565553204,0.7052153831086506,1.0,25
+TMC,cimmyt-wheat-genomics-phenomics,clean,drift3,31.85009146149684,13.25853085131997,3.64,25
+QMF,cimmyt-wheat-genomics-phenomics,clean,drift3,12.396601999336488,4.818960227689915,6.04,25
+PDF,cimmyt-wheat-genomics-phenomics,clean,drift3,11.457576857936383,3.28569395524166,6.08,25
+gate,cimmyt-wheat-genomics-phenomics,clean,drift3,37.99613701025902,15.763922418161698,3.24,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,clean,drift3,52.05555302439844,12.717507404187733,2.44,25
+late_avg,cimmyt-wheat-genomics-phenomics,clean,drift3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,clean,drift3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,clean,drift3,13.767489373959855,3.9152754477627494,5.56,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,clean,gauss1,86.91014877934687,0.27542299977869156,1.0,25
+TMC,cimmyt-wheat-genomics-phenomics,clean,gauss1,43.90804446755787,12.251957634023961,2.92,25
+QMF,cimmyt-wheat-genomics-phenomics,clean,gauss1,12.389032659539943,1.66042111818993,6.68,25
+PDF,cimmyt-wheat-genomics-phenomics,clean,gauss1,21.13879421256447,3.659978997634666,4.96,25
+gate,cimmyt-wheat-genomics-phenomics,clean,gauss1,45.64508496302955,11.666601686632387,2.96,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,clean,gauss1,41.28116296351354,6.58933780605015,3.24,25
+late_avg,cimmyt-wheat-genomics-phenomics,clean,gauss1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,clean,gauss1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,clean,gauss1,13.824009860310486,1.7149722954415443,6.24,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,clean,gauss3,85.87615666586345,0.42243869910441484,1.0,25
+TMC,cimmyt-wheat-genomics-phenomics,clean,gauss3,43.93647417367119,12.263564707295478,2.96,25
+QMF,cimmyt-wheat-genomics-phenomics,clean,gauss3,12.445733414688839,1.5837829552862004,6.8,25
+PDF,cimmyt-wheat-genomics-phenomics,clean,gauss3,18.257234268215484,2.3112823108203635,4.96,25
+gate,cimmyt-wheat-genomics-phenomics,clean,gauss3,47.96595000713789,8.949812492832981,2.92,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,clean,gauss3,44.171181519874956,5.1259355942657985,3.24,25
+late_avg,cimmyt-wheat-genomics-phenomics,clean,gauss3,,,,0
+concat,cimmyt-wheat-genomics-phenomics,clean,gauss3,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,clean,gauss3,14.817142035428477,1.3715717244523657,6.12,25
+rgate10 failure channel,cimmyt-wheat-genomics-phenomics,clean,swap1,58.040662737936564,0.7037919682907369,1.12,25
+TMC,cimmyt-wheat-genomics-phenomics,clean,swap1,50.15004545907064,0.4814076313539439,5.16,25
+QMF,cimmyt-wheat-genomics-phenomics,clean,swap1,50.19442461886811,0.5743681511298352,5.0,25
+PDF,cimmyt-wheat-genomics-phenomics,clean,swap1,51.034893189933776,0.5325280041284932,3.04,25
+gate,cimmyt-wheat-genomics-phenomics,clean,swap1,50.0556557740486,0.4952717414897847,5.4,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,clean,swap1,49.77413758666049,0.6139853595360464,6.4,25
+late_avg,cimmyt-wheat-genomics-phenomics,clean,swap1,,,,0
+concat,cimmyt-wheat-genomics-phenomics,clean,swap1,,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,clean,swap1,56.87636599077609,0.9638478457662434,1.88,25
+rgate10 failure channel,forage-grasses-drought,aug,drift1,97.38690592155243,0.35250598951692225,1.0,25
+TMC,forage-grasses-drought,aug,drift1,70.2101700481014,5.630555014983618,5.44,25
+QMF,forage-grasses-drought,aug,drift1,69.84355531732922,4.6075517572374,5.52,25
+PDF,forage-grasses-drought,aug,drift1,71.14909951718352,4.113434620962101,5.48,25
+gate,forage-grasses-drought,aug,drift1,90.69569124758931,2.919779213665149,2.04,25
+mgcecdl,forage-grasses-drought,aug,drift1,70.03370814618472,13.69771628175941,5.44,25
+late_avg,forage-grasses-drought,aug,drift1,,,,0
+concat,forage-grasses-drought,aug,drift1,,,,0
+consensus_mreg,forage-grasses-drought,aug,drift1,85.15955047870516,2.593983134781154,3.08,25
+rgate10 failure channel,forage-grasses-drought,aug,drift5,95.5819179499955,0.9011776321402418,1.04,25
+TMC,forage-grasses-drought,aug,drift5,70.14267912411843,5.539933247802967,5.48,25
+QMF,forage-grasses-drought,aug,drift5,70.09670011769771,4.386103237871686,5.44,25
+PDF,forage-grasses-drought,aug,drift5,70.83792230732043,3.2172976240237006,5.44,25
+gate,forage-grasses-drought,aug,drift5,90.89377830561243,2.89967259675967,2.0,25
+mgcecdl,forage-grasses-drought,aug,drift5,67.73542414450748,15.452818358928145,5.24,25
+late_avg,forage-grasses-drought,aug,drift5,,,,0
+concat,forage-grasses-drought,aug,drift5,,,,0
+consensus_mreg,forage-grasses-drought,aug,drift5,81.53813294315295,3.9777996304087173,3.36,25
+rgate10 failure channel,forage-grasses-drought,aug,gauss1,95.10406727895948,0.5631498264976439,1.0,25
+TMC,forage-grasses-drought,aug,gauss1,80.78180229679766,4.86596135610927,5.12,25
+QMF,forage-grasses-drought,aug,gauss1,75.50997458044095,5.4591603987840935,6.4,25
+PDF,forage-grasses-drought,aug,gauss1,82.12564078658586,3.18634239122464,4.92,25
+gate,forage-grasses-drought,aug,gauss1,88.7163591390674,2.5273523605577046,3.08,25
+mgcecdl,forage-grasses-drought,aug,gauss1,75.19820895260567,12.57650241910311,5.4,25
+late_avg,forage-grasses-drought,aug,gauss1,,,,0
+concat,forage-grasses-drought,aug,gauss1,,,,0
+consensus_mreg,forage-grasses-drought,aug,gauss1,91.77604924655492,1.5240702881738355,2.08,25
+rgate10 failure channel,forage-grasses-drought,aug,gauss5,94.57013663075988,0.40493751901846897,1.0,25
+TMC,forage-grasses-drought,aug,gauss5,80.52868612354618,5.177787728917403,5.16,25
+QMF,forage-grasses-drought,aug,gauss5,75.58608306307812,5.085841303075983,6.32,25
+PDF,forage-grasses-drought,aug,gauss5,81.12333737883269,2.6266253305167253,5.0,25
+gate,forage-grasses-drought,aug,gauss5,88.86878343741824,2.4308767613697113,2.92,25
+mgcecdl,forage-grasses-drought,aug,gauss5,74.18933996825665,13.480069304441074,5.44,25
+late_avg,forage-grasses-drought,aug,gauss5,,,,0
+concat,forage-grasses-drought,aug,gauss5,,,,0
+consensus_mreg,forage-grasses-drought,aug,gauss5,91.4829333916145,1.7434501757178256,2.16,25
+rgate10 failure channel,forage-grasses-drought,aug,swap1,66.78700174685896,4.4162518022424795,2.2,25
+TMC,forage-grasses-drought,aug,swap1,57.0709227758924,0.9767494736080854,3.92,25
+QMF,forage-grasses-drought,aug,swap1,49.20163037736539,2.1730720536972714,6.28,25
+PDF,forage-grasses-drought,aug,swap1,59.94577514088699,1.0019704506147766,2.88,25
+gate,forage-grasses-drought,aug,swap1,48.26300038346092,1.8424881320997524,6.56,25
+mgcecdl,forage-grasses-drought,aug,swap1,51.61989746640149,1.1459423746517168,5.16,25
+late_avg,forage-grasses-drought,aug,swap1,,,,0
+concat,forage-grasses-drought,aug,swap1,,,,0
+consensus_mreg,forage-grasses-drought,aug,swap1,83.5392647057859,2.7991907198285477,1.0,25
+rgate10 failure channel,forage-grasses-drought,aug_ln20,drift1,97.37907151035643,0.3503987444124347,1.0,25
+TMC,forage-grasses-drought,aug_ln20,drift1,74.68938464626717,4.654972803389268,5.12,25
+QMF,forage-grasses-drought,aug_ln20,drift1,66.61811723559013,5.288545880211194,6.56,25
+PDF,forage-grasses-drought,aug_ln20,drift1,69.24865646699165,4.841063621385074,6.08,25
+gate,forage-grasses-drought,aug_ln20,drift1,83.78703958299295,4.701409415580324,2.96,25
+mgcecdl,forage-grasses-drought,aug_ln20,drift1,83.32727796224316,3.986618419206839,3.32,25
+late_avg,forage-grasses-drought,aug_ln20,drift1,,,,0
+concat,forage-grasses-drought,aug_ln20,drift1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln20,drift1,85.05932962903985,5.453912959243347,2.96,25
+rgate10 failure channel,forage-grasses-drought,aug_ln20,drift5,96.40901014707016,0.4995960692676117,1.0,25
+TMC,forage-grasses-drought,aug_ln20,drift5,74.51582455177387,3.9175525217555176,5.0,25
+QMF,forage-grasses-drought,aug_ln20,drift5,66.80198237301856,5.159706924518299,6.56,25
+PDF,forage-grasses-drought,aug_ln20,drift5,68.74414423296157,4.642646855979572,6.08,25
+gate,forage-grasses-drought,aug_ln20,drift5,84.18502755121814,4.726285141701684,2.72,25
+mgcecdl,forage-grasses-drought,aug_ln20,drift5,83.5006433591399,4.3342299651922715,3.12,25
+late_avg,forage-grasses-drought,aug_ln20,drift5,,,,0
+concat,forage-grasses-drought,aug_ln20,drift5,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln20,drift5,81.38990004520431,6.387433645238681,3.52,25
+rgate10 failure channel,forage-grasses-drought,aug_ln20,gauss1,94.97909400452527,0.5606054116853504,1.0,25
+TMC,forage-grasses-drought,aug_ln20,gauss1,83.93335870363654,2.681809050455154,4.28,25
+QMF,forage-grasses-drought,aug_ln20,gauss1,67.69287527924007,3.5287865924618442,6.96,25
+PDF,forage-grasses-drought,aug_ln20,gauss1,78.05076974200244,3.058003568786446,5.84,25
+gate,forage-grasses-drought,aug_ln20,gauss1,85.06134627017626,3.5108251398259305,3.88,25
+mgcecdl,forage-grasses-drought,aug_ln20,gauss1,85.45933567527463,3.5010456011647184,3.84,25
+late_avg,forage-grasses-drought,aug_ln20,gauss1,,,,0
+concat,forage-grasses-drought,aug_ln20,gauss1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln20,gauss1,90.65890948381544,1.9425582265093826,2.2,25
+rgate10 failure channel,forage-grasses-drought,aug_ln20,gauss5,94.65036303701167,0.41486863479368574,1.0,25
+TMC,forage-grasses-drought,aug_ln20,gauss5,84.02226297395919,2.121085782830247,4.24,25
+QMF,forage-grasses-drought,aug_ln20,gauss5,67.69184121898553,3.2331649080738347,7.0,25
+PDF,forage-grasses-drought,aug_ln20,gauss5,77.16164036319995,2.8310409204124443,5.96,25
+gate,forage-grasses-drought,aug_ln20,gauss5,85.25766517699664,3.450105718027446,3.72,25
+mgcecdl,forage-grasses-drought,aug_ln20,gauss5,85.44703379932453,3.746314857569767,3.76,25
+late_avg,forage-grasses-drought,aug_ln20,gauss5,,,,0
+concat,forage-grasses-drought,aug_ln20,gauss5,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln20,gauss5,89.75021772494198,2.2598421065525462,2.32,25
+rgate10 failure channel,forage-grasses-drought,aug_ln20,swap1,64.05427297944699,1.8382376561618994,2.0,25
+TMC,forage-grasses-drought,aug_ln20,swap1,56.99016584298437,1.3577460941958217,4.0,25
+QMF,forage-grasses-drought,aug_ln20,swap1,47.32510385885992,1.7023773150881911,6.76,25
+PDF,forage-grasses-drought,aug_ln20,swap1,60.1587599014716,1.1628707281031272,3.0,25
+gate,forage-grasses-drought,aug_ln20,swap1,50.498502584352806,1.4702405242325247,5.52,25
+mgcecdl,forage-grasses-drought,aug_ln20,swap1,50.1735086181947,1.28357350707648,5.72,25
+late_avg,forage-grasses-drought,aug_ln20,swap1,,,,0
+concat,forage-grasses-drought,aug_ln20,swap1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln20,swap1,75.21890409015884,3.536890097183804,1.0,25
+rgate10 failure channel,forage-grasses-drought,aug_ln40,drift1,97.67602991210308,0.2837439408231863,1.0,25
+TMC,forage-grasses-drought,aug_ln40,drift1,80.46948409178398,17.905468240285607,3.64,25
+QMF,forage-grasses-drought,aug_ln40,drift1,56.754914148978585,8.916623966563774,6.64,25
+PDF,forage-grasses-drought,aug_ln40,drift1,64.06420728748196,8.450838250609685,6.12,25
+gate,forage-grasses-drought,aug_ln40,drift1,79.2245628542083,6.7301576016090126,4.52,25
+mgcecdl,forage-grasses-drought,aug_ln40,drift1,89.50984530655634,2.8876955110341145,2.56,25
+late_avg,forage-grasses-drought,aug_ln40,drift1,,,,0
+concat,forage-grasses-drought,aug_ln40,drift1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln40,drift1,84.36058482100285,6.836623973666291,3.52,25
+rgate10 failure channel,forage-grasses-drought,aug_ln40,drift5,97.44975385367225,0.4181127290725406,1.0,25
+TMC,forage-grasses-drought,aug_ln40,drift5,80.47401009327552,17.86203163554534,3.68,25
+QMF,forage-grasses-drought,aug_ln40,drift5,56.81338644593788,8.529097004514993,6.64,25
+PDF,forage-grasses-drought,aug_ln40,drift5,63.77827897779458,10.289317435186133,6.12,25
+gate,forage-grasses-drought,aug_ln40,drift5,79.39868232823872,6.4223217434968,4.36,25
+mgcecdl,forage-grasses-drought,aug_ln40,drift5,89.51217998764105,3.152957159530268,2.52,25
+late_avg,forage-grasses-drought,aug_ln40,drift5,,,,0
+concat,forage-grasses-drought,aug_ln40,drift5,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln40,drift5,82.08828642958335,7.508474050731633,3.68,25
+rgate10 failure channel,forage-grasses-drought,aug_ln40,gauss1,95.04643177293701,0.5264798466732901,1.0,25
+TMC,forage-grasses-drought,aug_ln40,gauss1,82.79120994137968,16.30477851976552,3.92,25
+QMF,forage-grasses-drought,aug_ln40,gauss1,57.65136475666181,6.618411650782264,6.96,25
+PDF,forage-grasses-drought,aug_ln40,gauss1,73.65227298029696,8.861013269430405,5.72,25
+gate,forage-grasses-drought,aug_ln40,gauss1,82.56920699815663,3.593992953582654,4.8,25
+mgcecdl,forage-grasses-drought,aug_ln40,gauss1,90.57201305088445,2.0135520182445,2.48,25
+late_avg,forage-grasses-drought,aug_ln40,gauss1,,,,0
+concat,forage-grasses-drought,aug_ln40,gauss1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln40,gauss1,88.24087092743048,4.665188702015935,3.12,25
+rgate10 failure channel,forage-grasses-drought,aug_ln40,gauss5,94.97462538339643,0.356241816129437,1.0,25
+TMC,forage-grasses-drought,aug_ln40,gauss5,82.84927805853738,16.163513390968824,3.84,25
+QMF,forage-grasses-drought,aug_ln40,gauss5,57.71994670870884,6.167595374427526,6.92,25
+PDF,forage-grasses-drought,aug_ln40,gauss5,73.3606550262836,10.333251349066874,5.84,25
+gate,forage-grasses-drought,aug_ln40,gauss5,82.68717453867411,2.9690576111194766,4.84,25
+mgcecdl,forage-grasses-drought,aug_ln40,gauss5,90.80104968715145,1.7967851131896595,2.44,25
+late_avg,forage-grasses-drought,aug_ln40,gauss5,,,,0
+concat,forage-grasses-drought,aug_ln40,gauss5,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln40,gauss5,87.42982165936033,5.286180388225452,3.12,25
+rgate10 failure channel,forage-grasses-drought,aug_ln40,swap1,59.12211972800983,2.128701676076844,2.6,25
+TMC,forage-grasses-drought,aug_ln40,swap1,55.187550898978934,2.077406213752643,4.0,25
+QMF,forage-grasses-drought,aug_ln40,swap1,49.89317573969168,2.69551740112614,6.08,25
+PDF,forage-grasses-drought,aug_ln40,swap1,59.94485136505571,1.2222569268684707,2.36,25
+gate,forage-grasses-drought,aug_ln40,swap1,51.08572091249782,1.7298761516936654,5.4,25
+mgcecdl,forage-grasses-drought,aug_ln40,swap1,49.879865184871896,1.4409334202748711,6.28,25
+late_avg,forage-grasses-drought,aug_ln40,swap1,,,,0
+concat,forage-grasses-drought,aug_ln40,swap1,,,,0
+consensus_mreg,forage-grasses-drought,aug_ln40,swap1,67.6306141828003,5.386918243369992,1.28,25
+rgate10 failure channel,forage-grasses-drought,clean,drift1,97.60776617843676,0.31972493868720997,1.0,25
+TMC,forage-grasses-drought,clean,drift1,40.938812220164806,5.870801105081908,3.4,25
+QMF,forage-grasses-drought,clean,drift1,36.04574546113843,12.292051781157312,4.2,25
+PDF,forage-grasses-drought,clean,drift1,24.24847216958783,4.378646820198672,6.16,25
+gate,forage-grasses-drought,clean,drift1,52.184464680387464,7.954824522323109,2.4,25
+mgcecdl,forage-grasses-drought,clean,drift1,25.108391658835433,7.29900555758656,6.04,25
+late_avg,forage-grasses-drought,clean,drift1,,,,0
+concat,forage-grasses-drought,clean,drift1,,,,0
+consensus_mreg,forage-grasses-drought,clean,drift1,32.01964481615041,11.053331548139525,4.8,25
+rgate10 failure channel,forage-grasses-drought,clean,drift5,92.94344060704675,2.2569690580825212,1.0,25
+TMC,forage-grasses-drought,clean,drift5,40.65393761121347,5.269453766619251,3.6,25
+QMF,forage-grasses-drought,clean,drift5,36.32623801276661,12.031875915110197,4.16,25
+PDF,forage-grasses-drought,clean,drift5,23.148172019491454,4.198802832216917,6.28,25
+gate,forage-grasses-drought,clean,drift5,53.48637343893026,7.078308650062532,2.24,25
+mgcecdl,forage-grasses-drought,clean,drift5,30.51895905120244,7.120210360829328,5.0,25
+late_avg,forage-grasses-drought,clean,drift5,,,,0
+concat,forage-grasses-drought,clean,drift5,,,,0
+consensus_mreg,forage-grasses-drought,clean,drift5,26.29864111238951,8.846097107435446,5.72,25
+rgate10 failure channel,forage-grasses-drought,clean,gauss1,94.35455053842932,0.6034116483215026,1.0,25
+TMC,forage-grasses-drought,clean,gauss1,36.90649778373473,3.946968885850985,3.04,25
+QMF,forage-grasses-drought,clean,gauss1,26.94473363129483,7.4526797515915515,5.12,25
+PDF,forage-grasses-drought,clean,gauss1,20.205461012168605,2.305496501015969,6.6,25
+gate,forage-grasses-drought,clean,gauss1,47.66043159366525,7.328460375035176,2.2,25
+mgcecdl,forage-grasses-drought,clean,gauss1,26.770619150306015,5.690210702766473,5.16,25
+late_avg,forage-grasses-drought,clean,gauss1,,,,0
+concat,forage-grasses-drought,clean,gauss1,,,,0
+consensus_mreg,forage-grasses-drought,clean,gauss1,30.298255971796166,10.889047216786066,4.88,25
+rgate10 failure channel,forage-grasses-drought,clean,gauss5,90.77856255329847,1.493292458204563,1.0,25
+TMC,forage-grasses-drought,clean,gauss5,36.997073488656895,3.8143819409359176,3.68,25
+QMF,forage-grasses-drought,clean,gauss5,26.90190835440502,7.441938006477308,5.36,25
+PDF,forage-grasses-drought,clean,gauss5,18.960770804195672,2.7900233953758025,6.64,25
+gate,forage-grasses-drought,clean,gauss5,49.65029744858758,4.84235182917025,2.12,25
+mgcecdl,forage-grasses-drought,clean,gauss5,39.01188687883217,3.0856855315509724,3.4,25
+late_avg,forage-grasses-drought,clean,gauss5,,,,0
+concat,forage-grasses-drought,clean,gauss5,,,,0
+consensus_mreg,forage-grasses-drought,clean,gauss5,23.45015115050551,8.086818402227395,5.8,25
+rgate10 failure channel,forage-grasses-drought,clean,swap1,75.14343850491383,4.654554123689191,1.48,25
+TMC,forage-grasses-drought,clean,swap1,57.291178817647086,1.399951345986589,4.08,25
+QMF,forage-grasses-drought,clean,swap1,50.23217127123895,3.3181133656044572,6.2,25
+PDF,forage-grasses-drought,clean,swap1,60.262774595981,1.0873224829540333,2.96,25
+gate,forage-grasses-drought,clean,swap1,48.578696678717485,2.405829220750685,6.4,25
+mgcecdl,forage-grasses-drought,clean,swap1,52.884733249867764,3.6240055414526324,5.32,25
+late_avg,forage-grasses-drought,clean,swap1,,,,0
+concat,forage-grasses-drought,clean,swap1,,,,0
+consensus_mreg,forage-grasses-drought,clean,swap1,75.80536127658685,5.247480233408061,1.56,25
+rgate10 failure channel,wheat-breeding-multimodal,aug,drift1,84.44682176322445,0.47443125543741316,1.32,25
+TMC,wheat-breeding-multimodal,aug,drift1,62.10293348442371,5.316485565845034,4.0,25
+QMF,wheat-breeding-multimodal,aug,drift1,57.21589095483585,2.46376562931819,5.28,25
+PDF,wheat-breeding-multimodal,aug,drift1,54.34944466668663,4.413137469269529,6.16,25
+gate,wheat-breeding-multimodal,aug,drift1,80.00564676970373,6.08855783922558,1.96,25
+mgcecdl,wheat-breeding-multimodal,aug,drift1,61.077058325364966,13.369648593558816,4.88,25
+late_avg,wheat-breeding-multimodal,aug,drift1,,,,0
+concat,wheat-breeding-multimodal,aug,drift1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug,drift1,59.7479039008145,4.149427464892963,4.4,25
+rgate10 failure channel,wheat-breeding-multimodal,aug,drift3,79.00360641269452,1.0247362535922062,1.68,25
+TMC,wheat-breeding-multimodal,aug,drift3,62.234836566590445,5.361497862692989,4.12,25
+QMF,wheat-breeding-multimodal,aug,drift3,57.19803538447025,2.6374624566749487,5.56,25
+PDF,wheat-breeding-multimodal,aug,drift3,54.679565758135105,4.609012937562219,6.12,25
+gate,wheat-breeding-multimodal,aug,drift3,79.90591177585964,6.400947511414156,1.6,25
+mgcecdl,wheat-breeding-multimodal,aug,drift3,61.13123170051906,14.796229077154663,4.96,25
+late_avg,wheat-breeding-multimodal,aug,drift3,,,,0
+concat,wheat-breeding-multimodal,aug,drift3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug,drift3,63.58919666526959,5.260400367453641,3.96,25
+rgate10 failure channel,wheat-breeding-multimodal,aug,gauss1,84.10528023246174,0.5927919713718958,2.92,25
+TMC,wheat-breeding-multimodal,aug,gauss1,87.06608890815772,3.169763838663166,2.12,25
+QMF,wheat-breeding-multimodal,aug,gauss1,60.62835014444341,1.4379337060993989,6.92,25
+PDF,wheat-breeding-multimodal,aug,gauss1,71.86090362522322,2.1983700009638762,5.48,25
+gate,wheat-breeding-multimodal,aug,gauss1,89.97415443148039,3.185586765713633,1.24,25
+mgcecdl,wheat-breeding-multimodal,aug,gauss1,75.57072409354872,8.245741549031665,4.56,25
+late_avg,wheat-breeding-multimodal,aug,gauss1,,,,0
+concat,wheat-breeding-multimodal,aug,gauss1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug,gauss1,73.80203126443638,2.3282120966595286,4.76,25
+rgate10 failure channel,wheat-breeding-multimodal,aug,gauss3,80.74850755379791,1.2368057336373643,3.52,25
+TMC,wheat-breeding-multimodal,aug,gauss3,87.18975697702842,2.803993702653806,2.04,25
+QMF,wheat-breeding-multimodal,aug,gauss3,60.851447836236474,1.579355664052211,6.88,25
+PDF,wheat-breeding-multimodal,aug,gauss3,72.01666810375559,2.0571026188860233,5.56,25
+gate,wheat-breeding-multimodal,aug,gauss3,90.35684416853452,3.367061676142193,1.2,25
+mgcecdl,wheat-breeding-multimodal,aug,gauss3,75.39924867263122,9.757238790314902,4.48,25
+late_avg,wheat-breeding-multimodal,aug,gauss3,,,,0
+concat,wheat-breeding-multimodal,aug,gauss3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug,gauss3,78.1449751467622,2.8958217587950528,4.32,25
+rgate10 failure channel,wheat-breeding-multimodal,aug,swap1,63.0085231365682,1.1597430911789943,1.0,25
+TMC,wheat-breeding-multimodal,aug,swap1,51.902462056946824,0.9546739684205118,3.28,25
+QMF,wheat-breeding-multimodal,aug,swap1,50.80720215958726,0.9994728963185103,4.44,25
+PDF,wheat-breeding-multimodal,aug,swap1,54.164733876490665,1.068310396044901,2.04,25
+gate,wheat-breeding-multimodal,aug,swap1,48.249477266167844,1.3668547456754272,6.2,25
+mgcecdl,wheat-breeding-multimodal,aug,swap1,50.05576725342342,2.6086790533893858,4.68,25
+late_avg,wheat-breeding-multimodal,aug,swap1,,,,0
+concat,wheat-breeding-multimodal,aug,swap1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug,swap1,47.204699845594405,3.080338925595157,6.36,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln20,drift1,86.72689234025569,0.4428749035874898,1.24,25
+TMC,wheat-breeding-multimodal,aug_ln20,drift1,71.65214179966966,7.705675071384795,3.24,25
+QMF,wheat-breeding-multimodal,aug_ln20,drift1,48.91025222244079,4.5148284002551815,6.84,25
+PDF,wheat-breeding-multimodal,aug_ln20,drift1,55.711509281477795,4.578403504572682,5.4,25
+gate,wheat-breeding-multimodal,aug_ln20,drift1,76.45695510367112,7.07008277670954,2.6,25
+mgcecdl,wheat-breeding-multimodal,aug_ln20,drift1,70.23476660652187,15.559216980088319,3.72,25
+late_avg,wheat-breeding-multimodal,aug_ln20,drift1,,,,0
+concat,wheat-breeding-multimodal,aug_ln20,drift1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln20,drift1,59.00078679531355,4.9860585326243685,4.96,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln20,drift3,83.13196742425295,1.1809831475473265,1.72,25
+TMC,wheat-breeding-multimodal,aug_ln20,drift3,71.66833123655105,7.6804753948183455,3.16,25
+QMF,wheat-breeding-multimodal,aug_ln20,drift3,48.89870332974003,4.7035073606414555,6.84,25
+PDF,wheat-breeding-multimodal,aug_ln20,drift3,55.70288886714493,4.679711720477148,5.64,25
+gate,wheat-breeding-multimodal,aug_ln20,drift3,76.72190002659408,7.196040393928763,2.68,25
+mgcecdl,wheat-breeding-multimodal,aug_ln20,drift3,71.86764614465511,17.50445555238303,3.52,25
+late_avg,wheat-breeding-multimodal,aug_ln20,drift3,,,,0
+concat,wheat-breeding-multimodal,aug_ln20,drift3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln20,drift3,64.48238274647053,5.880804259471419,4.44,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln20,gauss1,85.57218847333245,0.48889621420880675,3.24,25
+TMC,wheat-breeding-multimodal,aug_ln20,gauss1,88.50053937497303,2.190977980630089,1.88,25
+QMF,wheat-breeding-multimodal,aug_ln20,gauss1,53.18467712737993,2.449650308999339,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln20,gauss1,72.62441804120614,2.793552260861601,5.16,25
+gate,wheat-breeding-multimodal,aug_ln20,gauss1,91.50639652155901,3.5852062457867144,1.4,25
+mgcecdl,wheat-breeding-multimodal,aug_ln20,gauss1,79.9873684778622,6.436127198640507,3.8,25
+late_avg,wheat-breeding-multimodal,aug_ln20,gauss1,,,,0
+concat,wheat-breeding-multimodal,aug_ln20,gauss1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln20,gauss1,72.12250937427392,2.7034018092941747,5.52,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln20,gauss3,84.45163912388098,0.7175354890843594,3.32,25
+TMC,wheat-breeding-multimodal,aug_ln20,gauss3,88.62014953197573,2.191339115842642,1.84,25
+QMF,wheat-breeding-multimodal,aug_ln20,gauss3,53.50412546680096,2.4900360322799093,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln20,gauss3,73.25911794087003,2.4276544220039886,5.72,25
+gate,wheat-breeding-multimodal,aug_ln20,gauss3,91.89825017795275,3.6105255989561815,1.48,25
+mgcecdl,wheat-breeding-multimodal,aug_ln20,gauss3,80.85909268162541,6.8575540918713545,3.8,25
+late_avg,wheat-breeding-multimodal,aug_ln20,gauss3,,,,0
+concat,wheat-breeding-multimodal,aug_ln20,gauss3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln20,gauss3,76.75616596666154,3.190494561943939,4.84,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln20,swap1,60.5014399712504,1.2185691385025716,1.0,25
+TMC,wheat-breeding-multimodal,aug_ln20,swap1,50.94008020257842,1.0036622179238874,3.72,25
+QMF,wheat-breeding-multimodal,aug_ln20,swap1,50.645718218780914,0.9969935413746805,4.16,25
+PDF,wheat-breeding-multimodal,aug_ln20,swap1,54.083303962736906,1.0931950119427374,2.04,25
+gate,wheat-breeding-multimodal,aug_ln20,swap1,49.55620781333987,1.6346603914087623,5.08,25
+mgcecdl,wheat-breeding-multimodal,aug_ln20,swap1,47.81921104061412,3.2823735691094797,5.44,25
+late_avg,wheat-breeding-multimodal,aug_ln20,swap1,,,,0
+concat,wheat-breeding-multimodal,aug_ln20,swap1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln20,swap1,43.915929522667845,4.39044266816131,6.56,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln40,drift1,87.769811106088,0.295791340591738,1.52,25
+TMC,wheat-breeding-multimodal,aug_ln40,drift1,77.6494295343306,10.263326640129748,3.16,25
+QMF,wheat-breeding-multimodal,aug_ln40,drift1,43.875235695272906,4.566605980703556,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln40,drift1,57.23009686048942,5.254100416603377,5.56,25
+gate,wheat-breeding-multimodal,aug_ln40,drift1,77.83436684831638,7.711835916788615,3.36,25
+mgcecdl,wheat-breeding-multimodal,aug_ln40,drift1,84.33219935815175,4.970017792232913,2.16,25
+late_avg,wheat-breeding-multimodal,aug_ln40,drift1,,,,0
+concat,wheat-breeding-multimodal,aug_ln40,drift1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln40,drift1,58.80371441853734,7.092161702263445,5.24,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln40,drift3,86.57876756099708,0.754425804856281,1.88,25
+TMC,wheat-breeding-multimodal,aug_ln40,drift3,77.7387265197663,10.23031389877972,3.2,25
+QMF,wheat-breeding-multimodal,aug_ln40,drift3,43.880342309432756,4.69345293631092,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln40,drift3,57.79942690966845,5.587409498523108,5.72,25
+gate,wheat-breeding-multimodal,aug_ln40,drift3,77.77117744542615,8.02096310736051,3.32,25
+mgcecdl,wheat-breeding-multimodal,aug_ln40,drift3,87.46126513963328,5.228216038601909,1.84,25
+late_avg,wheat-breeding-multimodal,aug_ln40,drift3,,,,0
+concat,wheat-breeding-multimodal,aug_ln40,drift3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln40,drift3,61.54700388133506,8.37146476075284,5.04,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln40,gauss1,85.8929976568027,0.4464365060058738,2.84,25
+TMC,wheat-breeding-multimodal,aug_ln40,gauss1,87.2622974434838,3.494352238062672,2.32,25
+QMF,wheat-breeding-multimodal,aug_ln40,gauss1,50.427747283112105,3.181901663749571,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln40,gauss1,72.46207643645533,3.4188162098575976,5.48,25
+gate,wheat-breeding-multimodal,aug_ln40,gauss1,87.37641093122373,3.4385382430827756,2.28,25
+mgcecdl,wheat-breeding-multimodal,aug_ln40,gauss1,87.12248644513954,2.425578307561452,2.56,25
+late_avg,wheat-breeding-multimodal,aug_ln40,gauss1,,,,0
+concat,wheat-breeding-multimodal,aug_ln40,gauss1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln40,gauss1,71.42398908307855,4.264938165919342,5.52,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln40,gauss3,85.57831691053778,0.5211443175015061,3.12,25
+TMC,wheat-breeding-multimodal,aug_ln40,gauss3,87.46395359435603,3.3991931116427163,2.4,25
+QMF,wheat-breeding-multimodal,aug_ln40,gauss3,50.78633948299987,2.691853773900199,7.0,25
+PDF,wheat-breeding-multimodal,aug_ln40,gauss3,73.8889705352556,3.084887929431086,5.56,25
+gate,wheat-breeding-multimodal,aug_ln40,gauss3,86.99012897479453,3.3992129108724582,2.6,25
+mgcecdl,wheat-breeding-multimodal,aug_ln40,gauss3,88.70961646419751,2.6922144784869437,1.88,25
+late_avg,wheat-breeding-multimodal,aug_ln40,gauss3,,,,0
+concat,wheat-breeding-multimodal,aug_ln40,gauss3,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln40,gauss3,74.46649304781536,4.196932180943599,5.44,25
+rgate10 failure channel,wheat-breeding-multimodal,aug_ln40,swap1,56.69689472475129,1.099851124530758,1.16,25
+TMC,wheat-breeding-multimodal,aug_ln40,swap1,50.06048068992909,1.2470133733027922,4.68,25
+QMF,wheat-breeding-multimodal,aug_ln40,swap1,50.83191106393131,1.068565473749646,3.88,25
+PDF,wheat-breeding-multimodal,aug_ln40,swap1,53.1171067795163,1.2299545969003964,2.24,25
+gate,wheat-breeding-multimodal,aug_ln40,swap1,49.82694765988259,1.425982976986937,4.92,25
+mgcecdl,wheat-breeding-multimodal,aug_ln40,swap1,44.77992945427687,1.5771007538776456,6.72,25
+late_avg,wheat-breeding-multimodal,aug_ln40,swap1,,,,0
+concat,wheat-breeding-multimodal,aug_ln40,swap1,,,,0
+consensus_mreg,wheat-breeding-multimodal,aug_ln40,swap1,49.37870832713234,6.881891778369222,4.4,25
+rgate10 failure channel,wheat-breeding-multimodal,clean,drift1,79.56091257463927,0.5870742129511024,1.04,25
+TMC,wheat-breeding-multimodal,clean,drift1,23.12614423408128,6.102383018599806,5.24,25
+QMF,wheat-breeding-multimodal,clean,drift1,22.190421297908486,6.7706879401927695,5.36,25
+PDF,wheat-breeding-multimodal,clean,drift1,18.913773364577988,5.0580279059357585,6.28,25
+gate,wheat-breeding-multimodal,clean,drift1,66.76204025356354,9.587152670153754,2.04,25
+mgcecdl,wheat-breeding-multimodal,clean,drift1,51.56439740830644,10.93534998578168,3.04,25
+late_avg,wheat-breeding-multimodal,clean,drift1,,,,0
+concat,wheat-breeding-multimodal,clean,drift1,,,,0
+consensus_mreg,wheat-breeding-multimodal,clean,drift1,23.8897021351372,6.6579642143166415,5.0,25
+rgate10 failure channel,wheat-breeding-multimodal,clean,drift3,75.47234464237215,0.9376787926986487,1.2,25
+TMC,wheat-breeding-multimodal,clean,drift3,23.22139756596349,6.006325354182922,5.08,25
+QMF,wheat-breeding-multimodal,clean,drift3,22.175177472474502,6.80929898332761,5.08,25
+PDF,wheat-breeding-multimodal,clean,drift3,18.064326954396776,4.6466488930401395,5.96,25
+gate,wheat-breeding-multimodal,clean,drift3,66.67046511838227,9.690274709772487,1.84,25
+mgcecdl,wheat-breeding-multimodal,clean,drift3,52.26885901573395,9.899484078565095,2.96,25
+late_avg,wheat-breeding-multimodal,clean,drift3,,,,0
+concat,wheat-breeding-multimodal,clean,drift3,,,,0
+consensus_mreg,wheat-breeding-multimodal,clean,drift3,19.02359492310315,5.089388697295725,5.88,25
+rgate10 failure channel,wheat-breeding-multimodal,clean,gauss1,79.43563620295969,0.5751342428684119,1.0,25
+TMC,wheat-breeding-multimodal,clean,gauss1,29.852907302601228,2.4886698932022444,3.84,25
+QMF,wheat-breeding-multimodal,clean,gauss1,21.222406661167255,3.1677601766130676,6.2,25
+PDF,wheat-breeding-multimodal,clean,gauss1,21.92701276499705,1.9429194074686855,5.92,25
+gate,wheat-breeding-multimodal,clean,gauss1,55.183368280069175,9.170369634355282,2.12,25
+mgcecdl,wheat-breeding-multimodal,clean,gauss1,43.20638888540373,10.75620957246753,3.32,25
+late_avg,wheat-breeding-multimodal,clean,gauss1,,,,0
+concat,wheat-breeding-multimodal,clean,gauss1,,,,0
+consensus_mreg,wheat-breeding-multimodal,clean,gauss1,22.145819161854543,4.016053143405031,5.6,25
+rgate10 failure channel,wheat-breeding-multimodal,clean,gauss3,76.04367858070093,0.6681213429984969,1.0,25
+TMC,wheat-breeding-multimodal,clean,gauss3,30.13905993592742,2.407238734061112,3.92,25
+QMF,wheat-breeding-multimodal,clean,gauss3,21.39618125454462,3.184477763649863,5.68,25
+PDF,wheat-breeding-multimodal,clean,gauss3,21.199410093372535,1.8558731761362015,5.72,25
+gate,wheat-breeding-multimodal,clean,gauss3,55.805514888851356,7.9964808915969705,2.12,25
+mgcecdl,wheat-breeding-multimodal,clean,gauss3,44.868522659646935,7.312011005153566,2.96,25
+late_avg,wheat-breeding-multimodal,clean,gauss3,,,,0
+concat,wheat-breeding-multimodal,clean,gauss3,,,,0
+consensus_mreg,wheat-breeding-multimodal,clean,gauss3,19.032863475425085,2.6427459211182747,6.6,25
+rgate10 failure channel,wheat-breeding-multimodal,clean,swap1,64.52270269801573,0.9447582458663482,1.12,25
+TMC,wheat-breeding-multimodal,clean,swap1,52.299368808668206,1.0390112230919537,4.16,25
+QMF,wheat-breeding-multimodal,clean,swap1,50.519322453323205,1.031784399020109,5.4,25
+PDF,wheat-breeding-multimodal,clean,swap1,54.28419374490882,1.2605912333621774,2.96,25
+gate,wheat-breeding-multimodal,clean,swap1,48.28610407094609,1.1331843530557648,6.84,25
+mgcecdl,wheat-breeding-multimodal,clean,swap1,50.21248595120713,1.5999878306952562,5.6,25
+late_avg,wheat-breeding-multimodal,clean,swap1,,,,0
+concat,wheat-breeding-multimodal,clean,swap1,,,,0
+consensus_mreg,wheat-breeding-multimodal,clean,swap1,60.67530486577029,3.8581514054431785,1.92,25

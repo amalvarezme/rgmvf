@@ -1,0 +1,71 @@
+{
+ "experiment": "E-A1",
+ "regime": "aug",
+ "datasets": [
+  "forage-grasses-drought",
+  "wheat-breeding-multimodal",
+  "cimmyt-wheat-genomics-phenomics"
+ ],
+ "arms": [
+  "rgate10",
+  "rgate9_vdrop",
+  "agreement-only",
+  "energy-only",
+  "keep-gate-only",
+  "conflict-factor-only",
+  "sensor-check",
+  "poe_agree"
+ ],
+ "trained": [
+  "rgate10",
+  "rgate9_vdrop",
+  "keep-gate-only",
+  "conflict-factor-only",
+  "sensor-check",
+  "poe_agree"
+ ],
+ "seeds": [
+  42,
+  123,
+  456,
+  789,
+  1024
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "score_seeds": [
+  42
+ ],
+ "lr_file": "results_real_v4/lr.json",
+ "lr": {
+  "forage-grasses-drought": {
+   "rgate10": 0.003,
+   "rgate9_vdrop": 0.003,
+   "keep-gate-only": 0.003,
+   "conflict-factor-only": 0.003,
+   "sensor-check": null,
+   "poe_agree": 0.003
+  },
+  "wheat-breeding-multimodal": {
+   "rgate10": 0.003,
+   "rgate9_vdrop": 0.003,
+   "keep-gate-only": 0.003,
+   "conflict-factor-only": 0.003,
+   "sensor-check": null,
+   "poe_agree": 0.003
+  },
+  "cimmyt-wheat-genomics-phenomics": {
+   "rgate10": 0.001,
+   "rgate9_vdrop": 0.001,
+   "keep-gate-only": 0.001,
+   "conflict-factor-only": 0.001,
+   "sensor-check": null,
+   "poe_agree": 0.001
+  }
+ }
+}

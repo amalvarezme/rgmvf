@@ -5,7 +5,7 @@ Code, data preparation and result summaries for the manuscript
 
 RGMVF is a gated product of experts that weights each view of a sample by its
 per-sample reliability, detects the failed views of each sample with a
-parameter-free failure score, and explains each prediction by the relevance of
+parameter-free reliability score, and explains each prediction by the relevance of
 its views. In the code the proposed arm is `rgate10` (`restructure/poc/models.py`).
 
 ## Layout
@@ -19,11 +19,18 @@ its views. In the code the proposed arm is `rgate10` (`restructure/poc/models.py
 | `restructure/poc/report_real.py`, `stats_ranking.py`, `stats_graded.py` | Corrected t-tests with Holm, Friedman ranking with Wilcoxon post-hoc, graded-set tests |
 | `restructure/poc/illus.py`, `*_plots.py` | Illustrative run and the paper's figures |
 | `restructure/poc/tests/` | Invariant tests (pytest) |
+| `restructure/poc/e_a1_report.py`, `e_d1.py`, `e_r1.py`, `e_r2.py`, `e_s1.py`, `v5_plots.py` | Ablation (E-A1), fair detection (E-D1), external relevance check (E-R1), relevance-channel ablation (E-R2), per-dataset ranking (E-S1) and the final figures |
+| `restructure/poc/results_real_v5/` | Result tables and significance tests of E-A1, E-D1, E-R1, E-R2 and E-S1 |
 | `restructure/poc/results_real_v4/` | Results of `rgate10` on the real data, overall ranking (`RANKING.md`) |
 | `restructure/poc/results_real/` | Results of the other arms on the real data |
 | `restructure/poc/results_synth_s20/` | Graded synthetic set, 20 seeds (`GRADED_TESTS.md`) |
 | `datasets/<slug>/` | Official preparation (`prep.py`, `PREPARATION.md`), grouped splits and quality checks |
 | `skills/experimental-implementation/assets/kit/ps_figures.py` | Figure helpers used by the plotting scripts |
+
+## Manuscript
+
+- [Manuscript (PDF)](paper/rgmvf-manuscript.pdf)
+- [Supplementary Material (PDF)](paper/rgmvf-supplementary.pdf)
 
 ## Data
 

@@ -1,0 +1,34 @@
+{
+ "experiment": "E-R1",
+ "seeds": [
+  42,
+  123,
+  456,
+  789,
+  1024
+ ],
+ "sources": {
+  "1024": "results_real_v5/ablation_rel.npz",
+  "123": "results_real_v5/ablation_rel.npz",
+  "42": "results_real_v5/ablation_rel.npz",
+  "456": "results_real_v5/ablation_rel.npz",
+  "789": "results_real_v5/ablation_rel.npz"
+ },
+ "rows_total": 3489,
+ "rows_thermal_missing": 315,
+ "rows_used": 3174,
+ "predicted_class_stored": true,
+ "page": {
+  "L": 4708.0,
+  "p_one_sided": 2.596965606381365e-05,
+  "method": "asymptotic",
+  "n_genotypes": 383
+ },
+ "jonckheere": {
+  "z": 12.345283576172001,
+  "p_one_sided": 2.582596325639023e-35,
+  "cells": 821,
+  "n_genotypes": 390
+ },
+ "mixed_model_status": "fitted"
+}

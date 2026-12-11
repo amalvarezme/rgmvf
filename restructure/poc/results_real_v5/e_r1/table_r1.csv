@@ -1,0 +1,5 @@
+Quantity,Estimate,CI lower,CI upper,Statistic,p,n genotypes
+"Page's trend test, dates ordered by soil-water deficit",,,,4708.0,2.596965606381365e-05,383
+"Mixed model, date_order slope",0.2563829121696939,0.23537737438912762,0.27738844995026013,23.922323691659823,1.7942606741972932e-126,390
+"Mixed model, predicted_class effect",,,,1461.6123154537097,0.0,390
+Jonckheere-Terpstra against drought-score class (internal consistency only),,,,12.345283576172001,2.582596325639023e-35,390

@@ -6,6 +6,8 @@ usage:
   python real.py shift  [--datasets ...] [--arms ...] [--seeds ...]
   python real.py dev    [--datasets ...] [--arms ...]           # development split inside the training fold (seed 42)
   python real.py probe                                           # timing probe: forage, seed 42, fold 0, aug, all arms
+  python real.py ablation [--datasets ...] [--arms ...] [--seeds ...] [--folds ...] --lr-file results_real_v4/lr.json
+                                                                 # E-A1 (protocol v02, 7A): regime aug, every condition
 
 Data come from datasets/<slug>/prepared (table and views.json) and datasets/<slug>/splits.json (grouped folds per
 seed). Standardization and imputation are fitted on the training fold; a missing value becomes the training mean
@@ -42,6 +44,14 @@ DATASETS = {  # slug -> column holding the unit left out by the shift split (H4)
 ARMS = ["concat", "late_avg", "hgb", "tmc", "qmf", "pdf", "gate", "mgcecdl", "consensus_mreg"]
 ABLATIONS = ["consensus_mreg_notyp", "consensus_mreg_noagr", "consensus_mreg_nodistill", "consensus_typ_nores",
              "consensus_mreg_gce", "consensus_mreg_masked"]
+# E-A1 (protocol v02, Section 7A): the arm labels the protocol uses. agreement-only and energy-only differ from rgate10
+# only in the reported failure score, which enters no loss, so the ablation stage reads them from the rgate10 network
+# (models.failure_scores); sensor-check has no trained model (models.SensorCheck) and is read only as a detector.
+E_A1_ARMS = ["rgate10", "rgate9_vdrop", "agreement-only", "energy-only", "keep-gate-only", "conflict-factor-only",
+             "sensor-check", "poe_agree"]
+E_A1_DERIVED = {"agreement-only": ("rgate10", "agreement"), "energy-only": ("rgate10", "energy")}
+E_A1_DETECTION_ONLY = {"agreement-only", "energy-only", "sensor-check"}
+SCORE_SEED = 42  # E-A1 Figure A-d pools the out-of-fold test samples of seed 42
 LRS = [3e-4, 1e-3, 3e-3]
 SEEDS = [42, 123, 456, 789, 1024]
 REGIMES = ["clean", "aug", "aug_ln20", "aug_ln40"]
@@ -150,7 +160,15 @@ def relevance_channel(predict, X, rel):
     return predict.relevance(X) if hasattr(predict, "relevance") else rel
 
 
-def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False):
+def score_rows(add, cond, rel, mask, k):
+    """Detection rows of one per-view failure score (higher = more reliable) against a corruption mask."""
+    if rel is not None and mask.any() and not mask.all():
+        add(cond, "detect_auroc", 100 * roc_auc_score(mask.ravel(), -rel.ravel()))
+        if k == 1:
+            add(cond, "detect_top1", 100 * (rel.argmin(1) == mask.argmax(1)).mean())
+
+
+def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False, store=(), h5=True, score_dir=None):
     t0 = time.time()
     ds = load_dataset(slug, root)
     tr, te = fold_indices(ds, seed, fold)
@@ -162,6 +180,7 @@ def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False):
     rows = []
     add = lambda c, m, v: rows.append((slug, seed, fold, regime, arm, c, m, float(v)))  # noqa: E731
     rng0 = 1_000_003 * seed + 1009 * fold
+    scores = {}  # E-D1: per-view scores of the conditions named in `store`, with their masks (--store-scores)
     for i, (kind, k) in enumerate(conditions(len(ds.views))):
         cond = kind if kind == "clean" else f"{kind}{k}"
         Xc, mask = corrupt(Xte, yte, ds.views, kind, k, np.random.default_rng(rng0 + i))
@@ -173,6 +192,8 @@ def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False):
             add(cond, "detect_auroc", 100 * roc_auc_score(mask.ravel(), -rel.ravel()))
             if k == 1:
                 add(cond, "detect_top1", 100 * (rel.argmin(1) == mask.argmax(1)).mean())
+        if rel is not None and (cond in store or kind in store):
+            scores[f"{cond}|mask"], scores[f"{cond}|rel"] = mask, rel.astype(np.float32)
     # natural missing views: rows of the test fold with at least one view entirely missing
     nm = natural_missing(ds.X[te], ds.views)
     sub = nm.any(1)
@@ -182,8 +203,13 @@ def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False):
         add("natural", "n_rows", sub.sum())
         if rel is not None and nm[sub].any() and not nm[sub].all():
             add("natural", "detect_auroc", 100 * roc_auc_score(nm[sub].ravel(), -rel[sub].ravel()))
+        if rel is not None and "natural" in store:
+            scores["natural|rows"], scores["natural|mask"] = np.where(sub)[0], nm[sub]
+            scores["natural|rel"] = rel[sub].astype(np.float32)
+    if scores and score_dir is not None:  # E-D1: one file per job, <score_dir>/<dataset>|<arm>|<regime>|<seed>|<fold>.npz
+        np.savez_compressed(Path(score_dir) / f"{slug}|{arm}|{regime}|{seed}|{fold}.npz", te=te, **scores)
     extra = None
-    if regime == "aug":  # H5 on the clean test fold, read on the relevance channel when the arm reports one (A1)
+    if regime == "aug" and h5:  # H5 on the clean test fold, read on the relevance channel when the arm reports one (A1)
         proba = lambda A: predict(A)[0]  # noqa: E731
         phi = view_shapley(proba, Xte, yte, ds.views)
         rel = relevance_channel(predict, Xte, rel)
@@ -199,6 +225,97 @@ def main_job(slug, root, arm, seed, fold, regime, lr, keep_rel=False):
             if keep_rel:
                 extra = (te, rel.astype(np.float32))
     return rows, (slug, seed, fold, regime, arm, epochs, time.time() - t0), extra
+
+
+def ablation_job(slug, root, base, reported, seed, fold, lr, keep_scores=False):
+    """E-A1 (protocol v02, Section 7A): one network trained in regime `aug` on one fold x seed pair, scored on every
+    test condition of Section 5, with the rows of every arm in `reported` that it carries.
+
+    base is a models.MODELS arm or "sensor-check". A reported arm in E_A1_DERIVED reads its failure score from the
+    base rgate10 network (models.failure_scores); a detection-only arm writes detection rows only. Returns
+    (rows, timing, history, extras): rows in the main_metrics schema; history one record per epoch (validation
+    balanced accuracy, and every loss term for an rgate10-family arm, illus.train_logged); extras holds, for rgate10,
+    the relevance channel and the predicted class on the clean test fold (E-R1) and, when keep_scores, every
+    reported arm's per-view failure score and the corruption masks of every condition (E-A1 Figure A-d)."""
+    import torch
+
+    from illus import train_logged
+    from models import SensorCheck, failure_scores
+
+    t0 = time.time()
+    ds = load_dataset(slug, root)
+    tr, te = fold_indices(ds, seed, fold)
+    itr, iva = inner_split(ds, tr, seed)
+    Z = standardize(ds.X, tr)
+    y, regime_train = _labels(ds, "aug", seed, fold, itr, iva)
+    hist, epochs, net, det = [], 0, None, None
+    if base == "sensor-check":
+        det = SensorCheck(ds.views).fit(Z[itr])
+    else:
+        net, hist = train_logged(base, ds.views, ds.K, Z[itr], y[itr], Z[iva], y[iva], seed, lr, regime=regime_train)
+        epochs = len(hist)
+
+    def outputs(X):
+        if det is not None:
+            return None, {"sensor-check": det.score(X)}, None
+        with torch.no_grad():
+            out = net(torch.tensor(X, dtype=torch.float32))
+        rels = {base: out["rel"].numpy()}
+        for arm, (src, kind) in E_A1_DERIVED.items():
+            if src == base and arm in reported:
+                rels[arm] = failure_scores(out["agree"], out["typ_one"], out["zero_view"])[kind].numpy()
+        return out["logp"].exp().numpy(), rels, out
+
+    Xte, yte = Z[te], ds.y[te]
+    rows, arrays = [], {"te": te}
+    rng0 = 1_000_003 * seed + 1009 * fold  # the main campaign's per-condition corruption seeds (main_job)
+    nm = natural_missing(ds.X[te], ds.views)
+    sub = nm.any(1)
+    tests = [(kind if kind == "clean" else f"{kind}{k}", kind, k) for kind, k in conditions(len(ds.views))]
+    for i, (cond, kind, k) in enumerate(tests):
+        Xc, mask = corrupt(Xte, yte, ds.views, kind, k, np.random.default_rng(rng0 + i))
+        p, rels, out = outputs(Xc)
+        for arm in reported:
+            add = lambda c, m, v, arm=arm: rows.append((slug, seed, fold, "aug", arm, c, m, float(v)))  # noqa: E731
+            if p is not None and arm not in E_A1_DETECTION_ONLY:
+                add(cond, "bacc", 100 * balanced_accuracy_score(yte, p.argmax(1)))
+                add(cond, "nll", -np.log(np.clip(p[np.arange(len(yte)), yte], 1e-12, 1)).mean())
+                add(cond, "ece", 100 * ece(p, yte))
+            score_rows(add, cond, rels.get(arm), mask, k)
+            if keep_scores and arm in rels:
+                arrays[f"{cond}|{arm}"] = rels[arm].astype(np.float32)
+        if keep_scores:
+            arrays[f"{cond}|mask"] = mask
+        if cond == "clean":
+            p_clean, rels_clean, out_clean = p, rels, out
+    if sub.sum() >= 20 and len(np.unique(yte[sub])) > 1:
+        for arm in reported:
+            add = lambda c, m, v, arm=arm: rows.append((slug, seed, fold, "aug", arm, c, m, float(v)))  # noqa: E731
+            if p_clean is not None and arm not in E_A1_DETECTION_ONLY:
+                add("natural", "bacc", 100 * balanced_accuracy_score(yte[sub], p_clean[sub].argmax(1)))
+                add("natural", "n_rows", sub.sum())
+            rel = rels_clean.get(arm)
+            if rel is not None and nm[sub].any() and not nm[sub].all():
+                add("natural", "detect_auroc", 100 * roc_auc_score(nm[sub].ravel(), -rel[sub].ravel()))
+        if keep_scores:
+            arrays["natural|rows"], arrays["natural|mask"] = np.where(sub)[0], nm[sub]
+    extras = {"scores": arrays if keep_scores else None, "rel": None}
+    if base == "rgate10" and out_clean is not None and "relevance" in out_clean:
+        extras["rel"] = (te, out_clean["relevance"].numpy().astype(np.float32), p_clean.argmax(1).astype(np.int8))
+    for h in hist:
+        h.update(dataset=slug, arm=base, seed=seed, fold=fold)
+    return rows, (slug, seed, fold, "aug", base, epochs, time.time() - t0), hist, extras
+
+
+def ablation_plan(arms):
+    """The networks the ablation stage trains for the requested arms: base -> the reported arms it carries."""
+    plan = {}
+    for arm in arms:
+        base = E_A1_DERIVED.get(arm, (arm, None))[0]
+        plan.setdefault(base, [])
+        if arm not in plan[base]:
+            plan[base].append(arm)
+    return plan  # a derived arm requested alone still trains its base; the base's own rows are then not written
 
 
 DEV_DATASETS = ["forage-grasses-drought", "wheat-breeding-multimodal"]  # CIMMYT is kept out of development
@@ -252,9 +369,56 @@ def load_lr(out: Path):
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+def ablation_lr(lrs: dict, slug: str, arm: str) -> float | None:
+    """E-A1 learning rate: the arm's own entry when the lr file has one, else rgate10's (the arm is rgate10 with one
+    component changed, so it inherits rgate10's searched value). None for sensor-check, which trains nothing."""
+    if arm == "sensor-check":
+        return None
+    d = lrs.get(slug, {})
+    if arm in d:
+        return d[arm]
+    if "rgate10" not in d:
+        raise SystemExit(f"no learning rate for {arm} or rgate10 on {slug}: pass --lr-file with a searched rgate10 value")
+    return d["rgate10"]
+
+
+def run_ablation(a, lrs: dict, out: Path):
+    """E-A1 stage: writes ablation_metrics.csv (main_metrics schema), ablation_timing.csv, ablation_history.csv,
+    ablation_rel.npz (rgate10 relevance channel and predicted class, clean test fold, for E-R1) and, for the seeds in
+    --score-seeds, ablation_scores/<dataset>|<base arm>|<seed>|<fold>.npz (per-view failure scores and masks)."""
+    plan = ablation_plan(a.arms)
+    score_seeds = set(a.score_seeds)
+    J = [(s, a.root, base, rep, seed, f, ablation_lr(lrs, s, base), seed in score_seeds)
+         for s in a.datasets for base, rep in plan.items() for seed in a.seeds for f in a.folds]
+    R = Parallel(a.jobs)(delayed(ablation_job)(*j) for j in J)
+    pd.DataFrame([r for rows, _, _, _ in R for r in rows],
+                 columns="dataset seed fold regime arm condition metric value".split()).to_csv(out / "ablation_metrics.csv", index=False)
+    pd.DataFrame([t for _, t, _, _ in R], columns="dataset seed fold regime arm epochs seconds".split()).to_csv(
+        out / "ablation_timing.csv", index=False)
+    hist = [h for _, _, H, _ in R for h in H]
+    if hist:
+        h = pd.DataFrame(hist)
+        lead = ["dataset", "arm", "seed", "fold", "epoch"]
+        h[lead + [c for c in h.columns if c not in lead]].to_csv(out / "ablation_history.csv", index=False)
+    rel = {f"{j[0]}|rgate10|{j[4]}|{j[5]}": e["rel"] for j, (_, _, _, e) in zip(J, R) if e["rel"] is not None}
+    if rel:
+        np.savez_compressed(out / "ablation_rel.npz", **{k + "|idx": v[0] for k, v in rel.items()},
+                            **{k + "|rel": v[1] for k, v in rel.items()}, **{k + "|pred": v[2] for k, v in rel.items()})
+    sdir = out / "ablation_scores"
+    for j, (_, _, _, e) in zip(J, R):
+        if e["scores"] is not None:
+            sdir.mkdir(exist_ok=True)
+            np.savez_compressed(sdir / f"{j[0]}|{j[2]}|{j[4]}|{j[5]}.npz", **e["scores"])
+    (out / "ablation_config.json").write_text(json.dumps(
+        {"experiment": "E-A1", "regime": "aug", "datasets": a.datasets, "arms": a.arms, "trained": list(plan),
+         "seeds": a.seeds, "folds": a.folds, "score_seeds": sorted(score_seeds), "lr_file": a.lr_file,
+         "lr": {s: {b: ablation_lr(lrs, s, b) for b in plan} for s in a.datasets}}, indent=1))
+    print("wrote", out, len(J), "jobs")
+
+
 def cli():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["lr", "main", "shift", "probe", "dev"])
+    ap.add_argument("stage", choices=["lr", "main", "shift", "probe", "dev", "ablation"])
     ap.add_argument("--root", default="../..")
     ap.add_argument("--out", default="results_real")
     ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
@@ -263,11 +427,24 @@ def cli():
     ap.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     ap.add_argument("--folds", nargs="+", type=int, default=list(range(5)))
     ap.add_argument("--jobs", type=int, default=22)
+    ap.add_argument("--lr-file", default=None, help="learning rates (lr.json shape) instead of <out>/lr.json")
+    ap.add_argument("--store-scores", nargs="*", default=[],
+                    help="main: store per-view scores of these conditions or kinds (e.g. dropout natural) under "
+                         "<out>/main_scores/ (E-D1)")
+    ap.add_argument("--no-h5", action="store_true", help="main: skip the H5 explanation measures (Shapley, deletion)")
+    ap.add_argument("--score-seeds", nargs="*", type=int, default=[SCORE_SEED],
+                    help="ablation: seeds whose per-view failure scores are stored (Figure A-d)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(exist_ok=True)
-    lrs = load_lr(out)
+    lrs = json.loads(Path(a.lr_file).read_text()) if a.lr_file else load_lr(out)
     lr_of = lambda s, arm: lrs.get(s, {}).get(arm, 3e-3)  # noqa: E731
+
+    if a.stage == "ablation":
+        if a.arms == ARMS + ABLATIONS:
+            a.arms = list(E_A1_ARMS)
+        run_ablation(a, lrs, out)
+        return
 
     if a.stage == "lr":
         J = [(s, a.root, arm, f, lr) for s in a.datasets for arm in a.arms if arm != "hgb" for f in range(5) for lr in LRS]
@@ -309,9 +486,13 @@ def cli():
 
     if a.stage == "probe":
         a.datasets, a.seeds, a.folds, a.regimes = ["forage-grasses-drought"], [42], [0], ["aug"]
+    sdir = None
+    if a.store_scores:
+        sdir = out / f"{'probe' if a.stage == 'probe' else 'main'}_scores"
+        sdir.mkdir(exist_ok=True)
     J = [(s, a.root, arm, seed, f, r, lr_of(s, arm), r == "aug" and arm not in ("hgb", "concat"))
          for s in a.datasets for arm in a.arms for seed in a.seeds for f in a.folds for r in a.regimes]
-    R = Parallel(a.jobs)(delayed(main_job)(*j) for j in J)
+    R = Parallel(a.jobs)(delayed(main_job)(*j, store=tuple(a.store_scores), h5=not a.no_h5, score_dir=sdir) for j in J)
     tag = "probe" if a.stage == "probe" else "main"
     pd.DataFrame([r for rows, _, _ in R for r in rows],
                  columns="dataset seed fold regime arm condition metric value".split()).to_csv(out / f"{tag}_metrics.csv", index=False)
