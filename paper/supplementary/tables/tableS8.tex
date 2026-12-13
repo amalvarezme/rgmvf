@@ -1,0 +1,50 @@
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llrrrrrrrrrr@{}}
+\caption{Balanced accuracy (BA, \%, with its standard deviation over the 25 fold--seed pairs) and negative log-likelihood (NLL) of RGMVF, the fusion-weight arm, the \texttt{keep-gate-only} and \texttt{conflict-factor-only} ablations and \texttt{poe\_agree} in the \texttt{aug} regime under each test condition (E-A1). The last line of each dataset averages the nine conditions with equal weight. The half-of-the-views conditions corrupt 5 views on Forage and 3 on WBMD and CIMMYT.}\label{tab:S8}\\
+\toprule
+&&\multicolumn{2}{c}{RGMVF (ours)}&\multicolumn{2}{c}{fusion-weight arm}&\multicolumn{2}{c}{\texttt{keep-gate-only}}&\multicolumn{2}{c}{\texttt{conflict-factor-only}}&\multicolumn{2}{c}{\texttt{poe\_agree}}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Dataset & Condition & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL\\
+\midrule\endfirsthead
+\multicolumn{12}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+&&\multicolumn{2}{c}{RGMVF (ours)}&\multicolumn{2}{c}{fusion-weight arm}&\multicolumn{2}{c}{\texttt{keep-gate-only}}&\multicolumn{2}{c}{\texttt{conflict-factor-only}}&\multicolumn{2}{c}{\texttt{poe\_agree}}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Dataset & Condition & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL & BA (sd) & NLL\\
+\midrule\endhead
+\midrule\multicolumn{12}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & \texttt{clean} & 74.64 (1.87) & 0.49 & 74.64 (1.87) & 0.49 & 74.64 (1.88) & 0.49 & 74.37 (2.29) & 0.50 & 72.52 (1.78) & 1.88\\
+ & \texttt{gauss1} & 73.54 (2.31) & 0.50 & 73.54 (2.31) & 0.50 & 73.62 (2.34) & 0.49 & 73.02 (2.72) & 0.51 & 71.53 (2.05) & 1.77\\
+ & \texttt{gauss5} & 68.88 (3.73) & 0.55 & 68.88 (3.73) & 0.55 & 69.09 (3.59) & 0.54 & 66.79 (4.69) & 0.59 & 63.45 (2.90) & 1.50\\
+ & \texttt{swap1} & 71.78 (2.60) & 0.53 & 71.78 (2.60) & 0.53 & 71.47 (2.57) & 0.53 & 71.94 (2.69) & 0.54 & 69.00 (2.41) & 1.97\\
+ & \texttt{drift1} & 73.37 (1.84) & 0.49 & 73.37 (1.84) & 0.49 & 73.13 (2.11) & 0.49 & 72.31 (2.55) & 0.51 & 71.14 (1.83) & 1.80\\
+ & \texttt{drift5} & 58.82 (3.63) & 0.59 & 58.82 (3.63) & 0.59 & 58.60 (4.11) & 0.59 & 57.07 (4.75) & 0.64 & 57.27 (4.41) & 1.78\\
+ & \texttt{dropout1} & 74.34 (1.68) & 0.49 & 74.34 (1.68) & 0.49 & 74.38 (2.08) & 0.49 & 73.47 (2.18) & 0.50 & 72.41 (1.78) & 1.71\\
+ & \texttt{dropout5} & 72.41 (2.38) & 0.56 & 72.41 (2.38) & 0.56 & 72.59 (2.88) & 0.55 & 60.02 (7.55) & 0.59 & 72.57 (1.99) & 1.01\\
+ & \texttt{natural} & 56.31 (14.88) & -- & 56.31 (14.88) & -- & 54.90 (14.23) & -- & 57.35 (13.57) & -- & 48.94 (11.94) & --\\
+\cmidrule(l){2-12}
+ & \emph{mean of the nine} & 69.34 & -- & 69.34 & -- & 69.16 & -- & 67.37 & -- & 66.54 & --\\
+\midrule
+WBMD & \texttt{clean} & 67.94 (1.66) & 0.44 & 67.94 (1.66) & 0.44 & 67.99 (1.83) & 0.44 & 68.22 (2.04) & 0.44 & 56.31 (0.98) & 0.86\\
+ & \texttt{gauss1} & 63.16 (1.89) & 0.50 & 63.16 (1.89) & 0.50 & 63.61 (2.00) & 0.49 & 64.35 (2.20) & 0.49 & 52.41 (1.08) & 0.97\\
+ & \texttt{gauss3} & 52.12 (1.56) & 0.69 & 52.12 (1.56) & 0.69 & 52.43 (1.36) & 0.68 & 53.65 (1.77) & 0.67 & 44.10 (1.48) & 1.38\\
+ & \texttt{swap1} & 57.18 (1.99) & 0.79 & 57.18 (1.99) & 0.79 & 57.26 (1.97) & 0.80 & 58.30 (2.02) & 0.80 & 50.73 (1.10) & 1.18\\
+ & \texttt{drift1} & 61.59 (2.19) & 0.51 & 61.59 (2.19) & 0.51 & 62.40 (2.11) & 0.50 & 63.05 (3.09) & 0.51 & 51.87 (1.04) & 1.04\\
+ & \texttt{drift3} & 41.40 (4.63) & 1.03 & 41.40 (4.63) & 1.03 & 43.01 (3.77) & 0.96 & 44.64 (4.92) & 0.97 & 37.43 (2.21) & 1.94\\
+ & \texttt{dropout1} & 65.13 (1.73) & 0.50 & 65.13 (1.73) & 0.50 & 64.97 (2.05) & 0.50 & 64.78 (2.34) & 0.50 & 54.61 (1.21) & 0.77\\
+ & \texttt{dropout3} & 55.47 (2.23) & 0.75 & 55.47 (2.23) & 0.75 & 55.64 (2.45) & 0.74 & 52.47 (2.09) & 0.75 & 53.01 (1.51) & 0.67\\
+ & \texttt{natural} & 57.07 (2.35) & -- & 57.07 (2.35) & -- & 56.76 (2.06) & -- & 56.06 (2.26) & -- & 49.78 (0.69) & --\\
+\cmidrule(l){2-12}
+ & \emph{mean of the nine} & 57.90 & -- & 57.90 & -- & 58.23 & -- & 58.39 & -- & 50.03 & --\\
+\midrule
+CIMMYT & \texttt{clean} & 60.81 (1.81) & 0.82 & 60.81 (1.81) & 0.82 & 60.88 (1.73) & 0.82 & 61.13 (1.72) & 0.81 & 59.12 (1.84) & 1.03\\
+ & \texttt{gauss1} & 59.35 (1.77) & 0.84 & 59.35 (1.77) & 0.84 & 59.35 (1.69) & 0.84 & 59.60 (1.43) & 0.84 & 58.27 (1.89) & 1.00\\
+ & \texttt{gauss3} & 55.49 (1.39) & 0.91 & 55.49 (1.39) & 0.91 & 55.39 (1.48) & 0.91 & 55.76 (1.36) & 0.90 & 55.87 (2.15) & 0.98\\
+ & \texttt{swap1} & 54.98 (1.38) & 0.93 & 54.98 (1.38) & 0.93 & 54.88 (1.38) & 0.93 & 55.43 (1.43) & 0.92 & 54.89 (1.71) & 1.11\\
+ & \texttt{drift1} & 58.63 (1.38) & 0.85 & 58.63 (1.38) & 0.85 & 58.64 (1.58) & 0.86 & 59.08 (1.40) & 0.85 & 57.38 (1.71) & 1.04\\
+ & \texttt{drift3} & 52.36 (1.66) & 0.97 & 52.36 (1.66) & 0.97 & 52.11 (1.60) & 0.99 & 52.05 (2.13) & 0.98 & 52.59 (2.17) & 1.13\\
+ & \texttt{dropout1} & 59.56 (1.75) & 0.84 & 59.56 (1.75) & 0.84 & 59.55 (1.69) & 0.84 & 59.20 (1.63) & 0.84 & 58.63 (1.70) & 0.97\\
+ & \texttt{dropout3} & 55.69 (1.39) & 0.91 & 55.69 (1.39) & 0.91 & 55.63 (1.50) & 0.91 & 52.77 (1.69) & 0.94 & 56.62 (1.62) & 0.92\\
+ & \texttt{natural} & 60.70 (1.72) & -- & 60.70 (1.72) & -- & 60.81 (1.59) & -- & 61.28 (1.69) & -- & 59.41 (1.99) & --\\
+\cmidrule(l){2-12}
+ & \emph{mean of the nine} & 57.51 & -- & 57.51 & -- & 57.47 & -- & 57.37 & -- & 56.98 & --\\
+\end{longtable}}

@@ -23,11 +23,13 @@ its views. In the code the proposed arm is `rgate10` (`restructure/poc/models.py
 | `restructure/poc/e_r3.py`, `e_r3_fusion.py`, `e_r1_loo.py`, `e_r1_closer.py` | Leave-one-out score against the relevance weight, the fusion weight and the head log-probability (E-R3), and E-R1 read on the leave-one-out score; both added after the declared experiments |
 | `restructure/poc/solver_check.py`, `solver_cycle.py`, `settled_time.py`, `shapley_time.py` | Convergence of the relevance solver and wall time of the rankings and of exact Shapley values (`results_solver/`) |
 | `restructure/poc/partial.py` | Partially missing views, E-P1 (`results_partial/`) |
-| `restructure/poc/identifiability.py` | Numerical check of Proposition 1 |
+| `restructure/poc/identifiability.py` | Numerical check of Proposition 1 and of Supplementary Section S5 |
 | `restructure/poc/results_real_v5/` | Result tables and significance tests of E-A1, E-D1, E-R1, E-R2, E-R3 and E-S1 |
 | `restructure/poc/results_real_v4/` | Results of `rgate10` on the real data, overall ranking (`RANKING.md`) |
 | `restructure/poc/results_real/` | Results of the other arms on the real data |
 | `restructure/poc/results_synth_s20/` | Graded synthetic set, 20 seeds (`GRADED_TESTS.md`) |
+| `restructure/poc/results_illus_v03/` | Illustrative run (Supplementary Section S3); the `.npz` files kept are those the supplement builder reads |
+| `paper/supplementary/` | Supplement source; `build_supplementary.py` rebuilds Tables S1-S16 and Figures S1-S6 from the stored outputs and records every check in `CROSSCHECK.md` |
 | `datasets/<slug>/` | Official preparation (`prep.py`, `PREPARATION.md`), grouped splits and quality checks |
 | `skills/experimental-implementation/assets/kit/ps_figures.py` | Figure helpers used by the plotting scripts |
 

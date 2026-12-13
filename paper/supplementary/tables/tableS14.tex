@@ -1,0 +1,36 @@
+{\scriptsize\setlength{\tabcolsep}{0.45pt}
+\begin{longtable}{@{}llrrrrrrr@{}}
+\caption{The leave-one-out score $\Delta_m$ against the relevance weight $\tilde w_m$ and the head log-probability (E-R3, added after the declared experiments and not declared in advance): four rankings of the views of the same 25 networks per dataset, \texttt{aug} regime, clean test data, each computed from one forward pass without labels. Solved to convergence: the same objective with damping 0.02 and 3000 steps. Leave one view out: the fall of the fused log-probability of the predicted class when one view is dropped from the weighted sum. Head log-probability: the log-probability that the head of the view gives to the predicted class. Differences are the score of the row minus the relevance weight, with the corrected 95\,\% confidence interval and the corrected resampled $t$-test, Holm-adjusted over the three datasets within each score and measure. Stability is the Spearman correlation between seeds, one value per dataset, without a test. Leaving one view out resembles the deletion gap by construction. The last block compares the leave-one-out score $\Delta_m$ with the fusion weight $w_m$ (E-R3c): it pairs the leave-one-out arm of E-R3 with the fusion-weight arm of E-R2 on the same 25 fold-seed networks per dataset, with the mean difference, its corrected 95\,\% confidence interval, the number of networks where the leave-one-out score is higher, and the Holm-adjusted $p$ over the three datasets within each measure.}\label{tab:S14}\\
+\toprule
+ & & \multicolumn{3}{c}{Deletion gap (points)} & \multicolumn{3}{c}{Shapley agreement (Spearman)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Dataset & Score & Mean (SD) & Difference [95\,\% CI] & Holm $p$ & Mean (SD) & Difference [95\,\% CI] & Holm $p$ & Stability\\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+ & & \multicolumn{3}{c}{Deletion gap (points)} & \multicolumn{3}{c}{Shapley agreement (Spearman)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Dataset & Score & Mean (SD) & Difference [95\,\% CI] & Holm $p$ & Mean (SD) & Difference [95\,\% CI] & Holm $p$ & Stability\\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & Relevance weight $\tilde w_m$ & 3.8 (0.6) & -- & -- & 0.54 (0.05) & -- & -- & 0.32\\
+ & \quad solved to convergence & 3.8 (0.6) & 0.02 [$-$0.02, 0.06] & 0.67 & 0.54 (0.05) & 0.000 [$-$0.002, 0.002] & 1.00 & 0.32\\
+ & Leave one view out, $\Delta_m$ & 4.0 (0.6) & 0.16 [0.08, 0.25] & 0.0012 & 0.57 (0.06) & 0.026 [0.009, 0.042] & 0.0037 & 0.40\\
+ & Head log-probability & 3.5 (0.6) & $-$0.30 [$-$0.58, $-$0.01] & 0.14 & 0.58 (0.05) & 0.038 [0.017, 0.059] & 0.0012 & 0.69\\
+\midrule
+WBMD & Relevance weight $\tilde w_m$ & 10.7 (1.0) & -- & -- & 0.56 (0.02) & -- & -- & 0.59\\
+ & \quad solved to convergence & 10.7 (1.1) & 0.05 [$-$0.23, 0.34] & 0.7 & 0.55 (0.02) & $-$0.001 [$-$0.005, 0.004] & 1.00 & 0.57\\
+ & Leave one view out, $\Delta_m$ & 12.3 (1.0) & 1.60 [1.13, 2.07] & $8.5\times10^{-7}$ & 0.65 (0.02) & 0.096 [0.070, 0.121] & $9.0\times10^{-8}$ & 0.63\\
+ & Head log-probability & 10.3 (1.0) & $-$0.37 [$-$0.87, 0.13] & 0.14 & 0.64 (0.02) & 0.080 [0.058, 0.102] & $1.9\times10^{-7}$ & 0.86\\
+\midrule
+CIMMYT & Relevance weight $\tilde w_m$ & 7.6 (0.5) & -- & -- & 0.33 (0.03) & -- & -- & 0.53\\
+ & \quad solved to convergence & 7.3 (0.6) & $-$0.26 [$-$0.41, $-$0.11] & 0.0041 & 0.33 (0.03) & 0.004 [0.001, 0.006] & 0.014 & 0.51\\
+ & Leave one view out, $\Delta_m$ & 7.7 (0.7) & 0.07 [$-$0.13, 0.28] & 0.46 & 0.37 (0.03) & 0.041 [0.036, 0.047] & $3.0\times10^{-13}$ & 0.56\\
+ & Head log-probability & 7.4 (0.6) & $-$0.23 [$-$0.48, 0.01] & 0.14 & 0.36 (0.03) & 0.031 [0.023, 0.039] & $1.3\times10^{-7}$ & 0.75\\
+\midrule
+\multicolumn{9}{p{17cm}}{\emph{Paired comparison of the leave-one-out score with the fusion weight on the same networks (E-R3c): the score of the leave-one-out arm minus the score of the fusion-weight arm of E-R2; the first cell of each measure gives the networks, out of 25, where the leave-one-out score is higher}}\\
+Forage & $\Delta_m$ $-$ fusion weight & 25/25 wins & 3.25 [2.48, 4.03] & $1.6\times10^{-8}$ & 25/25 wins & 0.447 [0.375, 0.519] & $1.0\times10^{-11}$ & --\\
+WBMD & $\Delta_m$ $-$ fusion weight & 25/25 wins & 7.70 [5.40, 10.01] & $3.9\times10^{-7}$ & 25/25 wins & 0.276 [0.161, 0.392] & $4.8\times10^{-5}$ & --\\
+CIMMYT & $\Delta_m$ $-$ fusion weight & 25/25 wins & 4.08 [3.34, 4.82] & $1.1\times10^{-10}$ & 25/25 wins & 0.182 [0.142, 0.222] & $3.2\times10^{-9}$ & --\\
+\end{longtable}}

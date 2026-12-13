@@ -1,0 +1,51 @@
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllrrrcrr@{}}
+\caption{Zero check on \texttt{dropout} and \texttt{natural} (E-D1), detection AUROC (\%) in each regime. \emph{Zero indicator} is the AUROC of the indicator that a view is all zeros, with ties counted one half, averaged over the 25 fold--seed pairs; \emph{Reference} is the same indicator with ties broken at random under a fixed seed; \emph{RGMVF} is the reliability score with its own zero check ($-50$ floor). \emph{Zero-checked arms} gives the smallest and largest AUROC over all arms with a zero check (RGMVF, TMC, QMF, PDF, \texttt{gate}, M-GCECDL, \texttt{late\_avg}, \texttt{concat}, Consensus), and the next column the largest absolute difference between any of those arms and the zero indicator. \texttt{dropout1} drops one view and the half condition drops 5 views on Forage and 3 on WBMD and CIMMYT.}\label{tab:S7}\\
+\toprule
+Dataset & Regime & Condition & \shortstack[r]{Zero\\indicator} & Reference & \shortstack[r]{RGMVF\\(ours)} & \shortstack{Zero-checked\\arms (range)} & \shortstack[r]{Max $|$arm\\$-$ indicator$|$} & Arms\\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Dataset & Regime & Condition & \shortstack[r]{Zero\\indicator} & Reference & \shortstack[r]{RGMVF\\(ours)} & \shortstack{Zero-checked\\arms (range)} & \shortstack[r]{Max $|$arm\\$-$ indicator$|$} & Arms\\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & \texttt{clean} & \texttt{dropout1} & 99.55 & 99.56 & 99.55 & 99.55--99.55 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{dropout5} & 99.56 & 99.55 & 99.56 & 99.56--99.56 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout1} & 99.55 & 99.56 & 99.55 & 99.55--99.55 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout5} & 99.56 & 99.55 & 99.56 & 99.56--99.56 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout1} & 99.55 & 99.56 & 99.55 & 99.55--99.55 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout5} & 99.56 & 99.55 & 99.56 & 99.56--99.56 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout1} & 99.55 & 99.56 & 99.55 & 99.55--99.55 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout5} & 99.56 & 99.55 & 99.56 & 99.56--99.56 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+\midrule
+WBMD & \texttt{clean} & \texttt{dropout1} & 94.34 & 94.38 & 94.34 & 94.34--94.34 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{dropout3} & 94.27 & 94.26 & 94.27 & 94.27--94.27 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout1} & 94.34 & 94.38 & 94.34 & 94.34--94.34 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout3} & 94.27 & 94.26 & 94.27 & 94.27--94.27 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout1} & 94.34 & 94.38 & 94.34 & 94.34--94.34 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout3} & 94.27 & 94.26 & 94.27 & 94.27--94.27 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout1} & 94.34 & 94.38 & 94.34 & 94.34--94.34 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout3} & 94.27 & 94.26 & 94.27 & 94.27--94.27 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+\midrule
+CIMMYT & \texttt{clean} & \texttt{dropout1} & 95.01 & 94.99 & 95.01 & 95.01--95.01 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{dropout3} & 95.04 & 95.02 & 95.04 & 95.04--95.04 & 0.00 & 9\\
+ & \texttt{clean} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout1} & 95.01 & 94.99 & 95.01 & 95.01--95.01 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{dropout3} & 95.04 & 95.02 & 95.04 & 95.04--95.04 & 0.00 & 9\\
+ & \texttt{aug} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout1} & 95.01 & 94.99 & 95.01 & 95.01--95.01 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{dropout3} & 95.04 & 95.02 & 95.04 & 95.04--95.04 & 0.00 & 9\\
+ & \texttt{aug\_ln20} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout1} & 95.01 & 94.99 & 95.01 & 95.01--95.01 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{dropout3} & 95.04 & 95.02 & 95.04 & 95.04--95.04 & 0.00 & 9\\
+ & \texttt{aug\_ln40} & \texttt{natural} & 100.00 & 100.00 & 100.00 & 100.00--100.00 & 0.00 & 9\\
+\end{longtable}}

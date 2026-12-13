@@ -1,0 +1,448 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[top=2cm,bottom=2.2cm,left=2cm,right=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{lscape}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\setlength{\LTpre}{0.6em}
+\setlength{\LTpost}{0.6em}
+\setlength{\emergencystretch}{2em}
+% float placement: let figures share pages with text and with each other
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+
+% Supplementary numbering: Section S1, Table S1, Figure S1, Equation (S1.1)
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{S\arabic{section}.\arabic{equation}}
+
+\newcommand{\RGMVF}{RGMVF}
+\newcommand{\codecommit}{4158916}% code commit that holds every script, output and test named here
+\newcommand{\testcount}{239}
+\newcommand{\crosscheckcount}{249}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\KL}{\mathbb{D}_{\mathrm{KL}}}
+
+\title{\vspace{-1.2cm}Supplementary Material\\[4pt]\large Reliability-Aware and Explainable Gated Product of Experts\\for Multi-View Crop Phenotyping}
+\author{Jenniffer Carolina Triana-Martinez, Jorge Iv\'{a}n Montes-Monsalve,\\ and Andr\'{e}s Marino \'{A}lvarez-Meza}
+\date{\vspace{-1.2em}}
+
+\begin{document}
+\maketitle
+
+This document accompanies the manuscript. Section~S1 gives the defining equations and constants of the baselines, of the measures and of the tests, together with the four view-quality states of the graded synthetic set. Section~S2 gives the update rules of the running estimates behind the energy z-score and the route that each loss gradient takes through the stop-gradients. Section~S3 gathers the illustrative run: loss histories, validation convergence, confusion matrices and ROC curves. Section~S5 states and proves the identifiability results behind Proposition~1 of the manuscript and the leave-one-out score, and Section~S6 lists the evidence of the final iteration: the script, stored outputs and tests of every experiment. Section~S1 also holds Figure~S1, Section~S3 Figures~S2--S5, Section~S4 Tables~S1--S16 and Figure~S6, and Section~S6 Table~S17, whose scope is listed in the index below. Every number in a table or figure is read by \texttt{build\_supplementary.py} from the stored outputs of the final experiments, and \texttt{CROSSCHECK.md} compares each pointer of the manuscript with the value found here. Notation follows the manuscript; RGMVF denotes the proposed method, a view $m$ of $M$ has embedding $\mathbf{h}_m$, head logits $\boldsymbol{\ell}_m$ and class distribution $\mathbf{p}_m=\operatorname{softmax}(\boldsymbol{\ell}_m)$ over $K$ classes, and $\operatorname{sg}(\cdot)$ is the stop-gradient. Arm names in typewriter font are those of the manuscript.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}X p{3.1cm}@{}}
+\toprule
+Item & Content & Experiment\\
+\midrule
+Table~S1 & Per-dataset Friedman rankings and Holm-adjusted Wilcoxon post hoc comparisons (Forage, WBMD, CIMMYT) & E-S1\\
+Table~S2 & Pooled Friedman rankings and Holm-adjusted Wilcoxon post hoc comparisons, balanced accuracy, NLL and detection AUROC & main campaign\\
+Table~S3 & Corrected resampled $t$-tests of RGMVF against each arm, Holm-adjusted, balanced accuracy & main campaign\\
+Table~S4 & Relevance weight against fusion weight: deletion gap, Shapley agreement, stability & E-R2\\
+Table~S5 & Reliability-score ablations, detection AUROC by corruption & E-A1\\
+Table~S6 & Holm-adjusted comparisons of the detection experiment and of the ablation & E-D1, E-A1\\
+Table~S7 & Zero check on \texttt{dropout} and \texttt{natural} & E-D1\\
+Table~S8 & Balanced accuracy and NLL of the ablation arms & E-A1\\
+Table~S9 & Trend tests of the thermal leave-one-out score and relevance weight on Forage & E-R1\\
+Table~S10 & Label-noise reading of M-GCECDL against \texttt{gate} & E-S1\\
+Table~S11 & Symbols of the method section & --\\
+Table~S12 & Size of the two terms of the reliability score & E-A1\\
+Table~S13 & Views with part of their entries missing: detection AUROC and balanced accuracy & E-P1\\
+Table~S14 & Leave-one-out score against the relevance weight, the head log-probability and the fusion weight & E-R3\\
+Table~S15 & Graded synthetic set: balanced accuracy and detection AUROC per arm & graded comparison\\
+Table~S16 & Explanation measures of every per-view ranking on its own networks, with the Shapley-ranking gap & E-R2, E-R3\\
+Figure~S1 & Balanced accuracy per test condition, \texttt{aug} regime & main campaign\\
+Figures~S2--S5 & Loss histories, convergence, confusion matrices and ROC curves, reliability score on the graded set & illustrative run\\
+Figure~S6 & Median training time per run & main campaign\\
+Section~S5 & Theorems~S1--S2, Corollaries~S1--S3 and Proposition~S1 with their proofs & --\\
+Table~S17 & Provenance of each experiment: script, stored outputs and tests & all\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%==================================================================================================
+\section{Baselines, measures, tests and the graded quality states}\label{sec:S1}
+
+\subsection{The four view-quality states of the graded synthetic set}\label{sec:S1-states}
+
+Each view of each sample of the graded synthetic set draws one of four states, with probabilities $0.40$, $0.30$, $0.15$ and $0.15$ for good, weak, failed and conflicting, and at least one good view per sample. With class prototypes $\mathbf{o}^{(m)}_k\sim\mathcal{N}(\mathbf{0},0.6^2\mathbf{I})$ in $\mathbb{R}^{8}$ and unit noise $\mathbf{v}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$, the view block of a sample of class $y$ is $\mathbf{o}^{(m)}_y+\mathbf{v}$ (good), $0.35\,\mathbf{o}^{(m)}_y+\mathbf{v}$ (weak), $2\mathbf{v}$ (failed) and $\mathbf{o}^{(m)}_{y'}+\mathbf{v}$ with $y'\neq y$ (conflicting). Because a prototype entry has variance $0.36$ and the noise has variance one, the expected mean square of a block, which sets the energy that the reliability score reads, is the following for each state.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lp{2.6cm}p{2.9cm}p{5.8cm}@{}}
+\toprule
+State & Expected mean square & Class evidence & Property of the problem it stresses\\
+\midrule
+good & $0.36+1=1.36$ & towards $y$ & reference level of energy and agreement\\
+weak & $0.35^2\cdot0.36+1\approx1.04$ & towards $y$, attenuated & a valid but weak view must not be discarded\\
+failed & $4$ & none & noise of enlarged energy, which the energy term must expose\\
+conflicting & $0.36+1=1.36$ & towards $y'\neq y$ & a typical-energy view that only disagreement with the other views exposes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Why a failed view carries noise and no signal.} The failed block $2\mathbf{v}$ does not depend on the class: its distribution $\mathcal{N}(\mathbf{0},4\mathbf{I})$ is the same under every class, so its likelihood ratio between any two classes is identically one and the Bayes posterior takes no evidence from it. Its energy $\frac{1}{d_m}\sum_i x_i^2$ has expectation $4$ against at most $1.36$ for any other state, so the log energy $e_m$ of the manuscript exceeds the clean location estimate $\mu^{\mathrm{cl}}_m$ in expectation by about $\log(4/1.36)\approx1.08$, and the positive part of the energy z-score lowers the reliability score. A conflicting block has the same expected energy as a good one but points to another class, which leaves the leave-one-out agreement as the only route to a lower score.
+
+\subsection{Common set-up of the neural arms}
+
+Every neural arm uses the per-view encoder of the manuscript (a linear layer to $64$ units, batch normalization, ReLU, a linear layer to $L=32$ units, ReLU), a linear head per view and the same training loop. Fused predictions are log-domain combinations of the per-view log-probabilities $\log\mathbf{p}_m=\operatorname{log\,softmax}(\boldsymbol{\ell}_m)$ with weights $w_m$, renormalized by a log-softmax over classes:
+\begin{equation}\label{eq:S-fusegen}
+\log\hat{\mathbf{p}}=\operatorname{log\,softmax}\Big(\sum_{m=1}^{M}w_m\log\mathbf{p}_m\Big).
+\end{equation}
+Unless stated, an arm is trained by the negative log-likelihood $\mathcal{L}_{\mathrm{NLL}}=-\frac1N\sum_n\log\hat p_{n,y_n}$ of the fused prediction. Only the learning rate was searched per dataset; the manuscript states how the constants of RGMVF were chosen.
+
+\subsection{Baselines}
+
+\paragraph{\texttt{concat}.} One encoder reads the concatenated blocks $\mathbf{x}\in\mathbb{R}^{P}$ and one linear head returns the class log-probabilities; the loss is $\mathcal{L}_{\mathrm{NLL}}$.
+
+\paragraph{\texttt{late\_avg}.} Equation~(\ref{eq:S-fusegen}) with $w_m=1/M$, trained by $\mathcal{L}_{\mathrm{NLL}}$ alone; it has no per-view score.
+
+\paragraph{\texttt{hgb}.} The histogram gradient boosting classifier of scikit-learn~\cite{pedregosa2011sklearn} with the library defaults and the run seed as \texttt{random\_state}, fitted on the concatenated standardized columns; it has no per-view score.
+
+\paragraph{\texttt{gate}.} A linear reliability scorer per view reads the embedding, $s_m=\mathbf{a}_m^{\top}\mathbf{h}_m+b_m$, and a softmax over the views gives the weights,
+\begin{equation}\label{eq:S-gate}
+w_m=\frac{\exp(s_m/T)}{\sum_{m'=1}^{M}\exp(s_{m'}/T)},\qquad T=1,
+\end{equation}
+which enter Equation~(\ref{eq:S-fusegen}); the weights sum to one. The loss is $\mathcal{L}_{\mathrm{NLL}}$, and $w_m$ is the per-view score of the arm.
+
+\paragraph{M-GCECDL.} A multimodal adaptation of the chained deep learning with generalized cross-entropy for multiple annotators~\cite{trianamartinez2023gcecdl}, in which the views take the place of the annotators: the architecture of \texttt{gate} trained with the generalized cross-entropy~\cite{zhang2018gce} $\operatorname{GCE}_q(p)=(1-p^{q})/q$, $q=0.605$, and four regularizers acting on the weights $w_m$ (here $H(\mathbf{p})=-\sum_k p_k\log(p_k+10^{-8})$ and $\bar{\mathbf{p}}=\sum_m w_m\mathbf{p}_m$):
+\begin{multline}\label{eq:S-mgce}
+\mathcal{L}_{\mathrm{M\text{-}GCECDL}}=\overline{\operatorname{GCE}_q(\hat p_{y})}+\nu_1\,\overline{\textstyle\sum_m w_m\operatorname{GCE}_q(p_{m,y})}+\nu_2\,\overline{\big[H(\bar{\mathbf{p}})-\textstyle\sum_m w_mH(\mathbf{p}_m)\big]}\\
++\nu_3\,\overline{\big[\nu_4\textstyle\sum_m w_m\log(Mw_m)+\nu_5\textstyle\sum_m w_mH(\mathbf{p}_m)\big]},
+\end{multline}
+where the overline is the mean over the mini-batch, $p_{m,y}$ is the probability that view $m$ gives the label, and $(\nu_1,\nu_2,\nu_3,\nu_4,\nu_5)=(0.5,\,0.191,\,0.1,\,0.2,\,0.5)$. The regularizers are, in order, the weighted per-view GCE, the diversity of the views, the divergence of the weights from uniform and the weighted entropy of the views. The latent correlation term of the original formulation is omitted.
+
+\paragraph{Consensus.} A perceptron $f\colon\mathbb{R}^{4}\to\mathbb{R}$ (a linear layer from $4$ to $16$ units, a ReLU and a linear layer to one output) scores every view from four detached features, the normalized entropy of its distribution, a two-sided energy typicality and two agreement summaries,
+\begin{equation}\label{eq:S-cons-feat}
+\boldsymbol{\phi}_m=\Big(\tfrac{H(\mathbf{p}_m)}{\log K},\ \log\big(1+\lvert z^{\mathrm{all}}_m\rvert\big),\ \max_{m'\neq m}\kappa_{m'm},\ \tfrac{1}{M-1}\textstyle\sum_{m'\neq m}\kappa_{m'm}\Big),\qquad\kappa_{m'm}=\sum_k p_{m'k}\,p_{mk},
+\end{equation}
+where $z^{\mathrm{all}}_m$ is the signed robust score of the view energy defined in the manuscript with the all-row running estimates of Section~\ref{sec:S2}, and every $\mathbf{p}$ is taken from the fusion heads and detached. The weights are a softmax over the views, $w_m=\operatorname{softmax}_m(f(\boldsymbol{\phi}_m))$, and enter Equation~(\ref{eq:S-fusegen}). The training loss adds to the fused negative log-likelihood the per-view cross-entropies, the four regularizers of Equation~(\ref{eq:S-mgce}) with the same weights, in which the exponent of the generalized cross-entropy is $q=0$ so that $\operatorname{GCE}_0$ is the cross-entropy, and a distillation of the weights toward the view that predicts the label best:
+\begin{align}\label{eq:S-cons-loss}
+\mathcal{L}_{\mathrm{cons}}&=\mathcal{L}_{\mathrm{NLL}}-\frac{1}{N}\sum_{n}\sum_m\log p_{nm,y_n}+\mathcal{L}_{\mathrm{reg}}+\overline{\KL\big(\boldsymbol{\beta}\,\Vert\,\mathbf{w}\big)},\\
+\beta_m&=\frac{\exp\big(\log p_{m,y}/\tau\big)}{\sum_{m'}\exp\big(\log p_{m',y}/\tau\big)},\qquad\tau=0.5,\nonumber
+\end{align}
+where $\mathcal{L}_{\mathrm{reg}}$ stands for the second to fourth terms of Equation~(\ref{eq:S-mgce}) evaluated at $q=0$, $\mathbf{w}$ collects the weights and $\boldsymbol{\beta}$ is detached. Its per-view score is $w_m$.
+
+\paragraph{TMC.} Trusted multi-view classification~\cite{han2021tmc} reads each head as evidence, $\alpha_{mk}=\operatorname{softplus}(\ell_{mk})+1$, with Dirichlet strength $S_m=\sum_k\alpha_{mk}$, belief $b_{mk}=(\alpha_{mk}-1)/S_m$ and uncertainty mass $u_m=K/S_m$. Two opinions $(\mathbf{b}^{1},u^{1})$ and $(\mathbf{b}^{2},u^{2})$ combine by the reduced Dempster rule,
+\begin{equation}\label{eq:S-tmc}
+C=\sum_{i\neq j}b^{1}_ib^{2}_j,\qquad b_k=\frac{b^{1}_kb^{2}_k+b^{1}_ku^{2}+b^{2}_ku^{1}}{1-C},\qquad u=\frac{u^{1}u^{2}}{1-C},\qquad\boldsymbol{\alpha}=\frac{K}{u}\,\mathbf{b}+\mathbf{1},
+\end{equation}
+folded from the left over the views; the prediction is $\hat{\mathbf{p}}=\boldsymbol{\alpha}/\sum_k\alpha_k$. For the opinion $\boldsymbol{\alpha}$ of one view or of the combination, with one-hot label $\mathbf{y}$ and $\tilde{\boldsymbol{\alpha}}=\mathbf{y}+(1-\mathbf{y})\odot\boldsymbol{\alpha}$, the loss term is $\sum_ky_k\big(\psi(S)-\psi(\alpha_k)\big)+\lambda_t\KL\big(\operatorname{Dir}(\tilde{\boldsymbol{\alpha}})\,\Vert\,\operatorname{Dir}(\mathbf{1})\big)$, with digamma function $\psi$ and annealing coefficient $\lambda_t=\min(1,t/10)$ at epoch $t$. The loss sums that term over the $M$ views and the combined opinion. The per-view score is the belief $1-u_m$ of the manuscript, so detection ranks views by the uncertainty mass $u_m=K/S_m$.
+
+\sloppy
+\paragraph{QMF.} Quality-aware multimodal fusion~\cite{zhang2023qmf} gives each view the confidence $c_m=\tfrac{1}{10}\log\sum_k\exp(\ell_{mk})$, a tenth of the negative energy at temperature one, and fuses by Equation~(\ref{eq:S-fusegen}) with $w_m=c_m$ (the confidences are not normalized and not detached). The loss is $\mathcal{L}_{\mathrm{NLL}}+\sum_m\operatorname{CE}(\boldsymbol{\ell}_m,y)+0.1\sum_m\mathcal{L}_{\mathrm{rank},m}$. The ranking term pairs each sample $n$ with the next sample $n'$ of the mini-batch. With $h_{nm}$ the min--max normalized, accumulated per-sample cross-entropy of view $m$ over the epochs seen so far, $\Delta_n=h_{nm}-h_{n'm}$ and $s_n=\operatorname{sign}(\Delta_n)$ (one when $\Delta_n=0$),
+\begin{equation}\label{eq:S-qmf}
+\mathcal{L}_{\mathrm{rank},m}=\frac{1}{N}\sum_{n}\max\big(0,\ s_n\,(c_{nm}-c_{n'm}-\Delta_n)\big),
+\end{equation}
+so a sample with a larger past loss is pushed to a lower confidence than its partner by the difference of their losses. The history is updated after the ranking term, and the term is skipped while the history is empty. The per-view score is $c_m$.
+
+\paragraph{PDF.} Predictive dynamic fusion~\cite{cao2024pdf} predicts the confidence of each view from its detached embedding, $\gamma_m=\operatorname{sigmoid}(\mathbf{g}_m^{\top}\operatorname{sg}(\mathbf{h}_m)+c_m)$, and forms a collaborative belief from a mono-confidence $\gamma_m$ and a holo-confidence built from the negative log-confidences $\mathcal{C}_m=-\log\gamma_m$:
+\begin{equation}\label{eq:S-pdf}
+\mathrm{cb}_m=\gamma_m+\frac{\sum_{j}\mathcal{C}_j-\mathcal{C}_m}{\sum_{j}\mathcal{C}_j},\qquad w_m=\operatorname{softmax}_m(\mathrm{cb}_m\,\mathrm{rc}_m),\qquad\mathrm{rc}_m=\min\Big(1,\ \frac{(M-1)\,\mathrm{DU}_m}{\sum_{j\neq m}\mathrm{DU}_j}\Big),
+\end{equation}
+where $\mathrm{DU}_m=\frac{1}{K}\sum_k\lvert p_{mk}-1/K\rvert$ is the distribution uniformity of view $m$, the relative calibration $\mathrm{rc}_m$ is applied only to the final test predictions, and the weights multiply the logits, $\hat{\mathbf{p}}=\operatorname{softmax}(\sum_mw_m\boldsymbol{\ell}_m)$. The weights and their inputs are detached in the forward pass. The loss is $\mathcal{L}_{\mathrm{NLL}}+\sum_m\operatorname{CE}(\boldsymbol{\ell}_m,y)+\sum_m\lvert\gamma_m-\operatorname{sg}(p_{m,y})\rvert$, an $\ell_1$ regression of the confidence on the probability the view gives the label. The per-view score is $w_m$.
+
+The pinned official repositories of TMC, QMF and PDF are those of the manuscript; their equations were audited against the code, and the shared encoder and the AdamW training loop replace their own backbones and optimizers for every arm.
+
+\paragraph{Constants.}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.3cm}p{6.2cm}p{5.2cm}@{}}
+\toprule
+Arm & Constant & Value\\
+\midrule
+all neural arms & hidden width, latent width $L$ & $64$, $32$\\
+\texttt{gate}, M-GCECDL & temperature $T$ & $1$\\
+M-GCECDL & GCE exponent $q$; $(\nu_1,\nu_2,\nu_3,\nu_4,\nu_5)$ & $0.605$; $(0.5,\,0.191,\,0.1,\,0.2,\,0.5)$\\
+Consensus & GCE exponent $q$; same $\nu_i$ & $0$; as M-GCECDL\\
+Consensus & distillation temperature $\tau$; scorer width & $0.5$; $4\to16\to1$\\
+Consensus, RGMVF & running-estimate momentum, z-score offset & $0.9$ (weight on the old value), $10^{-3}$\\
+TMC & KL annealing epochs & $10$\\
+QMF & confidence scale, ranking weight & $1/10$, $0.1$\\
+PDF & confidence loss & $\ell_1$, weight $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The relevance-weight comparator}\label{sec:S1-relevance}
+
+The relevance weight $\tilde{w}_m\geq 0$ is the comparator against which the leave-one-out score $\Delta_m$ of the main text is evaluated in E-R2, E-R3 and E-R1. It explains a prediction through weights that minimize a label-free loss with the fused prediction $\hat{y}$ as pseudo-label, and it is computed at inference only, from the detached log-probabilities $\log\mathbf{p}_m$ of the fusion heads.
+
+Let $\mathcal{Q}=\{\mathbf{q}\in\mathbb{R}^{M}:q_m\geq 0,\ \sum_{m=1}^{M}q_m=1\}$ be the probability simplex over views, $\mathbf{1}_M\in\mathbb{R}^{M}$ the all-ones vector, and $\mathbf{p}_{\mathbf{q}}=\operatorname{softmax}\big(\sum_{m=1}^{M}Mq_m\log\mathbf{p}_m\big)\in\mathbb{R}^{K}$ the fusion of the heads under weights $Mq_m$, with $k$-th entry $p_{\mathbf{q},k}$. The relevance weights solve a negative log-likelihood penalized by the divergence from uniform weights:
+\begin{equation}\label{eq:S-relevance}
+\mathbf{q}^{\star}=\arg\min_{\mathbf{q}\in\mathcal{Q}}\Big[-\log p_{\mathbf{q},\hat{y}}+\lambda\,\mathbb{D}_{\mathrm{KL}}\big(\mathbf{q}\,\Vert\,\mathbf{1}_M/M\big)\Big],\qquad\tilde{w}_m=Mq^{\star}_m,
+\end{equation}
+where $\lambda>0$ weighs the penalty and $\mathbf{q}^{\star}\in\mathcal{Q}$ has entries $q^{\star}_m$. Scaled by $M$, the relevance weights sum to $M$. The inner fusion omits $w_m$, so the gated fusion enters the problem solely through the pseudo-label $\hat{y}$.
+
+On the simplex, the stationarity condition reads $q_m\propto\exp(-M\gamma_m/\lambda)$, with $\gamma_m\in\mathbb{R}$ the derivative of the negative log-likelihood with respect to $Mq_m$. A damped fixed-point iteration enforces it from uniform weights $\mathbf{q}^{(0)}=\mathbf{1}_M/M$:
+\begin{equation}\label{eq:S-solver}
+\begin{aligned}
+\gamma^{(t)}_m&=\sum_{k=1}^{K}p_{\mathbf{q}^{(t)},k}\log p_{mk}-\log p_{m\hat{y}},\\
+\mathbf{q}^{(t+1)}&=(1-\upsilon)\,\mathbf{q}^{(t)}+\upsilon\operatorname{softmax}\big(-M\boldsymbol{\gamma}^{(t)}/\lambda\big),
+\end{aligned}
+\end{equation}
+where $t=0,\dots,T-1$ indexes the steps, $p_{mk}$ is the $k$-th entry of $\mathbf{p}_m$, $\boldsymbol{\gamma}^{(t)}\in\mathbb{R}^{M}$ collects the $\gamma^{(t)}_m$ over views, and $\upsilon\in(0,1]$ is the damping. The iteration runs a fixed number of $T$ steps with no stopping test, and its output $\mathbf{q}^{(T)}$ is used in place of $\mathbf{q}^{\star}$. With the damping used in the experiments ($T=60$, $\upsilon=0.5$, $\lambda=0.3$) it settles on most samples and keeps moving on the rest, where $\mathbf{q}^{(T)}$ is not the minimizer; E-R3 reports the faithfulness of the settled solver beside it.
+
+\subsection{Measures}
+
+\emph{Balanced accuracy} is $\frac{1}{K}\sum_k\mathrm{TP}_k/n_k$, and the \emph{negative log-likelihood} is $-\frac{1}{N}\sum_n\log\hat p_{n,y_n}$. The \emph{expected calibration error} is $\sum_{b=1}^{15}\frac{|B_b|}{N}\big|\operatorname{acc}(B_b)-\operatorname{conf}(B_b)\big|$ over $15$ equally spaced confidence bins~\cite{guo2017calibration}. \emph{Detection AUROC} is the area under the ROC curve of the score $-r_m$ (or minus the per-view score of the arm) for the label ``view in the corrupted set $\mathcal{V}$'', computed over all corrupted and intact sample--view pairs of a test fold; a zero-checked score gives every all-zero view the minimum value, and ties count one half.
+
+\emph{Deletion gap.} A view is removed by setting its standardized features to zero. For each test sample the view ranked first and the view ranked last by a score are removed in turn, and the gap is the mean over samples of the drop in the probability that the model gives the label when the first-ranked view is removed minus the same drop when the last-ranked view is removed, in percentage points~\cite{petsiuk2018rise}. \emph{Shapley agreement} is the Spearman correlation, across the views of a sample, between the score and the exact view-level Shapley value of the probability of the label, $\phi_m=\sum_{S\subseteq\mathcal{M}\setminus\{m\}}\frac{|S|!\,(M-|S|-1)!}{M!}\big[v(S\cup\{m\})-v(S)\big]$ over all $2^{M}$ coalitions with removed views set to zero~\cite{lundberg2017shap}, averaged over the samples of a test fold. \emph{Stability} is the Spearman correlation, across samples, of the weight of one view between the models of two seeds, averaged over the views and over the ten seed pairs.
+
+\subsection{Tests}
+
+\emph{Corrected resampled $t$-test.} For the $n=25$ fold--seed pairs and the paired differences $d_i$ with mean $\bar d$ and variance $s_d^2$, the test statistic is
+\begin{equation}\label{eq:S-nb}
+t=\frac{\bar d}{\sqrt{\big(\tfrac{1}{n}+\tfrac{n_{\mathrm{test}}}{n_{\mathrm{train}}}\big)s_d^{2}}},\qquad\frac{n_{\mathrm{test}}}{n_{\mathrm{train}}}=\frac14,
+\end{equation}
+with $n-1=24$ degrees of freedom~\cite{nadeau2003inference}; the confidence interval is $\bar d\pm t_{0.975,24}\sqrt{(1/n+1/4)s_d^2}$. \emph{Holm's procedure} sorts the $k$ raw $p$-values of a family ascending as $p_{(1)}\leq\dots\leq p_{(k)}$ and adjusts them to $\tilde p_{(i)}=\min\big(1,\max_{j\leq i}(k-j+1)\,p_{(j)}\big)$. \emph{The Friedman test} ranks the $k$ arms within each of $N$ blocks (rank one is best, ties take the mean rank) and rejects equal ranks through
+\begin{equation}\label{eq:S-friedman}
+\chi^2_{\mathrm F}=\frac{12N}{k(k+1)}\Big[\sum_{j=1}^{k}\bar R_j^{2}-\frac{k(k+1)^2}{4}\Big]
+\end{equation}
+(with the usual tie correction), where $\bar R_j$ is the mean rank of arm $j$ and the statistic is compared with a $\chi^2$ distribution on $k-1$ degrees of freedom~\cite{benavoli2016posthoc}. Its post hoc analysis applies the two-sided Wilcoxon signed-rank test to the block values of RGMVF and of each arm, with Holm's correction over the $k-1$ comparisons. The Nemenyi critical difference is $\mathrm{CD}=q_{0.05}\sqrt{k(k+1)/(6N)}$ with $q_{0.05}=3.164$ for $k=10$. \emph{Page's trend test} ranks the three dates within each genotype and uses $L=\sum_{j}j\,R_j$ with $R_j$ the sum over genotypes of the rank of date $j$, compared with its asymptotic normal distribution for the increasing alternative. The \emph{Jonckheere--Terpstra test} sums the Mann--Whitney statistics over the ordered pairs of drought-score classes and is standardized to a $z$ value~\cite{altunkaynak2020npordtests}. The \emph{mixed model} is $\texttt{thermal\_relevance}\sim\texttt{date\_order}+\texttt{C(predicted\_class)}+(1\mid\texttt{genotype})$ fitted by restricted maximum likelihood, and the date slope is tested with a Wald $z$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS1.pdf}
+\caption{Balanced accuracy (\%) of the ten arms under each test condition in the \texttt{aug} regime, one panel per dataset; each dot is the mean over the 25 fold--seed pairs. The label $h$ marks the condition that corrupts half of the views (5 on forage, 3 on WBMD and on CIMMYT) and the digit after the corruption name is the number of corrupted views.}\label{fig:S1}
+\end{figure}
+
+%==================================================================================================
+\section{Running estimates and gradient routes}\label{sec:S2}
+
+\subsection{Update rules of the running estimates}
+
+The energy z-scores of RGMVF use two pairs of running estimates per view, $(\mu^{\mathrm{all}}_m,\sigma^{\mathrm{all}}_m)$ over all training rows and $(\mu^{\mathrm{cl}}_m,\sigma^{\mathrm{cl}}_m)$ over the clean rows, and Consensus uses the first pair. Both are buffers outside the gradient, updated only in a training forward pass, once per mini-batch $\mathcal{B}$ of $N=128$ rows, and frozen at inference. The log energy of row $n$ is $e_{nm}=\log\big(\frac{1}{d_m}\sum_{i\in\mathcal{I}_m}x_{ni}^{2}+10^{-6}\big)$.
+
+\emph{All-row pair.} Let $\tilde e_m$ be the median of $e_{nm}$ over the rows of the mini-batch and $\tilde s_m$ the median of $\lvert e_{nm}-\tilde e_m\rvert$ over the same rows, augmented and all-zero rows included:
+\begin{equation}\label{eq:S-all}
+\tilde e_m=\operatorname*{median}_{n\in\mathcal{B}}e_{nm},\qquad\tilde s_m=\operatorname*{median}_{n\in\mathcal{B}}\lvert e_{nm}-\tilde e_m\rvert,
+\end{equation}
+\begin{align}\label{eq:S-ema}
+(\mu^{\mathrm{all}}_m,\sigma^{\mathrm{all}}_m)&\leftarrow(\tilde e_m,\tilde s_m)&&\text{on the first mini-batch},\nonumber\\
+\mu^{\mathrm{all}}_m&\leftarrow0.9\,\mu^{\mathrm{all}}_m+0.1\,\tilde e_m,\quad\sigma^{\mathrm{all}}_m\leftarrow0.9\,\sigma^{\mathrm{all}}_m+0.1\,\tilde s_m&&\text{afterwards}.
+\end{align}
+The buffers start at $\mu=0$ and $\sigma=1$ and are overwritten by the first mini-batch. The factor $1.4826$ and the offset $10^{-3}$ enter only the denominator of the z-score, $z^{\mathrm{all}}_m=(e_m-\mu^{\mathrm{all}}_m)/(1.4826\,\sigma^{\mathrm{all}}_m+10^{-3})$, so $\sigma^{\mathrm{all}}_m$ is an average of raw medians of absolute deviations.
+
+\emph{Clean-row pair.} The same rules apply to the clean rows of the mini-batch, $\mathcal{C}_m=\{n\in\mathcal{B}:\zeta_{nm}=0,\ \alpha_{nm}=0\}$, with the medians of Equation~(\ref{eq:S-all}) taken over $\mathcal{C}_m$ and the same first-batch rule and momentum of Equation~(\ref{eq:S-ema}):
+\begin{align}\label{eq:S-clean}
+\tilde e^{\mathrm{cl}}_m&=\operatorname*{median}_{n\in\mathcal{C}_m}e_{nm},\qquad\tilde s^{\mathrm{cl}}_m=\operatorname*{median}_{n\in\mathcal{C}_m}\lvert e_{nm}-\tilde e^{\mathrm{cl}}_m\rvert,\nonumber\\
+\mu^{\mathrm{cl}}_m&\leftarrow0.9\,\mu^{\mathrm{cl}}_m+0.1\,\tilde e^{\mathrm{cl}}_m,\qquad\sigma^{\mathrm{cl}}_m\leftarrow0.9\,\sigma^{\mathrm{cl}}_m+0.1\,\tilde s^{\mathrm{cl}}_m.
+\end{align}
+When fewer than $8$ rows of the mini-batch are clean for view $m$, the pair of that view is left unchanged: its candidate values equal the stored ones. The clean estimates feed $z_m$ and the reliability score $r_m$; the all-row estimates feed $\phi_{m,2}$ and so the keep-gate and the conflict factor.
+
+\subsection{Gradient routes through the stop-gradients}
+
+The feature vector $\boldsymbol{\phi}_m$ is built from the detached probe distributions and the raw view block, so no loss reaches an encoder, a probe or a fusion head through the weights. Let $E$ be the encoders, $\mathbf{A}$ the fusion heads, $\tilde{\mathbf{A}}$ the probes, $f_\theta$ the keep-gate perceptron and $f_\psi$ the conflict perceptron. A check mark means that the loss of the row sends gradient to the parameters of the column.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Loss & $E$ & $\mathbf{A}$ & $\tilde{\mathbf{A}}$ & $f_\theta$ & $f_\psi$\\
+\midrule
+$\mathcal{L}_{\mathrm{fus}}$ (fused cross-entropy) & $\checkmark$ & $\checkmark$ & -- & $\checkmark$ & $\checkmark$\\
+$\mathcal{L}_{\mathrm{vd}}$ (view-subset cross-entropy) & $\checkmark$ & $\checkmark$ & -- & $\checkmark$ & $\checkmark$\\
+$\mathcal{L}_{\mathrm{probe}}$ (probe cross-entropy) & -- & -- & $\checkmark$ & -- & --\\
+$\mathcal{L}_{\mathrm{gate}}$ (keep-gate BCE) & -- & -- & -- & $\checkmark$ & --\\
+$\mathcal{L}_{\mathrm{conf}}$ (conflict KL) & -- & -- & -- & -- & $\checkmark$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The routes follow from where the stop-gradient sits. The fused and view-subset losses reach $E$ and $\mathbf{A}$ through $\log\mathbf{p}_m$, and reach $f_\theta$ and $f_\psi$ through $w_m=g_m\rho_m$, but not beyond them because $\boldsymbol{\phi}_m$ is detached. The probes read $\operatorname{sg}(\mathbf{h}_m)$, so $\mathcal{L}_{\mathrm{probe}}$ updates $\tilde{\mathbf{A}}$ only and the encoders never see it; the fusion heads carry no per-view cross-entropy of their own. The keep target $\chi_{nm}$ is a constant built from the augmentation mask and the zero check, so $\mathcal{L}_{\mathrm{gate}}$ reaches $f_\theta$ through $g_m=\operatorname{sigmoid}(s_m)$ only. The conflict target $\boldsymbol{\beta}_n$ is detached, so $\mathcal{L}_{\mathrm{conf}}$ reaches $f_\psi$ through $\mathbf{c}_n$ only. The view-subset selectors $\delta_m$ are constants. The reliability score $r_m$ and the relevance weights $\tilde w_m$ have no parameters and enter no loss: $r_m$ is computed from the detached probe log-probabilities and the clean running estimates, and $\tilde w_m$ is solved after the fusion from the detached fusion-head log-probabilities. The weights of the objective are one for every term except $\nu_{\mathrm{vd}}=0.5$.
+
+%==================================================================================================
+\section{Illustrative run}\label{sec:S3}
+
+The illustrative run trained RGMVF, \texttt{late\_avg}, \texttt{gate} and TMC on the three real datasets in the \texttt{clean} regime with seed 42 and all five outer folds, with the learning rates and early stopping of the main campaign, so that every sample received exactly one out-of-fold prediction. It enters no statistical test. Confusion matrices and ROC curves pool all out-of-fold test samples, and no example was chosen by its error. Loss and convergence curves show the mean over the folds still training at each epoch, with a band of one standard deviation, and an epoch enters only while at least three folds run.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS2.pdf}
+\caption{Per-epoch loss terms of the training objective of RGMVF (clean regime, seed 42): fused negative log-likelihood, sum of the probe negative log-likelihoods, keep-gate binary cross-entropy, conflict KL, view-dropout negative log-likelihood and their weighted total, on the training (top) and validation (bottom) folds of the three datasets; mean over the folds, band of one standard deviation, logarithmic axis.}\label{fig:S2}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS3.pdf}
+\caption{Validation convergence of the fusion arms: balanced accuracy on the inner validation split per epoch for RGMVF, \texttt{late\_avg}, \texttt{gate} and TMC (clean regime, seed 42); mean over the folds with a band of one standard deviation.}\label{fig:S3}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.8\textwidth]{figures/figS4.pdf}
+\caption{Row-normalized confusion matrices of RGMVF (left) and \texttt{late\_avg} (middle) and one-vs-rest ROC curves per class (right, solid RGMVF, dashed \texttt{late\_avg}) on the clean test data of the illustrative run, one row per dataset (Forage, WBMD, CIMMYT); out-of-fold predictions pooled over the five folds. Each row of a confusion matrix sums to one.}\label{fig:S4}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.7\textwidth]{figures/figS5.pdf}
+\caption{Reliability score on one graded synthetic seed (seed 42, test split): the reliability score $r_m$ of RGMVF (left) and the Bayes reference score (right) of the views of each quality state; box: quartiles, line: median, whiskers: $1.5$ interquartile ranges. The failed state, whose block is pure noise (Section~S1), sits lowest for RGMVF.}\label{fig:S6}
+\end{figure}
+
+%==================================================================================================
+\section{Tables and per-condition figures}\label{sec:S4}
+
+Tables~S1--S16 follow in numerical order, then Figure~S6. Differences between arms are in points of the measure named, RGMVF minus the arm, and a Holm-adjusted $p$ refers to the family stated in the caption. Datasets appear in the order Forage, WBMD (Wheat Breeding Multimodal Dataset), CIMMYT.
+
+Table~S10 asks whether the generalized cross-entropy protects the gate against wrong labels. M-GCECDL stayed below \texttt{gate} in balanced accuracy on every dataset and at both noise levels, by 0.33 to 2.25 points, and the difference reached significance only on CIMMYT with 20\,\% noise (57.46 against 59.71, Holm-adjusted $p=0.015$). In these data the change of loss and regularizers thus gave no measurable robustness in accuracy.
+
+\input{tables/tableS1}
+\input{tables/tableS2}
+\input{tables/tableS3}
+\input{tables/tableS4}
+\input{tables/tableS5}
+\input{tables/tableS6}
+\input{tables/tableS7}
+\input{tables/tableS8}
+\input{tables/tableS9}
+\input{tables/tableS10}
+\input{tables/tableS11}
+\input{tables/tableS12}
+\input{tables/tableS13}
+\input{tables/tableS14}
+\input{tables/tableS15}
+\input{tables/tableS16}
+
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS6.pdf}
+\caption{Median training time per run (s) of every arm in the \texttt{aug} regime on the three real datasets (left Forage, middle WBMD, right CIMMYT), with the per-view probes of RGMVF included, on the local CPU configuration of the training details; median over the 25 fold--seed pairs.}\label{fig:S5}
+\end{figure}
+
+%==================================================================================================
+\section{Identifiability of the fusion weights: statements and proofs}\label{sec:S5}
+
+This section states and proves the results behind Proposition~1 of the manuscript and behind the leave-one-out score $\Delta_m$, in the form they take in the final revision of the mathematical proposal. Section~S6 names the numerical check of each one.
+
+\subsection{Setting}
+
+A multi-view classifier with additive fusion has view scores $\mathbf{s}_m(\mathbf{x}^{(m)})\in\mathbb{R}^{K}$, logits or log-probabilities, and weights $w_m(\mathbf{x})>0$:
+\begin{equation}\label{eq:S-additive}
+\mathbf{z}(\mathbf{x})=\sum_{m=1}^{M}w_m(\mathbf{x})\,\mathbf{s}_m(\mathbf{x}^{(m)}),\qquad \hat{\mathbf{p}}(\mathbf{x})=\operatorname{softmax}\big(\mathbf{z}(\mathbf{x})\big).
+\end{equation}
+Equation~(\ref{eq:S-fusegen}), and with it RGMVF, has this form with $\mathbf{s}_m=\log\mathbf{p}_m$. For $\mathbf{a},\mathbf{b}\in\mathbb{R}^{K}$, $\mathbf{a}\simeq\mathbf{b}$ means that $\mathbf{a}-\mathbf{b}$ is a multiple of the all-ones vector $\mathbf{1}_K$; the softmax is invariant under $\simeq$, and $\operatorname{cen}(\mathbf{a})=\mathbf{a}-\tfrac{1}{K}(\mathbf{1}_K^{\top}\mathbf{a})\,\mathbf{1}_K$ is the centred vector. The weights are \emph{separable} when $w_m(\mathbf{x})=\omega_m(\mathbf{x}^{(m)})$, each a function of its own view, and \emph{normalized separable} when $w_m(\mathbf{x})=\omega_m(\mathbf{x}^{(m)})/\Omega(\mathbf{x})$ with $\Omega(\mathbf{x})=\sum_{j}\omega_j(\mathbf{x}^{(j)})$; a softmax gate with one logit per view, each read from its own view, is normalized separable. A \emph{twin} of a model is a second model of the same form with other weights and view scores.
+
+\subsection{The predictions do not fix the weights}
+
+\textbf{Theorem S1.} (a) \emph{Trade of scale.} For any functions $\varsigma_m(\mathbf{x})>0$, the twin with
+\begin{equation}\label{eq:S-trade}
+w'_m=\varsigma_m\,w_m,\qquad \mathbf{s}'_m=\mathbf{s}_m/\varsigma_m
+\end{equation}
+has the same $\hat{\mathbf{p}}(\mathbf{x})$ for every $\mathbf{x}$, and hence the same fused loss on every data set. When the view scores must be log-probabilities, replacing $\mathbf{s}'_m$ by $\operatorname{log\,softmax}(\mathbf{s}'_m)$ gives Proposition~1 of the manuscript.
+
+(b) \emph{Any separable weights.} Let the weights be separable or normalized separable, let $\omega'_m(\mathbf{x}^{(m)})>0$ be any targets, and set $\mathbf{s}'_m=\omega_m\mathbf{s}_m/\omega'_m$. Unnormalized targets give the same $\hat{\mathbf{p}}(\mathbf{x})$. Normalized targets, with $\Omega'=\sum_j\omega'_j$, give
+\begin{equation}\label{eq:S-temperature}
+\mathbf{z}'(\mathbf{x})=\frac{\Omega(\mathbf{x})}{\Omega'(\mathbf{x})}\,\mathbf{z}(\mathbf{x}),
+\end{equation}
+so the predicted class and the order of the classes are the same for every $\mathbf{x}$, and only one temperature per sample changes.
+
+(c) \emph{Confidence weights.} Let $w_m=c_m=\operatorname{LSE}(\boldsymbol{\ell}_m)/10$, the QMF confidence of Section~S1.3, with $\operatorname{LSE}$ the log-sum-exp. For any target $c'_m(\mathbf{x}^{(m)})\neq0$ there are view logits $\boldsymbol{\ell}'_m$ whose confidence is $c'_m$ and whose fused prediction is unchanged.
+
+\textit{Proof.} (a) $w'_m\mathbf{s}'_m=w_m\mathbf{s}_m$ for every view, so $\mathbf{z}'=\mathbf{z}$. With log-probabilities, $\operatorname{log\,softmax}(\mathbf{s}'_m)\simeq\mathbf{s}'_m$, so the fused score changes by a multiple of $\mathbf{1}_K$ and $\hat{\mathbf{p}}$ does not change. (b) $\omega'_m\mathbf{s}'_m=\omega_m\mathbf{s}_m$, so the two unnormalized sums coincide; dividing one by $\Omega'$ and the other by $\Omega$ gives the factor $\Omega/\Omega'>0$, which keeps the order of the classes. (c) Put $\mathbf{y}_m=c_m\boldsymbol{\ell}_m/c'_m$ and $\boldsymbol{\ell}'_m=\mathbf{y}_m+\big(10\,c'_m-\operatorname{LSE}(\mathbf{y}_m)\big)\mathbf{1}_K$. Then $\operatorname{LSE}(\boldsymbol{\ell}'_m)=10\,c'_m$, and $c'_m\log\mathbf{p}'_m\simeq c'_m\boldsymbol{\ell}'_m\simeq c_m\boldsymbol{\ell}_m\simeq c_m\log\mathbf{p}_m$, so the fused score changes by a multiple of $\mathbf{1}_K$. $\square$
+
+\textbf{Corollary S1 (reversed ranking).} With $\omega'_m=1/\omega_m$, the twin of a softmax gate predicts the same class on every sample and ranks the views in exactly the opposite order.
+
+\textit{Proof.} Theorem~S1(b) with these targets keeps every predicted class, and $t\mapsto1/t$ reverses the order of positive numbers; the twin is again a softmax gate, with every gate logit negated. $\square$
+
+\textbf{Corollary S2 (inside the architecture).} With constant $\varsigma_m$, the twin of a softmax gate adds $\log\varsigma_m$ to the bias of gate logit $m$ and divides the weights and the bias of a linear head $m$ by $\varsigma_m$; no layer is added, and the predicted class of every sample is kept.
+
+\textit{Proof.} Adding $\log\varsigma_m$ to a gate logit multiplies $\omega_m$ by $\varsigma_m$; dividing a linear head by $\varsigma_m$ divides its logits by $\varsigma_m$, and $\operatorname{log\,softmax}(\boldsymbol{\ell}_m/\varsigma_m)\simeq\boldsymbol{\ell}_m/\varsigma_m\simeq\log\mathbf{p}_m/\varsigma_m$. Theorem~S1(b) with $\omega'_m=\varsigma_m\omega_m$ concludes. $\square$
+
+In RGMVF the gate reads every view, so its weights are not separable and only part (a) applies, and only among functions: the keep-gate and the conflict factor hold every weight below one, so a traded weight that stays in that range needs $\varsigma_m<1/w_m$, and the trade changes $\mathcal{L}_{\mathrm{gate}}$ and $\mathcal{L}_{\mathrm{conf}}$, which supervise $w_m$. What $w_m$ measures is therefore set by those two losses and not by the predictions. Theorem~S1 does not say that a trained weight is useless; it says that accuracy does not certify it.
+
+\textbf{Proposition S1 (TMC has no weight).} With the notation of Section~S1.3, let $e_{mk}=\alpha_{mk}-1\geq0$ be the evidence of view $m$ for class $k$, and let the reduced Dempster rule combine the $M$ opinions into a fused opinion with evidence $e_k$. Then
+\begin{equation}\label{eq:S-tmc-sum}
+\log\Big(1+\frac{e_k}{K}\Big)=\sum_{m=1}^{M}\log\Big(1+\frac{e_{mk}}{K}\Big).
+\end{equation}
+
+\textit{Proof.} With $b_{mk}=e_{mk}/S_m$ and $u_m=K/S_m$, the rule for two views gives $b_k$ proportional to $b_{1k}b_{2k}+b_{1k}u_2+b_{2k}u_1$ and $u$ proportional to $u_1u_2$, with the same factor. Hence $b_k+u$ is proportional to $(b_{1k}+u_1)(b_{2k}+u_2)$ with that factor. Dividing by $u$ and using $b/u=e/K$ cancels the factor and gives $1+e_k/K=(1+e_{1k}/K)(1+e_{2k}/K)$; induction over the views gives Equation~(\ref{eq:S-tmc-sum}). $\square$
+
+This is the known fact that Dempster's rule multiplies commonalities, written for evidential heads: TMC sums per-view terms with no weight, so it has no fusion weight to misread, and the per-view score compared in the manuscript is its uncertainty mass $u_m$.
+
+\subsection{What the predictions do fix}
+
+Write $\mathbf{f}_m=\omega_m\mathbf{s}_m$ for the contribution of view $m$ under separable weights.
+
+\textbf{Theorem S2.} Let two models with separable, unnormalized weights have the same $\hat{\mathbf{p}}(\mathbf{x})$ on a support that is a product of view supports. Then there are constant vectors $\mathbf{d}_m\in\mathbb{R}^{K}$ with
+\begin{equation}\label{eq:S-offsets}
+\operatorname{cen}\,\mathbf{f}'_m(\mathbf{x}^{(m)})=\operatorname{cen}\,\mathbf{f}_m(\mathbf{x}^{(m)})+\mathbf{d}_m,\qquad \sum_{m=1}^{M}\mathbf{d}_m=\mathbf{0}.
+\end{equation}
+Consequently $\operatorname{cen}(\mathbf{f}_m-\bar{\mathbf{f}}_m)$, with $\bar{\mathbf{f}}_m$ the mean of $\mathbf{f}_m$ over a reference set, is the same in both models.
+
+\textit{Proof.} Equal predictions give $\sum_m\operatorname{cen}\,\mathbf{f}_m=\sum_m\operatorname{cen}\,\mathbf{f}'_m$ on the support. Fixing the other views and comparing two values of $\mathbf{x}^{(m)}$, which the product support allows, cancels the other terms, so $\operatorname{cen}(\mathbf{f}'_m-\mathbf{f}_m)$ is a constant $\mathbf{d}_m$; summing over the views gives zero. Subtracting a mean over the same reference rows removes the constant. $\square$
+
+\textbf{Corollary S3 (what the leave-one-out score keeps).} With $\hat y$ the predicted class, the leave-one-out score and its mean-referenced form are
+\begin{equation}\label{eq:S-loo}
+\Delta_m=\log\hat p_{\hat y}-\Big[\operatorname{log\,softmax}\big(\mathbf{z}-w_m\mathbf{s}_m\big)\Big]_{\hat y},\qquad
+\bar\Delta_m=\log\hat p_{\hat y}-\Big[\operatorname{log\,softmax}\big(\mathbf{z}-\mathbf{f}_m+\bar{\mathbf{f}}_m\big)\Big]_{\hat y};
+\end{equation}
+with $\mathbf{s}_m=\log\mathbf{p}_m$, $\Delta_m$ is the score of the manuscript. (a) $\Delta_m$ is unchanged by the trade of Theorem~S1(a). (b) It is not unchanged by the offsets of Theorem~S2: two models with the same predictions can differ in $\Delta_m$ by moving $\mathbf{d}_m$ between views. (c) For separable unnormalized weights, $\bar\Delta_m$ is unchanged by both.
+
+\textit{Proof.} (a) $w'_m\mathbf{s}'_m=w_m\mathbf{s}_m$ up to $\simeq$, so both $\mathbf{z}$ and $\mathbf{z}-w_m\mathbf{s}_m$ move only by multiples of $\mathbf{1}_K$, and neither $\hat y$ nor either term changes. (b) If $\mathbf{f}'_m=\mathbf{f}_m+\mathbf{d}_m$ with $\sum_m\mathbf{d}_m=\mathbf{0}$, then $\mathbf{z}'\simeq\mathbf{z}$ but $\mathbf{z}'-\mathbf{f}'_m\simeq\mathbf{z}-\mathbf{f}_m-\mathbf{d}_m$, which changes the second term unless $\mathbf{d}_m\simeq\mathbf{0}$. (c) By Theorem~S2, $\mathbf{f}'_m-\bar{\mathbf{f}}'_m\simeq\mathbf{f}_m-\bar{\mathbf{f}}_m$ and $\mathbf{z}'\simeq\mathbf{z}$, so both terms of $\bar\Delta_m$ are kept. $\square$
+
+\textit{Limits.} Theorem~S2 needs weights that each depend on one view and a product support; if one view is a function of another, the predictions cannot separate their contributions. The gate of RGMVF reads every view, so for RGMVF only the invariance of $\Delta_m$ to the trade of Theorem~S1(a) holds, not the uniqueness of Theorem~S2. The relevance weight $\tilde w_m$ of Section~S1.4 depends on the scale of $\log\mathbf{p}_m$ and is not invariant to that trade. The experiments used $\Delta_m$, not $\bar\Delta_m$.
+
+%==================================================================================================
+\section{Evidence of the final iteration}\label{sec:S6}
+
+Every result of the manuscript and of this document comes from the final iteration of the study: the final revision of the mathematical proposal (Section~S5), the final revision of the experimental protocol, and the code at commit \codecommit{} of \url{https://github.com/amalvarezme/rgmvf}. The manuscript states which analyses were declared in advance. Two were added after the declared experiments and are labeled as such wherever they appear: experiment E-R3 (Tables~S14 and~S16) and the reading of E-R1 on the leave-one-out score (Table~S9). The Shapley-ranking gap of Table~S16 was recorded in the runs but not declared as a measure. Table~S17 maps each experiment to the script that ran it, its stored outputs and the tests that check it.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\caption{Provenance of each experiment: the script that ran it, its stored outputs and its tests, all under \texttt{restructure/poc/} at commit \codecommit{} of the code repository.}\label{tab:S17}\\
+\toprule
+Experiment & Script & Stored outputs & Tests\\
+\midrule\endfirsthead
+\toprule
+Experiment & Script & Stored outputs & Tests\\
+\midrule\endhead
+\bottomrule\endfoot
+Main campaign & \texttt{real.py}, \texttt{report\_real.py} & \texttt{results\_real/}, \texttt{results\_real\_v4/} & \texttt{test\_real.py}, \texttt{test\_report\_real.py}\\
+E-S1 & \texttt{e\_s1.py} & \texttt{results\_real\_v5/e\_s1/} & \texttt{test\_e\_s1.py}\\
+E-D1 & \texttt{e\_d1.py} & \texttt{results\_real\_v5/e\_d1/} & \texttt{test\_e\_d1.py}\\
+E-A1 & \texttt{real.py}, \texttt{e\_a1\_report.py} & \texttt{results\_real\_v5/e\_a1/} & \texttt{test\_e\_a1.py}\\
+E-R1 & \texttt{e\_r1.py}, \texttt{e\_r1\_loo.py} & \texttt{results\_real\_v5/e\_r1/}, \texttt{e\_r1\_loo/} & \texttt{test\_e\_r1.py}, \texttt{test\_e\_r1\_loo.py}\\
+E-R2 & \texttt{e\_r2.py} & \texttt{results\_real\_v5/e\_r2/} & --\\
+E-R3 (post hoc) & \texttt{e\_r3.py}, \texttt{e\_r3\_fusion.py} & \texttt{results\_real\_v5/e\_r3/} & \texttt{test\_e\_r3\_fusion.py}\\
+E-P1 & \texttt{partial.py} & \texttt{results\_partial/} & \texttt{test\_partial.py}\\
+Graded comparison & \texttt{synth\_graded.py}, \texttt{stats\_graded.py} & \texttt{results\_synth\_s20/} & \texttt{test\_graded.py}\\
+Illustrative run & \texttt{illus.py} & \texttt{results\_illus\_v03/} & \texttt{test\_illus.py}\\
+Relevance solver & \texttt{solver\_check.py}, \texttt{solver\_cycle.py}, \texttt{settled\_time.py}, \texttt{shapley\_time.py} & \texttt{results\_solver/} & --\\
+Model arms & \texttt{models.py} & -- & \texttt{test\_models.py}, \texttt{test\_rgate.py}\\
+Section S5 & \texttt{identifiability.py} & -- & \texttt{test\_identifiability.py}\\
+Figures & \texttt{v5\_plots.py} & -- & \texttt{test\_v5\_plots.py}\\
+\end{longtable}}
+
+With the datasets prepared as the repository describes, the \testcount{} tests of \texttt{restructure/poc/tests/} pass at that commit; three of them read the prepared data, which is public but not redistributed. Six of them check Section~S5 numerically on random models: Theorem~S1(a) (\nolinkurl{test_trading_scale_keeps_the_fused_distribution}), Theorem~S1(c) (\nolinkurl{test_qmf_has_a_twin_with_any_confidence_and_the_same_distribution}), Corollaries~S1 and~S2 (\nolinkurl{test_a_softmax_gate_has_a_twin_with_the_reversed_ranking_and_the_same_classes}, \nolinkurl{test_the_gate_twin_with_constants_stays_inside_the_published_architecture}), Proposition~S1 (\nolinkurl{test_tmc_is_an_unweighted_sum_of_view_scores}) and Theorem~S2 with Corollary~S3 (\nolinkurl{test_centred_contributions_ignore_the_trades_that_change_the_weights}). The script \texttt{build\_supplementary.py} reads every number of Tables~S1--S16 and Figures~S1--S6 from the stored outputs and compares each pointer of the manuscript with the value found there; its record, \texttt{CROSSCHECK.md}, holds \crosscheckcount{} checks and no mismatch. The script, this document's source and the per-sample arrays it reads are in the repository under \texttt{paper/supplementary/} and \texttt{restructure/poc/}, so the check can be rerun without the datasets.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+
+\end{document}

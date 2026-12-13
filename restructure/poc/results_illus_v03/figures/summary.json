@@ -1,0 +1,300 @@
+{
+ "I-b": {
+  "forage-grasses-drought|train": {
+   "fused NLL": [
+    0.5803,
+    0.448
+   ],
+   "probe NLL (sum)": [
+    10.1929,
+    5.7108
+   ],
+   "gate BCE": [
+    0.1391,
+    0.0039
+   ],
+   "conflict KL": [
+    0.0044,
+    0.0078
+   ],
+   "view-dropout NLL": [
+    0.3045,
+    0.2382
+   ],
+   "total": [
+    11.2212,
+    6.4087
+   ]
+  },
+  "forage-grasses-drought|val": {
+   "fused NLL": [
+    0.4989,
+    0.4686
+   ],
+   "probe NLL (sum)": [
+    9.3936,
+    5.6326
+   ],
+   "gate BCE": [
+    0.1269,
+    0.0038
+   ],
+   "conflict KL": [
+    0.0035,
+    0.0081
+   ],
+   "view-dropout NLL": [
+    0.2694,
+    0.2474
+   ],
+   "total": [
+    10.2923,
+    6.3605
+   ]
+  },
+  "wheat-breeding-multimodal|train": {
+   "fused NLL": [
+    0.7193,
+    0.3656
+   ],
+   "probe NLL (sum)": [
+    6.0961,
+    3.8825
+   ],
+   "gate BCE": [
+    0.3465,
+    0.0198
+   ],
+   "conflict KL": [
+    0.0085,
+    0.0153
+   ],
+   "view-dropout NLL": [
+    0.4104,
+    0.2472
+   ],
+   "total": [
+    7.5808,
+    4.5305
+   ]
+  },
+  "wheat-breeding-multimodal|val": {
+   "fused NLL": [
+    0.5549,
+    0.4493
+   ],
+   "probe NLL (sum)": [
+    5.3134,
+    3.9504
+   ],
+   "gate BCE": [
+    0.3376,
+    0.0233
+   ],
+   "conflict KL": [
+    0.0097,
+    0.0159
+   ],
+   "view-dropout NLL": [
+    0.3503,
+    0.2998
+   ],
+   "total": [
+    6.566,
+    4.7388
+   ]
+  },
+  "cimmyt-wheat-genomics-phenomics|train": {
+   "fused NLL": [
+    0.8832,
+    0.6522
+   ],
+   "probe NLL (sum)": [
+    6.3726,
+    5.7882
+   ],
+   "gate BCE": [
+    0.3181,
+    0.1732
+   ],
+   "conflict KL": [
+    0.0051,
+    0.0119
+   ],
+   "view-dropout NLL": [
+    0.4651,
+    0.3745
+   ],
+   "total": [
+    8.0441,
+    7.0
+   ]
+  },
+  "cimmyt-wheat-genomics-phenomics|val": {
+   "fused NLL": [
+    0.8345,
+    0.8617
+   ],
+   "probe NLL (sum)": [
+    6.1637,
+    6.0156
+   ],
+   "gate BCE": [
+    0.3175,
+    0.1736
+   ],
+   "conflict KL": [
+    0.0053,
+    0.0136
+   ],
+   "view-dropout NLL": [
+    0.4461,
+    0.4477
+   ],
+   "total": [
+    7.7671,
+    7.5123
+   ]
+  }
+ },
+ "C": {
+  "forage-grasses-drought|proposed": 75.68,
+  "forage-grasses-drought|late_avg": 75.24,
+  "forage-grasses-drought|gate": 76.43,
+  "forage-grasses-drought|TMC": 75.22,
+  "wheat-breeding-multimodal|proposed": 69.34,
+  "wheat-breeding-multimodal|late_avg": 69.77,
+  "wheat-breeding-multimodal|gate": 68.78,
+  "wheat-breeding-multimodal|TMC": 58.51,
+  "cimmyt-wheat-genomics-phenomics|proposed": 61.54,
+  "cimmyt-wheat-genomics-phenomics|late_avg": 61.51,
+  "cimmyt-wheat-genomics-phenomics|gate": 61.55,
+  "cimmyt-wheat-genomics-phenomics|TMC": 59.29
+ },
+ "I-d1": {
+  "forage-grasses-drought|rgate10|diag": [
+   0.67,
+   0.652,
+   0.89
+  ],
+  "forage-grasses-drought|late_avg|diag": [
+   0.676,
+   0.661,
+   0.89
+  ],
+  "forage-grasses-drought|rgate10|auc_c0": 0.959,
+  "forage-grasses-drought|rgate10|auc_c1": 0.853,
+  "forage-grasses-drought|rgate10|auc_c2": 0.922,
+  "wheat-breeding-multimodal|rgate10|diag": [
+   0.91,
+   0.382,
+   0.63,
+   0.892
+  ],
+  "wheat-breeding-multimodal|late_avg|diag": [
+   0.903,
+   0.407,
+   0.657,
+   0.89
+  ],
+  "wheat-breeding-multimodal|rgate10|auc_c0": 0.991,
+  "wheat-breeding-multimodal|rgate10|auc_c1": 0.929,
+  "wheat-breeding-multimodal|rgate10|auc_c2": 0.907,
+  "wheat-breeding-multimodal|rgate10|auc_c3": 0.963,
+  "cimmyt-wheat-genomics-phenomics|rgate10|diag": [
+   0.654,
+   0.446,
+   0.738
+  ],
+  "cimmyt-wheat-genomics-phenomics|late_avg|diag": [
+   0.658,
+   0.468,
+   0.731
+  ],
+  "cimmyt-wheat-genomics-phenomics|rgate10|auc_c0": 0.848,
+  "cimmyt-wheat-genomics-phenomics|rgate10|auc_c1": 0.676,
+  "cimmyt-wheat-genomics-phenomics|rgate10|auc_c2": 0.871
+ },
+ "I-d2": {
+  "forage-grasses-drought|rgate10|auroc_gauss": 0.934,
+  "forage-grasses-drought|rgate10|auroc_dropout": 0.994,
+  "forage-grasses-drought|rgate10|auroc_drift": 0.96,
+  "forage-grasses-drought|rgate10|auroc_swap": 0.733,
+  "forage-grasses-drought|rgate10|median": {
+   "intact": -0.794,
+   "gauss": -3.386,
+   "dropout": -5.0,
+   "drift": -3.056,
+   "swap": -1.523
+  },
+  "forage-grasses-drought|tmc|auroc_gauss": 0.371,
+  "forage-grasses-drought|tmc|auroc_dropout": 0.515,
+  "forage-grasses-drought|tmc|auroc_drift": 0.375,
+  "forage-grasses-drought|tmc|auroc_swap": 0.574,
+  "forage-grasses-drought|tmc|median": {
+   "intact": 0.293,
+   "gauss": 0.674,
+   "dropout": 0.297,
+   "drift": 0.601,
+   "swap": 0.224
+  },
+  "wheat-breeding-multimodal|rgate10|auroc_gauss": 0.801,
+  "wheat-breeding-multimodal|rgate10|auroc_dropout": 0.922,
+  "wheat-breeding-multimodal|rgate10|auroc_drift": 0.776,
+  "wheat-breeding-multimodal|rgate10|auroc_swap": 0.649,
+  "wheat-breeding-multimodal|rgate10|median": {
+   "intact": -1.158,
+   "gauss": -3.112,
+   "dropout": -5.0,
+   "drift": -2.324,
+   "swap": -1.998
+  },
+  "wheat-breeding-multimodal|tmc|auroc_gauss": 0.288,
+  "wheat-breeding-multimodal|tmc|auroc_dropout": 0.521,
+  "wheat-breeding-multimodal|tmc|auroc_drift": 0.227,
+  "wheat-breeding-multimodal|tmc|auroc_swap": 0.529,
+  "wheat-breeding-multimodal|tmc|median": {
+   "intact": 0.198,
+   "gauss": 0.716,
+   "dropout": 0.256,
+   "drift": 0.653,
+   "swap": 0.186
+  },
+  "cimmyt-wheat-genomics-phenomics|rgate10|auroc_gauss": 0.885,
+  "cimmyt-wheat-genomics-phenomics|rgate10|auroc_dropout": 0.949,
+  "cimmyt-wheat-genomics-phenomics|rgate10|auroc_drift": 0.906,
+  "cimmyt-wheat-genomics-phenomics|rgate10|auroc_swap": 0.568,
+  "cimmyt-wheat-genomics-phenomics|rgate10|median": {
+   "intact": -1.369,
+   "gauss": -4.431,
+   "dropout": -5.0,
+   "drift": -4.398,
+   "swap": -1.561
+  },
+  "cimmyt-wheat-genomics-phenomics|tmc|auroc_gauss": 0.422,
+  "cimmyt-wheat-genomics-phenomics|tmc|auroc_dropout": 0.469,
+  "cimmyt-wheat-genomics-phenomics|tmc|auroc_drift": 0.275,
+  "cimmyt-wheat-genomics-phenomics|tmc|auroc_swap": 0.502,
+  "cimmyt-wheat-genomics-phenomics|tmc|median": {
+   "intact": 0.161,
+   "gauss": 0.323,
+   "dropout": 0.171,
+   "drift": 0.49,
+   "swap": 0.16
+  }
+ },
+ "I-d3": {
+  "rgate10": {
+   "good": -1.126,
+   "medium": -1.117,
+   "BAD\nnoise": -3.132,
+   "BAD\nmisleading": -1.146
+  },
+  "bayes": {
+   "good": 0.84,
+   "medium": 0.837,
+   "BAD\nnoise": 0.025,
+   "BAD\nmisleading": 0.778
+  }
+ }
+}

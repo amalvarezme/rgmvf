@@ -1,0 +1,24 @@
+{\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{longtable}{@{}llllllrrr@{}}
+\caption{Relevance-channel ablation E-R2 on the networks of RGMVF in the \texttt{aug} regime, clean test data: the views of each fold ranked once by the relevance weight $\tilde w_m$ and once by the fusion weight $w_m$. Mean (standard deviation) over the 25 fold--seed pairs; difference is the mean paired difference $\tilde w_m$ minus $w_m$ and its corrected 95\,\% confidence interval, $t$ the corrected resampled $t$-statistic, Holm $p$ the adjustment over the three datasets within each measure. Stability is the Spearman correlation of the per-sample weights between seeds, averaged over the ten seed pairs; it is one value per dataset and carries no test.}\label{tab:S4}\\
+\toprule
+Dataset & Measure & Relevance weight $\tilde w_m$ & Fusion weight $w_m$ & Difference & 95\,\% CI & $t$ & raw $p$ & Holm $p$\\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Dataset & Measure & Relevance weight $\tilde w_m$ & Fusion weight $w_m$ & Difference & 95\,\% CI & $t$ & raw $p$ & Holm $p$\\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & Deletion gap (points) & 3.8 (0.6) & 0.7 (0.5) & 3.1 & [2.3, 3.9] & 7.85 & $4.4\times10^{-8}$ & $8.8\times10^{-8}$\\
+Forage & Shapley agreement (Spearman) & 0.54 (0.05) & 0.12 (0.07) & 0.42 & [0.35, 0.50] & 11.60 & $2.5\times10^{-11}$ & $7.6\times10^{-11}$\\
+Forage & Stability across seeds (Spearman) & 0.32 & 0.71 & $-$0.38 & -- & -- & -- & --\\
+\midrule
+WBMD & Deletion gap (points) & 10.7 (1.0) & 4.6 (1.4) & 6.1 & [3.8, 8.4] & 5.46 & $1.3\times10^{-5}$ & $1.3\times10^{-5}$\\
+WBMD & Shapley agreement (Spearman) & 0.56 (0.02) & 0.37 (0.10) & 0.18 & [0.06, 0.31] & 2.98 & 0.0066 & 0.0066\\
+WBMD & Stability across seeds (Spearman) & 0.59 & 0.88 & $-$0.29 & -- & -- & -- & --\\
+\midrule
+CIMMYT & Deletion gap (points) & 7.6 (0.5) & 3.6 (0.5) & 4.0 & [3.3, 4.7] & 12.40 & $6.4\times10^{-12}$ & $1.9\times10^{-11}$\\
+CIMMYT & Shapley agreement (Spearman) & 0.33 (0.03) & 0.19 (0.03) & 0.14 & [0.10, 0.18] & 7.78 & $5.2\times10^{-8}$ & $1.0\times10^{-7}$\\
+CIMMYT & Stability across seeds (Spearman) & 0.53 & 0.95 & $-$0.42 & -- & -- & -- & --\\
+\end{longtable}}

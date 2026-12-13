@@ -1,0 +1,41 @@
+\begin{landscape}
+{\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{longtable}{@{}lllrrrlrrrrrrrrrr@{}}
+\caption{Pooled Friedman rankings over the three datasets and Holm-adjusted Wilcoxon post hoc comparisons of RGMVF with each arm, for balanced accuracy, negative log-likelihood (NLL) and detection AUROC in each training regime. Blocks are dataset $\times$ test condition without \texttt{natural}: 24 blocks for balanced accuracy and NLL (ten arms). Detection AUROC rows (E-D1) rank the seven arms that output a per-view score over 15 blocks, dataset $\times$ test condition of \texttt{gauss}, \texttt{swap} and \texttt{drift} (\texttt{dropout} and \texttt{natural} excluded). Each block holds the mean of an arm over its 25 fold--seed pairs and mean rank 1 is best (bold). The second line of each pair gives the Holm-adjusted $p$ of the Wilcoxon signed-rank test of RGMVF against the arm of the column. The blocks come from three datasets and are not independent, so the ranking describes these datasets only.}\label{tab:S2}\\
+\toprule
+Scope & Measure & Regime & Blocks & $\chi^2_{\mathrm F}$ & $p$ &  & \shortstack[r]{RGMVF\\(ours)} & \texttt{gate} & \texttt{late\_avg} & \texttt{concat} & \texttt{hgb} & TMC & QMF & PDF & M-GCECDL & Consensus\\
+\midrule\endfirsthead
+\multicolumn{17}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Scope & Measure & Regime & Blocks & $\chi^2_{\mathrm F}$ & $p$ &  & \shortstack[r]{RGMVF\\(ours)} & \texttt{gate} & \texttt{late\_avg} & \texttt{concat} & \texttt{hgb} & TMC & QMF & PDF & M-GCECDL & Consensus\\
+\midrule\endhead
+\midrule\multicolumn{17}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+pooled & Balanced acc. & \texttt{clean} & 24 & 55.30 & $1.07\times10^{-8}$ & rank & \textbf{2.79} & 3.71 & 4.17 & 6.04 & 4.75 & 6.38 & 6.96 & 7.29 & 6.42 & 6.50\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.88 & 0.019 & 0.0062 & 0.88 & 0.0017 & $2.1\times10^{-5}$ & $5.4\times10^{-6}$ & 0.041 & $9.5\times10^{-6}$\\[2pt]
+pooled & Balanced acc. & \texttt{aug} & 24 & 89.35 & $2.20\times10^{-15}$ & rank & \textbf{2.33} & 3.17 & 3.54 & 7.42 & 6.00 & 7.46 & 5.71 & 6.75 & 7.75 & 4.88\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.17 & 0.098 & $1.1\times10^{-6}$ & $1.0\times10^{-4}$ & $1.1\times10^{-6}$ & $4.3\times10^{-4}$ & $5.0\times10^{-6}$ & $1.7\times10^{-6}$ & 0.0015\\[2pt]
+pooled & Balanced acc. & \texttt{aug\_ln20} & 24 & 76.08 & $9.66\times10^{-13}$ & rank & \textbf{2.21} & 3.17 & 4.12 & 7.54 & 7.29 & 5.88 & 6.00 & 7.17 & 6.08 & 5.54\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.3 & $6.2\times10^{-4}$ & $1.1\times10^{-6}$ & $1.6\times10^{-5}$ & $2.9\times10^{-6}$ & $1.6\times10^{-5}$ & $3.3\times10^{-5}$ & $6.2\times10^{-4}$ & $5.1\times10^{-4}$\\[2pt]
+pooled & Balanced acc. & \texttt{aug\_ln40} & 24 & 96.11 & $9.61\times10^{-17}$ & rank & 3.00 & \textbf{2.83} & 3.92 & 7.42 & 9.00 & 4.71 & 6.25 & 6.88 & 4.54 & 6.46\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.86 & 0.02 & $1.1\times10^{-6}$ & $1.1\times10^{-6}$ & 0.0015 & $4.6\times10^{-5}$ & $1.5\times10^{-4}$ & 0.42 & $3.8\times10^{-4}$\\[2pt]
+\midrule
+pooled & NLL & \texttt{clean} & 24 & 70.48 & $1.22\times10^{-11}$ & rank & \textbf{3.67} & 6.12 & 3.96 & 5.46 & 5.17 & 4.96 & 6.71 & 4.88 & 9.67 & 4.42\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.0045 & 1.00 & 0.3 & 1.00 & 1.00 & $3.5\times10^{-4}$ & 0.11 & $1.1\times10^{-6}$ & 0.79\\[2pt]
+pooled & NLL & \texttt{aug} & 24 & 134.10 & $1.70\times10^{-24}$ & rank & 3.33 & \textbf{2.88} & 3.54 & 6.67 & 7.33 & 7.88 & 3.62 & 5.54 & 10.00 & 4.21\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.75 & 0.24 & $1.1\times10^{-6}$ & $1.2\times10^{-5}$ & $3.8\times10^{-4}$ & 0.42 & 0.018 & $1.1\times10^{-6}$ & 0.36\\[2pt]
+pooled & NLL & \texttt{aug\_ln20} & 24 & 53.43 & $2.43\times10^{-8}$ & rank & \textbf{3.04} & 4.04 & 4.00 & 6.96 & 4.88 & 6.58 & 4.92 & 6.38 & 7.25 & 6.96\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.18 & 0.18 & $3.5\times10^{-5}$ & 0.054 & 0.0048 & 0.035 & $4.1\times10^{-5}$ & 0.0022 & $7.5\times10^{-4}$\\[2pt]
+pooled & NLL & \texttt{aug\_ln40} & 24 & 113.25 & $3.19\times10^{-20}$ & rank & 3.50 & 3.92 & 4.12 & 6.71 & 6.38 & 6.29 & 6.83 & 7.33 & \textbf{1.33} & 8.58\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 1.00 & 0.14 & $1.5\times10^{-4}$ & 0.0034 & 0.0047 & $6.4\times10^{-4}$ & $5.2\times10^{-5}$ & $5.2\times10^{-5}$ & $5.4\times10^{-6}$\\[2pt]
+\midrule
+pooled & Detection AUROC & \texttt{clean} & 15 & 48.54 & $9.20\times10^{-9}$ & rank & \textbf{1.07} & 3.07 & -- & -- & -- & 3.87 & 5.40 & 5.73 & 4.07 & 4.80\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & $3.7\times10^{-4}$ &  &  &  & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & $3.7\times10^{-4}$\\[2pt]
+pooled & Detection AUROC & \texttt{aug} & 15 & 43.11 & $1.11\times10^{-7}$ & rank & \textbf{1.47} & 3.13 & -- & -- & -- & 3.87 & 6.20 & 4.93 & 4.67 & 3.73\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.018 &  &  &  & 0.0026 & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & 0.011\\[2pt]
+pooled & Detection AUROC & \texttt{aug\_ln20} & 15 & 51.97 & $1.89\times10^{-9}$ & rank & \textbf{1.40} & 3.00 & -- & -- & -- & 3.93 & 6.60 & 5.27 & 3.80 & 4.00\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.0026 &  &  &  & 0.0013 & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & $3.7\times10^{-4}$ & 0.0017\\[2pt]
+pooled & Detection AUROC & \texttt{aug\_ln40} & 15 & 44.80 & $5.13\times10^{-8}$ & rank & \textbf{1.80} & 3.53 & -- & -- & -- & 3.87 & 6.53 & 5.20 & 3.00 & 4.07\\
+ &  &  &  &  &  & $p_{\mathrm{Holm}}$ & -- & 0.0026 &  &  &  & 0.0012 & $3.7\times10^{-4}$ & $6.1\times10^{-4}$ & 0.0026 & 0.0026\\[2pt]
+\end{longtable}}
+\end{landscape}

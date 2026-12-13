@@ -1,0 +1,61 @@
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{@{}llrrrrrrrrr@{}}
+\caption{Views with part of their entries missing (E-P1): detection AUROC (\%) of each per-view score, and balanced accuracy (\%) of RGMVF in the last row of each dataset, as means over 25 fold--seed pairs in the \texttt{aug} regime. A random share of the entries of a view was set to the training mean, or the whole view was multiplied by 0.5; AUROC is taken over the views present in the sample, and 50 is chance. \emph{Partly observed}: the WBMD rows whose recorded data miss part of a view, a description only, because those rows may also differ in date and site. The two-sided variants subtract $|z_m|$ instead of $\max(0,z_m)$. With half of the entries of one view missing, $r_m$ was below chance on every dataset (corrected resampled $t$-test, Holm-adjusted $p<0.001$) and the two-sided term raised it on every dataset ($p<0.001$), at a significant cost under gauss and drift on all three; the drop of RGMVF in balanced accuracy was significant on WBMD ($p=0.036$) and CIMMYT ($p=0.001$), not on Forage ($p=0.16$). Where the data record which entries are missing, that record finds these views without any score.}\label{tab:S13}\\
+\toprule
+ & & \multicolumn{3}{c}{Missing share, one view} & Half the & One view & Partly & \multicolumn{3}{c}{One view}\\
+\cmidrule(lr){3-5}\cmidrule(lr){9-11}
+Dataset & Score & 25\,\% & 50\,\% & 75\,\% & views, 50\,\% & $\times0.5$ & observed & gauss & swap & drift\\
+\midrule\endfirsthead
+\multicolumn{11}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+ & & \multicolumn{3}{c}{Missing share, one view} & Half the & One view & Partly & \multicolumn{3}{c}{One view}\\
+\cmidrule(lr){3-5}\cmidrule(lr){9-11}
+Dataset & Score & 25\,\% & 50\,\% & 75\,\% & views, 50\,\% & $\times0.5$ & observed & gauss & swap & drift\\
+\midrule\endhead
+\midrule\multicolumn{11}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & RGMVF, $r_m$ & 45.4 & 42.2 & 42.2 & 40.7 & 35.4 & -- & 96.0 & 67.2 & 98.3\\
+ & \quad agreement term alone & 54.4 & 58.1 & 60.3 & 55.3 & 54.6 & -- & 53.8 & 74.8 & 50.9\\
+ & \quad energy term alone & 40.7 & 32.4 & 29.5 & 32.5 & 26.9 & -- & 96.0 & 52.4 & 98.8\\
+ & $r_m$ with two-sided energy & 56.4 & 67.5 & 76.2 & 66.2 & 75.0 & -- & 91.2 & 65.1 & 94.0\\
+ & sensor-check & 40.8 & 32.6 & 29.8 & 32.7 & 27.2 & -- & 95.9 & 52.3 & 98.8\\
+ & sensor-check, two-sided & 55.3 & 65.7 & 74.0 & 65.6 & 75.0 & -- & 91.0 & 51.3 & 94.5\\
+ & \texttt{poe\_agree} & 51.6 & 51.5 & 52.2 & 48.4 & 39.9 & -- & 97.5 & 80.9 & 99.3\\
+ & \texttt{gate} & 45.3 & 39.5 & 34.0 & 39.0 & 30.8 & -- & 88.6 & 48.1 & 90.6\\
+ & TMC & 57.8 & 59.1 & 58.4 & 59.0 & 50.8 & -- & 80.8 & 57.1 & 70.2\\
+ & QMF & 59.4 & 61.4 & 60.0 & 61.3 & 54.2 & -- & 75.8 & 49.3 & 70.1\\
+ & PDF & 66.1 & 66.7 & 62.6 & 65.3 & 52.8 & -- & 82.6 & 60.2 & 71.5\\
+ & M-GCECDL & 49.9 & 47.2 & 44.0 & 46.7 & 39.8 & -- & 75.4 & 51.7 & 70.2\\
+ & Consensus & 71.4 & 80.5 & 83.2 & 77.2 & 74.1 & -- & 92.4 & 83.9 & 85.7\\
+ & Accuracy of RGMVF (clean 74.6) & 74.2 & 73.9 & 74.0 & 69.2 & 74.1 & -- & 73.5 & 71.8 & 73.4\\
+\midrule
+WBMD & RGMVF, $r_m$ & 47.7 & 45.5 & 45.5 & 48.2 & 36.7 & 53.0 & 94.9 & 65.7 & 95.3\\
+ & \quad agreement term alone & 54.8 & 60.5 & 62.9 & 59.3 & 56.0 & 58.9 & 61.0 & 70.2 & 52.8\\
+ & \quad energy term alone & 44.0 & 33.6 & 28.6 & 36.0 & 26.9 & 46.3 & 96.9 & 50.3 & 99.4\\
+ & $r_m$ with two-sided energy & 52.4 & 62.3 & 74.1 & 60.4 & 66.8 & 62.7 & 88.1 & 66.1 & 87.9\\
+ & sensor-check & 44.4 & 34.1 & 29.2 & 36.7 & 27.5 & 45.6 & 96.8 & 50.5 & 99.5\\
+ & sensor-check, two-sided & 50.6 & 58.8 & 72.4 & 58.3 & 68.9 & 58.3 & 90.5 & 50.5 & 92.9\\
+ & \texttt{poe\_agree} & 50.7 & 50.6 & 50.7 & 50.5 & 39.7 & 58.6 & 95.4 & 70.4 & 95.6\\
+ & \texttt{gate} & 47.0 & 42.8 & 37.6 & 35.7 & 36.8 & 84.9 & 90.6 & 48.3 & 80.9\\
+ & TMC & 59.1 & 63.4 & 62.1 & 59.2 & 53.7 & 69.0 & 88.6 & 51.4 & 65.6\\
+ & QMF & 52.3 & 55.7 & 56.0 & 46.5 & 55.6 & 85.5 & 65.4 & 50.1 & 61.9\\
+ & PDF & 61.4 & 68.6 & 68.4 & 61.6 & 58.5 & 74.1 & 77.1 & 53.7 & 59.5\\
+ & M-GCECDL & 46.8 & 46.6 & 45.3 & 38.7 & 46.0 & 78.7 & 76.6 & 49.8 & 62.3\\
+ & Consensus & 64.1 & 69.6 & 70.7 & 63.5 & 63.1 & 68.0 & 79.8 & 45.8 & 65.5\\
+ & Accuracy of RGMVF (clean 67.9) & 66.6 & 65.8 & 65.1 & 58.1 & 66.2 & -- & 63.2 & 57.2 & 61.6\\
+\midrule
+CIMMYT & RGMVF, $r_m$ & 42.5 & 37.5 & 35.2 & 36.2 & 29.4 & -- & 97.3 & 57.6 & 99.1\\
+ & \quad agreement term alone & 53.1 & 54.8 & 57.4 & 52.5 & 50.9 & -- & 59.8 & 65.9 & 64.5\\
+ & \quad energy term alone & 40.4 & 33.7 & 29.3 & 33.6 & 26.9 & -- & 97.0 & 50.1 & 99.0\\
+ & $r_m$ with two-sided energy & 55.1 & 63.2 & 76.5 & 62.8 & 75.6 & -- & 93.4 & 56.5 & 95.4\\
+ & sensor-check & 40.4 & 33.8 & 29.4 & 33.7 & 27.0 & -- & 97.0 & 50.1 & 99.0\\
+ & sensor-check, two-sided & 54.5 & 62.6 & 76.0 & 62.8 & 76.3 & -- & 93.0 & 50.0 & 95.1\\
+ & \texttt{poe\_agree} & 45.6 & 42.4 & 40.9 & 39.6 & 33.1 & -- & 97.5 & 62.1 & 99.1\\
+ & \texttt{gate} & 47.7 & 45.5 & 39.8 & 45.3 & 35.0 & -- & 84.6 & 50.1 & 79.4\\
+ & TMC & 50.8 & 51.1 & 53.5 & 51.1 & 55.9 & -- & 84.6 & 50.1 & 64.1\\
+ & QMF & 53.8 & 56.2 & 58.3 & 56.1 & 56.4 & -- & 42.7 & 50.1 & 43.4\\
+ & PDF & 60.9 & 65.6 & 67.8 & 65.3 & 58.1 & -- & 78.4 & 51.1 & 57.5\\
+ & M-GCECDL & 50.4 & 49.9 & 47.4 & 49.7 & 44.2 & -- & 85.0 & 50.1 & 86.7\\
+ & Consensus & 60.9 & 66.9 & 71.9 & 67.1 & 63.9 & -- & 78.0 & 58.7 & 62.9\\
+ & Accuracy of RGMVF (clean 60.8) & 60.2 & 60.0 & 59.5 & 57.4 & 60.2 & -- & 59.4 & 55.0 & 58.6\\
+\end{longtable}}

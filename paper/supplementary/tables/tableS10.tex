@@ -1,0 +1,19 @@
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Robustness of M-GCECDL to wrong labels: balanced accuracy (\%) on clean test data of M-GCECDL and \texttt{gate} trained with 20 and 40\,\% label noise, mean over the 25 fold--seed pairs, and the corrected resampled $t$-test of the difference M-GCECDL minus \texttt{gate} (test of Nadeau and Bengio with test-to-training ratio $1/4$), with Holm's correction over the six dataset--regime tests.}\label{tab:S10}\\
+\toprule
+Dataset & Regime & M-GCECDL & \texttt{gate} & Difference & $p$ & Holm $p$\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Dataset & Regime & M-GCECDL & \texttt{gate} & Difference & $p$ & Holm $p$\\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & \texttt{aug\_ln20} & 72.08 & 72.41 & $-$0.33 & 0.75 & 1.00\\
+ & \texttt{aug\_ln40} & 70.91 & 71.46 & $-$0.55 & 0.58 & 1.00\\
+WBMD & \texttt{aug\_ln20} & 62.55 & 62.96 & $-$0.41 & 0.66 & 1.00\\
+ & \texttt{aug\_ln40} & 61.81 & 62.92 & $-$1.10 & 0.42 & 1.00\\
+CIMMYT & \texttt{aug\_ln20} & 57.46 & 59.71 & $-$2.25 & 0.0025 & 0.015\\
+ & \texttt{aug\_ln40} & 56.63 & 57.75 & $-$1.12 & 0.23 & 1.00\\
+\end{longtable}}

@@ -1,0 +1,52 @@
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{2.9cm}p{4.3cm}p{7.2cm}@{}}
+\caption{Symbols of the method section of the manuscript, grouped by role. Three quantities of a view are kept apart throughout: its fusion weight, its relevance weight and its reliability score.}\label{tab:S11}\\
+\toprule
+Group & Symbol & Meaning\\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Group & Symbol & Meaning\\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Data & $\mathbf{x}$, $\mathbf{x}^{(m)}$, $x_i$ & standardized sample, its block for view $m$, its $i$-th entry\\
+ & $P$, $M$, $K$, $N$ & columns, views, classes, mini-batch size\\
+ & $\mathcal{I}_m$, $d_m$ & columns owned by view $m$ and their number\\
+ & $y$, $\hat{y}$ & label and predicted class\\
+ & $\zeta_m$, $\pi_m=1-\zeta_m$ & missing-view indicator (all entries zero) and presence\\
+ & $\alpha_{nm}$ & training augmentation corrupted view $m$ of sample $n$\\
+\midrule
+Networks & $E_m$, $\mathbf{h}_m$, $L$ & encoder, embedding and its width\\
+ & $J$, $D_j$, $\mathbf{W}^{(j)}_m$, $\mathbf{b}^{(j)}_m$ & encoder layers, widths, weight matrices and biases\\
+ & $\boldsymbol{\ell}_m$, $\mathbf{p}_m$ & logits and class distribution of the fusion head\\
+ & $\tilde{\boldsymbol{\ell}}_m$, $\tilde{\mathbf{p}}_m$ & the same quantities of the probe\\
+ & $f_{\theta}$, $f_{\psi}$, $b_0$ & gate and conflict perceptrons, initial gate bias\\
+\midrule
+Weights of a view & $\omega_m$ & exponent of the generic product of experts\\
+ & $g_m$ & keep-gate, fitted to the corruption target\\
+ & $\rho_m$ & conflict factor\\
+ & $w_m=g_m\rho_m$ & \emph{fusion weight}: how much view $m$ counts in the prediction\\
+ & $\tilde{w}_m=Mq^{\star}_m$ & \emph{relevance weight}: how much view $m$ supports the predicted class\\
+ & $\Delta_m$ & leave-one-view-out score: fall of the predicted class's log-probability without view $m$\\
+ & $r_m$ & \emph{reliability score}: low when view $m$ looks failed; enters no weight\\
+\midrule
+Features and score terms & $\phi_{m,1},\dots,\phi_{m,4}$ & entropy, energy typicality, largest and mean agreement\\
+ & $\kappa_{m'm}$ & pairwise agreement of two probes, in $[0,1]$\\
+ & $e_m$ & log energy of the view block\\
+ & $\mu_m$, $\sigma_m$ & running median and unscaled median absolute deviation of $e_m$; superscript all: every training row, cl: clean rows\\
+ & $z^{\mathrm{all}}_m$, $z_m$ & energy z-score against all rows and against clean rows\\
+ & $\xi_m$, $\tilde{\mathbf{p}}^{(-m)}$ & leave-one-out agreement and its reference distribution\\
+ & $r_{\mathrm{floor}}$ & score of a missing view\\
+\midrule
+Losses & $\mathcal{L}$ & training objective; subscripts fus, probe, gate, conf and vd name its terms\\
+ & $\nu_{\mathrm{gate}}$, $\nu_{\mathrm{vd}}$ & weights of the gate and view-subset losses\\
+ & $\chi_{nm}$, $\beta_{nm}$, $\tau$ & targets of the gate and of the conflict factor, temperature of the latter\\
+ & $\delta_m$, $\eta$ & view selector and drop probability of the view-subset loss\\
+\midrule
+Relevance solver & $\mathcal{Q}$, $\mathbf{q}$, $\mathbf{q}^{\star}$ & simplex over views, a point of it and the solution\\
+ & $\lambda$, $\upsilon$, $T$ & penalty weight, damping and number of steps\\
+ & $\gamma_m$ & gradient of the likelihood term\\
+\midrule
+Constants & $\epsilon_{\mathrm{p}}$, $\epsilon_{\mathrm{e}}$, $\epsilon_{\mathrm{z}}$ & numerical-stability constants\\
+\end{longtable}}

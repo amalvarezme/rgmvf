@@ -1,0 +1,36 @@
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Detection AUROC (\%) of the reliability-score ablations E-A1 in the \texttt{aug} regime, from the per-condition means over the 25 fold--seed pairs. \emph{Gaussian} averages \texttt{gauss1} and the half-of-the-views condition, \emph{Swap} is \texttt{swap1}, \emph{Drift} averages \texttt{drift1} and the half-of-the-views condition, and \emph{All} averages those five conditions with equal weight; \texttt{dropout} and \texttt{natural} are excluded because every zero-checked score reduces to the zero indicator there (Table~S7). \texttt{energy-only} and \texttt{agreement-only} keep one term of the reliability score, \texttt{sensor-check} is the zero check plus the one-sided energy z-score with no trained model, \texttt{poe\_agree} is the same two-signal score on a product of probes with no trained fusion weight, and the fusion-weight arm keeps the network of RGMVF but ranks the views by $w_m$. The last line of each dataset is the difference of the RGMVF row and the \texttt{energy-only} row in each column.}\label{tab:S5}\\
+\toprule
+Dataset & Arm & Gaussian & Swap & Drift & All\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Dataset & Arm & Gaussian & Swap & Drift & All\\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & \texttt{energy-only} & 95.1 & 52.2 & 97.9 & 87.6\\
+ & \texttt{agreement-only} & 51.7 & 74.3 & 45.3 & 53.7\\
+ & \texttt{poe\_agree} & 96.2 & 80.3 & 97.7 & 93.6\\
+ & \texttt{sensor-check} & 95.1 & 52.2 & 97.9 & 87.6\\
+ & fusion-weight arm & 87.6 & 63.0 & 91.9 & 84.4\\
+ & RGMVF (ours) & 94.8 & 66.8 & 96.5 & 89.9\\
+ & \emph{RGMVF minus \texttt{energy-only}} & $-$0.2 & 14.6 & $-$1.4 & 2.2\\
+\midrule
+WBMD & \texttt{energy-only} & 85.9 & 51.1 & 88.2 & 79.9\\
+ & \texttt{agreement-only} & 52.2 & 66.5 & 41.5 & 50.8\\
+ & \texttt{poe\_agree} & 82.0 & 66.6 & 81.9 & 78.9\\
+ & \texttt{sensor-check} & 85.9 & 51.3 & 88.2 & 79.9\\
+ & fusion-weight arm & 75.4 & 58.7 & 74.0 & 71.5\\
+ & RGMVF (ours) & 82.4 & 63.0 & 81.7 & 78.3\\
+ & \emph{RGMVF minus \texttt{energy-only}} & $-$3.5 & 11.9 & $-$6.5 & $-$1.6\\
+\midrule
+CIMMYT & \texttt{energy-only} & 87.4 & 50.1 & 89.1 & 80.6\\
+ & \texttt{agreement-only} & 52.6 & 62.9 & 55.8 & 55.9\\
+ & \texttt{poe\_agree} & 87.7 & 59.8 & 88.9 & 82.6\\
+ & \texttt{sensor-check} & 87.4 & 50.1 & 89.1 & 80.6\\
+ & fusion-weight arm & 79.6 & 53.9 & 79.9 & 74.6\\
+ & RGMVF (ours) & 87.6 & 56.2 & 88.9 & 81.8\\
+ & \emph{RGMVF minus \texttt{energy-only}} & 0.2 & 6.1 & $-$0.2 & 1.2\\
+\end{longtable}}

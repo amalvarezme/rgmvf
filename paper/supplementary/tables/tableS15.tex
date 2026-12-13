@@ -1,0 +1,27 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lrrrrrrrr@{}}
+\caption{Graded synthetic set: balanced accuracy (\%) and detection AUROC (\%) of the failed and conflicting views together, of the failed views (pure noise) and of the conflicting views (prototype of a wrong class), as mean (SD) over 20 regenerated seeds. Holm $p$ is the paired two-sided Wilcoxon test of the arm against RGMVF over the 20 seeds, Holm-adjusted within each measure. The Bayes posterior knows the generator and the oracle is given the quality of every view; both are references, not competitors. A dash marks an arm with no per-view score or the reference arm itself.}\label{tab:S15}\\
+\toprule
+ & \multicolumn{2}{c}{Balanced accuracy} & \multicolumn{2}{c}{AUROC, failed and conflicting} & \multicolumn{2}{c}{AUROC, failed} & \multicolumn{2}{c}{AUROC, conflicting}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Arm & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$\\
+\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+ & \multicolumn{2}{c}{Balanced accuracy} & \multicolumn{2}{c}{AUROC, failed and conflicting} & \multicolumn{2}{c}{AUROC, failed} & \multicolumn{2}{c}{AUROC, conflicting}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Arm & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$ & Mean (SD) & Holm $p$\\
+\midrule\endhead
+\midrule\multicolumn{9}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+RGMVF (ours) & 70.8 (3.0) & -- & 78.2 (0.9) & -- & 94.6 (0.6) & -- & 58.8 (1.5) & --\\
+\texttt{late\_avg} & 71.9 (3.0) & 0.0041 & -- & -- & -- & -- & -- & --\\
+Consensus & 71.7 (3.0) & 0.014 & 63.5 (2.3) & $1.3\times10^{-5}$ & 75.2 (1.8) & $1.3\times10^{-5}$ & 61.2 (3.5) & 0.0049\\
+\texttt{gate} & 71.5 (3.0) & 0.054 & 68.0 (2.3) & $1.3\times10^{-5}$ & 82.3 (4.1) & $1.3\times10^{-5}$ & 50.1 (1.0) & $1.3\times10^{-5}$\\
+\texttt{poe\_agree} & 71.6 (3.0) & 0.08 & 80.5 (1.2) & $1.3\times10^{-5}$ & 94.3 (0.6) & $3.8\times10^{-5}$ & 65.0 (2.1) & $1.3\times10^{-5}$\\
+TMC & 71.1 (3.0) & 0.33 & 64.3 (0.8) & $1.3\times10^{-5}$ & 82.8 (1.2) & $1.3\times10^{-5}$ & 50.3 (0.7) & $1.3\times10^{-5}$\\
+QMF & 69.8 (2.9) & 0.014 & 51.1 (3.5) & $1.3\times10^{-5}$ & 57.0 (6.4) & $1.3\times10^{-5}$ & 50.3 (1.0) & $1.3\times10^{-5}$\\
+fusion-weight arm & 70.8 (3.0) & 1.00 & 62.0 (1.8) & $1.3\times10^{-5}$ & 75.2 (1.5) & $1.3\times10^{-5}$ & 52.3 (3.5) & $1.3\times10^{-5}$\\
+\texttt{bayes} & 74.4 (2.8) & $1.7\times10^{-5}$ & 83.6 (1.4) & $1.3\times10^{-5}$ & 94.1 (0.6) & $1.3\times10^{-4}$ & 73.2 (2.8) & $1.3\times10^{-5}$\\
+\texttt{oracle} & 85.5 (3.3) & $1.7\times10^{-5}$ & -- & -- & -- & -- & -- & --\\
+\end{longtable}}

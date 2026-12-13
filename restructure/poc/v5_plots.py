@@ -154,7 +154,7 @@ def fig_ranks():
     fig = plt.figure()
     gs = fig.add_gridspec(3, 1, hspace=0.34, left=0.2, right=0.995, top=0.95, bottom=0.13)
     cmap = plt.get_cmap("Blues_r").copy()
-    cmap.set_bad("#f0f0f0")
+    cmap.set_bad("#d9d9d9")
     norm = plt.Normalize(1, 10)
     for gi, (m, mlab) in enumerate(meas):
         ax = fig.add_subplot(gs[gi, 0])
@@ -173,6 +173,8 @@ def fig_ranks():
             for ci in range(grid.shape[1]):
                 v = grid[ai, ci]
                 if np.isnan(v):
+                    ax.text(ci, ai, "n/a", ha="center", va="center", fontsize=plt.rcParams["xtick.labelsize"] - 0.5,
+                            family="Liberation Sans Narrow", color="#555555", style="italic")
                     continue
                 ax.text(ci, ai, f"{v:.1f}", ha="center", va="center", fontsize=plt.rcParams["xtick.labelsize"],
                         family="Liberation Sans Narrow", color="white" if norm(v) < 0.5 else "black")
@@ -196,7 +198,7 @@ def fig_ranks():
         for di, (_, dl) in enumerate(dsets):
             ax.annotate(dl, xy=((di * 4 + 2.0) / grid.shape[1], 1.015), xycoords="axes fraction", ha="center", va="bottom",
                         fontsize=plt.rcParams["xtick.labelsize"], style="normal")
-    text_under_axes(fig, [ax], "Cell: mean Friedman rank within dataset and training regime (1 = best); gray: no per-view score.\n"
+    text_under_axes(fig, [ax], "Cell: mean Friedman rank within dataset and training regime (1 = best); n/a: no per-view score.\n"
                     "Detection: Gaussian noise, swap and drift blocks only.", gap=0.02)
     save(fig, "rd-ranks", W_TXT, "results_real_v5/e_s1/table_s1_by_regime.csv, results_real_v5/e_s1/ranking_e_s1.json",
          "restructure/poc/results_real_v5/e_s1/summary.json")

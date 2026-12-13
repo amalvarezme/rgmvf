@@ -1,0 +1,42 @@
+{\small\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{3.3cm}lrlrp{3.2cm}@{}}
+\caption{Trend tests on the thermal-view leave-one-out score $\Delta$ and on the thermal relevance weight $\tilde{w}$ of RGMVF on Forage (E-R1), taken out of fold from the \texttt{aug}-regime models on clean test data and averaged over the five seeds. The leave-one-out score comes from the rerun of E-R1 with that score (\texttt{e\_r1\_loo}); the relevance weight is the comparator and comes from the original E-R1 run. For each, the first test reads the quantity against the three drought-score classes, which are the training labels of Forage, so it is an internal consistency check only and no claim rests on it. The remaining rows are the external reading against the soil-water deficit, which the model never receives, reported with the linear mixed model \texttt{thermal\_relevance} $\sim$ \texttt{date\_order} $+$ \texttt{C(predicted\_class)} $+\,(1\mid\texttt{genotype})$ fitted by REML. The means by date of the leave-one-out score are the plant-weighted means of the class-by-date means of the closer look.}\label{tab:S9}\\
+\toprule
+Test & Statistic & Value & Estimate [95\,\% CI] & $p$ & Sample\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Test & Statistic & Value & Estimate [95\,\% CI] & $p$ & Sample\\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+\multicolumn{6}{p{12.6cm}}{\textbf{Leave-one-out score $\Delta$ (output of the method)}}\\
+\multicolumn{6}{p{12.6cm}}{\emph{Internal consistency: thermal leave-one-out score $\Delta$ against the drought-score classes (training labels)}}\\
+Jonckheere--Terpstra, one-sided & $z$ & 9.87 & -- & $2.9\times10^{-23}$ & 390 genotypes, 821 genotype--class cells\\
+\midrule
+\multicolumn{6}{p{12.6cm}}{\emph{External reading, reported in the main text: thermal leave-one-out score $\Delta$ against the soil-water deficit order T2 $<$ T4 $<$ T5}}\\
+Page's trend test, one-sided & $L$ & 4809 & -- & $7.0\times10^{-15}$ & 383 genotypes\\
+Mixed model, date slope per date & Wald $z$ & 24.22 & 0.028 [0.026, 0.030] & $1.5\times10^{-129}$ & 3174 rows, 390 genotypes\\
+Mixed model, predicted-class effect & Wald $\chi^2_2$ & 1192.95 & -- & $9.0\times10^{-260}$ & 3174 rows, 390 genotypes\\
+\midrule
+\multicolumn{6}{p{12.6cm}}{\emph{Description, not declared in advance: mean score at T2, T4 and T5 (number of plants), by class predicted for the plant}}\\
+All plants & \multicolumn{5}{l}{T2: 0.021 (900);\quad T4: 0.023 (1112);\quad T5: 0.042 (1162)}\\
+Low score & \multicolumn{5}{l}{T2: --;\quad T4: $-$0.008 (168);\quad T5: $-$0.024 (156)}\\
+Intermediate score & \multicolumn{5}{l}{T2: 0.007 (21);\quad T4: 0.004 (435);\quad T5: 0.012 (494)}\\
+High score & \multicolumn{5}{l}{T2: 0.022 (879);\quad T4: 0.051 (509);\quad T5: 0.092 (512)}\\
+\midrule
+\multicolumn{6}{p{12.6cm}}{\textbf{Relevance weight $\tilde w$ (comparator)}}\\
+\multicolumn{6}{p{12.6cm}}{\emph{Internal consistency: thermal relevance weight $\tilde w$ against the drought-score classes (training labels)}}\\
+Jonckheere--Terpstra, one-sided & $z$ & 12.35 & -- & $2.6\times10^{-35}$ & 390 genotypes, 821 genotype--class cells\\
+\midrule
+\multicolumn{6}{p{12.6cm}}{\emph{External reading, reported in the main text: thermal relevance weight $\tilde w$ against the soil-water deficit order T2 $<$ T4 $<$ T5}}\\
+Page's trend test, one-sided & $L$ & 4708 & -- & $2.6\times10^{-5}$ & 383 genotypes\\
+Mixed model, date slope per date & Wald $z$ & 23.92 & 0.256 [0.235, 0.277] & $1.8\times10^{-126}$ & 3174 rows, 390 genotypes\\
+Mixed model, predicted-class effect & Wald $\chi^2_2$ & 1461.61 & -- & $<10^{-300}$ & 3174 rows, 390 genotypes\\
+\midrule
+\multicolumn{6}{p{12.6cm}}{\emph{Description, not declared in advance: mean weight at T2, T4 and T5 (number of plants), by class predicted for the plant}}\\
+All plants & \multicolumn{5}{l}{T2: 1.02 (900);\quad T4: 1.00 (1112);\quad T5: 1.16 (1162)}\\
+Low score & \multicolumn{5}{l}{T2: --;\quad T4: 0.77 (168);\quad T5: 0.63 (156)}\\
+Intermediate score & \multicolumn{5}{l}{T2: 0.69 (21);\quad T4: 0.77 (435);\quad T5: 0.77 (494)}\\
+High score & \multicolumn{5}{l}{T2: 1.03 (879);\quad T4: 1.27 (509);\quad T5: 1.70 (512)}\\
+\end{longtable}}

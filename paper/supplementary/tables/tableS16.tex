@@ -1,0 +1,39 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Explanation measures of every per-view ranking, each on its own networks (\texttt{aug} regime, clean test data): deletion gap (points) and Shapley agreement (Spearman) as mean (SD) over the 25 fold--seed pairs, and stability as the Spearman correlation across seeds. The first three rankings share the RGMVF networks; TMC, QMF, PDF, M-GCECDL and \texttt{gate} rank the views of their own. The last column is the deletion gap obtained when the views of the same networks are ranked by their exact Shapley values, a quantity recorded in the runs but not declared as a measure. Unlike every ranking in the table, it uses the labels; no stored ranking exceeded it on average, but it is not an upper bound by construction. It is given to compare networks, not rankings.}\label{tab:S16}\\
+\toprule
+Dataset & Ranking & Deletion gap & Shapley agreement & Stability & Shapley-ranking gap\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Table~\thetable{} continued}}\\
+\toprule
+Dataset & Ranking & Deletion gap & Shapley agreement & Stability & Shapley-ranking gap\\
+\midrule\endhead
+\midrule\multicolumn{6}{r}{\textit{continued on the next page}}\\\endfoot
+\bottomrule\endlastfoot
+Forage & Leave one view out, $\Delta_m$ & 4.0 (0.6) & 0.57 (0.06) & 0.40 & 8.0\\
+ & Relevance weight $\tilde w_m$ & 3.8 (0.6) & 0.54 (0.05) & 0.32 & 8.0\\
+ & Fusion weight $w_m$ & 0.7 (0.5) & 0.12 (0.07) & 0.71 & 8.0\\
+ & TMC & 1.2 (0.4) & 0.34 (0.05) & 0.89 & 6.0\\
+ & QMF & 1.2 (0.5) & 0.40 (0.07) & 0.60 & 4.4\\
+ & PDF & 1.4 (0.2) & 0.48 (0.04) & 0.62 & 4.2\\
+ & M-GCECDL & 7.8 (3.0) & 0.41 (0.05) & 0.23 & 21.4\\
+ & \texttt{gate} & 1.5 (1.3) & 0.18 (0.06) & 0.33 & 9.0\\
+\midrule
+WBMD & Leave one view out, $\Delta_m$ & 12.3 (1.0) & 0.65 (0.02) & 0.63 & 19.1\\
+ & Relevance weight $\tilde w_m$ & 10.7 (1.0) & 0.56 (0.02) & 0.59 & 19.1\\
+ & Fusion weight $w_m$ & 4.6 (1.4) & 0.37 (0.10) & 0.88 & 19.1\\
+ & TMC & 10.8 (1.1) & 0.52 (0.03) & 0.83 & 20.3\\
+ & QMF & 10.3 (1.1) & 0.55 (0.03) & 0.76 & 20.4\\
+ & PDF & 10.7 (1.3) & 0.47 (0.03) & 0.90 & 21.0\\
+ & M-GCECDL & 22.7 (8.0) & 0.45 (0.11) & 0.24 & 36.5\\
+ & \texttt{gate} & 15.4 (3.3) & 0.33 (0.06) & 0.54 & 30.1\\
+\midrule
+CIMMYT & Leave one view out, $\Delta_m$ & 7.7 (0.7) & 0.37 (0.03) & 0.56 & 19.3\\
+ & Relevance weight $\tilde w_m$ & 7.6 (0.5) & 0.33 (0.03) & 0.53 & 19.3\\
+ & Fusion weight $w_m$ & 3.6 (0.5) & 0.19 (0.03) & 0.95 & 19.3\\
+ & TMC & 4.5 (0.4) & 0.20 (0.02) & 0.66 & 10.8\\
+ & QMF & 6.5 (0.8) & 0.20 (0.03) & 0.50 & 15.1\\
+ & PDF & 4.5 (0.5) & 0.23 (0.04) & 0.81 & 10.6\\
+ & M-GCECDL & 10.1 (3.0) & 0.16 (0.05) & 0.64 & 36.5\\
+ & \texttt{gate} & 2.7 (0.9) & 0.11 (0.03) & 0.57 & 19.1\\
+\end{longtable}}
