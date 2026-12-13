@@ -1,0 +1,38 @@
+{
+ "cimmyt-wheat-genomics-phenomics": {
+  "slow_max_residual": 8.940696716308594e-06,
+  "slow_same_top": 1.0,
+  "moving_60": 0.16404355229888024,
+  "period2_60": 0.7789871028625354,
+  "median_step_60": 0.5250994563102722,
+  "same_top_moving_60": 0.5052532242843661,
+  "moving_600": 0.15943031116156664,
+  "period2_600": 0.7964137752459866,
+  "median_step_600": 0.5367123484611511,
+  "same_top_moving_600": 0.4908078715691352
+ },
+ "forage-grasses-drought": {
+  "slow_max_residual": 4.023313522338867e-06,
+  "slow_same_top": 1.0,
+  "moving_60": 0.019661794210375467,
+  "period2_60": 0.9416909620991254,
+  "median_step_60": 0.35067063570022583,
+  "same_top_moving_60": 0.47230320699708456,
+  "moving_600": 0.017827457724276297,
+  "period2_600": 0.9678456591639871,
+  "median_step_600": 0.37904244661331177,
+  "same_top_moving_600": 0.41479099678456594
+ },
+ "wheat-breeding-multimodal": {
+  "slow_max_residual": 7.89761634223396e-06,
+  "slow_same_top": 1.0,
+  "moving_60": 0.07664862697935458,
+  "period2_60": 0.5303347280334728,
+  "median_step_60": 0.41872385144233704,
+  "same_top_moving_60": 0.647489539748954,
+  "moving_600": 0.07508518741230708,
+  "period2_600": 0.5317672183662573,
+  "median_step_600": 0.425313800573349,
+  "same_top_moving_600": 0.6422851041110518
+ }
+}

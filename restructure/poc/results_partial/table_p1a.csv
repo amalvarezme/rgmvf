@@ -1,0 +1,603 @@
+Score,Dataset,Condition,Detection AUROC mean,sd,n
+published score,cimmyt-wheat-genomics-phenomics,attenuation1,29.389123939983794,1.2186193355614927,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,attenuation1,50.92855178743466,0.7447762842480269,25
+energy term alone,cimmyt-wheat-genomics-phenomics,attenuation1,26.876349250962967,0.6898859818277521,25
+two-sided score,cimmyt-wheat-genomics-phenomics,attenuation1,75.61973279800583,0.7318948335143262,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,attenuation1,26.994198495868453,0.6146084843761747,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,attenuation1,76.34869243865256,0.6982256154355105,25
+poe_agree,cimmyt-wheat-genomics-phenomics,attenuation1,33.059994416141144,1.462411829713059,25
+gate,cimmyt-wheat-genomics-phenomics,attenuation1,35.0112163737911,3.0157944911560746,25
+TMC,cimmyt-wheat-genomics-phenomics,attenuation1,55.90483173354766,5.185038467502064,25
+QMF,cimmyt-wheat-genomics-phenomics,attenuation1,56.3618256483909,1.456594824442477,25
+PDF,cimmyt-wheat-genomics-phenomics,attenuation1,58.06802944480627,1.4103414425442267,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,attenuation1,44.20749304761911,1.856046921878478,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,attenuation1,63.94046223676599,1.1358136848433495,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,attenuation1,50.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,drift1,99.08066726165161,0.1262831618094147,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,drift1,64.50983046115788,1.2435235265332305,25
+energy term alone,cimmyt-wheat-genomics-phenomics,drift1,98.9822228125109,0.1059602916455049,25
+two-sided score,cimmyt-wheat-genomics-phenomics,drift1,95.36139719808462,0.33832914122238555,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,drift1,98.97725256648567,0.08683553704850859,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,drift1,95.05111130320566,0.31305534085927356,25
+poe_agree,cimmyt-wheat-genomics-phenomics,drift1,99.11038679071957,0.18008627198274096,25
+gate,cimmyt-wheat-genomics-phenomics,drift1,79.39453958346691,5.0121585036202685,25
+TMC,cimmyt-wheat-genomics-phenomics,drift1,64.07485104924615,6.054407504873969,25
+QMF,cimmyt-wheat-genomics-phenomics,drift1,43.39677440815084,3.331849515269908,25
+PDF,cimmyt-wheat-genomics-phenomics,drift1,57.5317804033341,6.237495447777495,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,drift1,86.70905089156791,5.776859862329309,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,drift1,62.88954435845673,5.153240007640712,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,drift1,50.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,drift3,98.44686511739609,0.34364694360946163,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,drift3,59.41090431370897,4.061959973086368,25
+energy term alone,cimmyt-wheat-genomics-phenomics,drift3,98.98429504790101,0.11001914566508451,25
+two-sided score,cimmyt-wheat-genomics-phenomics,drift3,94.7329254750824,0.6017907913842055,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,drift3,98.98120125533768,0.09039141633221948,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,drift3,95.10096380941111,0.3594281181647384,25
+poe_agree,cimmyt-wheat-genomics-phenomics,drift3,98.3563205159485,0.45065380393171545,25
+gate,cimmyt-wheat-genomics-phenomics,drift3,78.93588562618567,4.790778682779595,25
+TMC,cimmyt-wheat-genomics-phenomics,drift3,63.85387530068842,6.186617122785315,25
+QMF,cimmyt-wheat-genomics-phenomics,drift3,43.033035255504494,3.196594446901561,25
+PDF,cimmyt-wheat-genomics-phenomics,drift3,56.817690173254896,6.160663492779435,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,drift3,86.95099306450724,5.805169330945158,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,drift3,61.51071232098996,6.019157279803422,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,drift3,50.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+agreement term alone,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+energy term alone,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+two-sided score,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,dropout1,,,0
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,dropout1,,,0
+poe_agree,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+gate,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+TMC,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+QMF,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+PDF,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+mgcecdl,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+zero-share reference,cimmyt-wheat-genomics-phenomics,dropout1,,,0
+published score,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+agreement term alone,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+energy term alone,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+two-sided score,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,dropout3,,,0
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,dropout3,,,0
+poe_agree,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+gate,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+TMC,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+QMF,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+PDF,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+mgcecdl,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+consensus_mreg,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+zero-share reference,cimmyt-wheat-genomics-phenomics,dropout3,,,0
+published score,cimmyt-wheat-genomics-phenomics,gauss1,97.2961438078578,0.17089860961473818,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,gauss1,59.798762736076995,0.6794444955583935,25
+energy term alone,cimmyt-wheat-genomics-phenomics,gauss1,96.96508891942814,0.18312312582043214,25
+two-sided score,cimmyt-wheat-genomics-phenomics,gauss1,93.44277478066988,0.3098159170876339,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,gauss1,96.95772182711303,0.1741905407213593,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,gauss1,93.03496019577105,0.2885203046957331,25
+poe_agree,cimmyt-wheat-genomics-phenomics,gauss1,97.46967511515041,0.17202639927835278,25
+gate,cimmyt-wheat-genomics-phenomics,gauss1,84.57908125662865,4.294991120568755,25
+TMC,cimmyt-wheat-genomics-phenomics,gauss1,84.56869875006248,3.2249747802051227,25
+QMF,cimmyt-wheat-genomics-phenomics,gauss1,42.69467728210164,2.0452300060344357,25
+PDF,cimmyt-wheat-genomics-phenomics,gauss1,78.43918070001763,3.6371983081066275,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,gauss1,84.98499676277275,3.83795750955826,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,gauss1,77.9704676339199,2.0464023093113077,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,gauss1,50.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,gauss3,97.09970284188016,0.14222114923900434,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,gauss3,56.87381600391188,0.5224098729608387,25
+energy term alone,cimmyt-wheat-genomics-phenomics,gauss3,96.97108714465813,0.12644359938217073,25
+two-sided score,cimmyt-wheat-genomics-phenomics,gauss3,93.17324681244061,0.3097370868798798,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,gauss3,96.96419821535397,0.11656667497005105,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,gauss3,93.01808157243724,0.3013818049794618,25
+poe_agree,cimmyt-wheat-genomics-phenomics,gauss3,97.16756098457455,0.14556425970961623,25
+gate,cimmyt-wheat-genomics-phenomics,gauss3,84.02683198069575,4.381219059791726,25
+TMC,cimmyt-wheat-genomics-phenomics,gauss3,84.5349573205668,3.1618162048275966,25
+QMF,cimmyt-wheat-genomics-phenomics,gauss3,42.765034148104434,1.860751072431606,25
+PDF,cimmyt-wheat-genomics-phenomics,gauss3,78.59881029414993,3.630551797361702,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,gauss3,85.14277180650795,3.979581042250881,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,gauss3,80.41358071344307,2.4190744155334225,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,gauss3,50.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial25_1,42.54860928318206,0.7954926131805027,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial25_1,53.09530615880953,0.6904483698305319,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial25_1,40.40921348831,0.41905499152809655,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial25_1,55.12038217488988,0.9138237920596,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial25_1,40.41798123070837,0.4194633862038796,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial25_1,54.54989229791052,0.8981940675058749,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial25_1,45.59362435796034,0.8892645630728917,25
+gate,cimmyt-wheat-genomics-phenomics,partial25_1,47.71149244302322,1.5934321582316717,25
+TMC,cimmyt-wheat-genomics-phenomics,partial25_1,50.81404078045055,1.4947022437080633,25
+QMF,cimmyt-wheat-genomics-phenomics,partial25_1,53.81796290188172,0.6758718803830184,25
+PDF,cimmyt-wheat-genomics-phenomics,partial25_1,60.85935026359691,1.5086667854314535,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial25_1,50.43631528352408,1.3993993278466477,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial25_1,60.895895149273514,1.1288014374156041,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial25_1,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial25_3,42.0895711456533,0.5368196254677995,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial25_3,52.2083087879881,0.4878954047121106,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial25_3,40.43662925600012,0.26095554295335865,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial25_3,54.82849802193822,0.7515553822978789,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial25_3,40.436286039639555,0.26142313061994843,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial25_3,54.50498256625861,0.7268723874135168,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial25_3,44.51696856122139,0.7595179765446295,25
+gate,cimmyt-wheat-genomics-phenomics,partial25_3,47.55761340594906,1.4402072226724312,25
+TMC,cimmyt-wheat-genomics-phenomics,partial25_3,50.45155145945085,1.1512803495993882,25
+QMF,cimmyt-wheat-genomics-phenomics,partial25_3,53.505151234033335,0.6654635235252636,25
+PDF,cimmyt-wheat-genomics-phenomics,partial25_3,60.30881287087388,1.1978121681519576,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial25_3,50.20780950128682,1.2815383983885755,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial25_3,60.61740918753171,0.9058823109814453,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial25_3,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial50_1,37.534696462478244,1.2238887760311759,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial50_1,54.84146041692202,0.8865892963743925,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial50_1,33.7460746993558,0.6416089118653517,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial50_1,63.186162263961734,0.8654447778962636,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial50_1,33.79543163924408,0.6297478691987254,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial50_1,62.57219735200484,0.7933904353890521,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial50_1,42.38075482105412,1.507125328669397,25
+gate,cimmyt-wheat-genomics-phenomics,partial50_1,45.47827394319301,2.152159919309829,25
+TMC,cimmyt-wheat-genomics-phenomics,partial50_1,51.12229249191984,2.1647025884869295,25
+QMF,cimmyt-wheat-genomics-phenomics,partial50_1,56.18559503876987,1.0235557723033892,25
+PDF,cimmyt-wheat-genomics-phenomics,partial50_1,65.60772163808444,1.549743099744943,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial50_1,49.94210340494134,1.9251352077144328,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial50_1,66.9023053750461,1.3071692212346426,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial50_1,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial50_3,36.24252730243107,1.0155536261283755,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial50_3,52.54787212593956,0.7035876359624935,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial50_3,33.636345202080285,0.5847359765848968,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial50_3,62.83388912936249,0.842248457460601,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial50_3,33.678183734081735,0.5548184999248763,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial50_3,62.770289051464516,0.7816099453107767,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial50_3,39.56942429298434,1.1940618485463528,25
+gate,cimmyt-wheat-genomics-phenomics,partial50_3,45.25146138680422,2.325666748128359,25
+TMC,cimmyt-wheat-genomics-phenomics,partial50_3,51.08273603182175,1.8439282087938493,25
+QMF,cimmyt-wheat-genomics-phenomics,partial50_3,56.084350042979715,1.0798737900626587,25
+PDF,cimmyt-wheat-genomics-phenomics,partial50_3,65.26859710024158,1.5192067215949578,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial50_3,49.72690301804072,1.9308933898750065,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial50_3,67.14830074256282,1.1834996715916768,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial50_3,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial75_1,35.152710122009225,1.3821270001118733,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial75_1,57.367336882496446,0.666027892310304,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial75_1,29.28154714883851,0.737848690829739,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial75_1,76.47147610550886,0.7655419546869476,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial75_1,29.359378087548635,0.6805847299916572,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial75_1,75.97760987085736,0.7262198197925996,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial75_1,40.94999042424872,1.7693378333241,25
+gate,cimmyt-wheat-genomics-phenomics,partial75_1,39.785893469959184,3.0552691382215165,25
+TMC,cimmyt-wheat-genomics-phenomics,partial75_1,53.48579735003675,4.0174309193505655,25
+QMF,cimmyt-wheat-genomics-phenomics,partial75_1,58.28703160190526,1.6055109856083116,25
+PDF,cimmyt-wheat-genomics-phenomics,partial75_1,67.76289670602216,1.501086227639057,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial75_1,47.426349408202874,2.310144676545439,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial75_1,71.93133144856989,1.2878573176989865,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial75_1,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,partial75_3,32.9843898278222,1.2201146479748335,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,partial75_3,53.17813152444758,0.8655517458143555,25
+energy term alone,cimmyt-wheat-genomics-phenomics,partial75_3,29.340047925862077,0.7700516292724559,25
+two-sided score,cimmyt-wheat-genomics-phenomics,partial75_3,75.89849787627614,0.7041537754248403,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,partial75_3,29.406981830331564,0.7252987366177005,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,partial75_3,76.09433292723486,0.678471505270138,25
+poe_agree,cimmyt-wheat-genomics-phenomics,partial75_3,36.426275034700446,1.4833982253942755,25
+gate,cimmyt-wheat-genomics-phenomics,partial75_3,39.95136563046981,3.563273419527617,25
+TMC,cimmyt-wheat-genomics-phenomics,partial75_3,52.9907140334196,4.101974384492914,25
+QMF,cimmyt-wheat-genomics-phenomics,partial75_3,57.62290981029573,1.557207016197718,25
+PDF,cimmyt-wheat-genomics-phenomics,partial75_3,66.57151195325963,1.4966416388387178,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,partial75_3,46.832988023407296,2.3241089432273543,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,partial75_3,72.67036270938424,1.428207994828977,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,partial75_3,100.0,0.0,25
+published score,cimmyt-wheat-genomics-phenomics,swap1,57.607509170957655,0.9699956390124057,25
+agreement term alone,cimmyt-wheat-genomics-phenomics,swap1,65.9027819643366,0.6662576664073778,25
+energy term alone,cimmyt-wheat-genomics-phenomics,swap1,50.07680279493864,0.523683943813897,25
+two-sided score,cimmyt-wheat-genomics-phenomics,swap1,56.48061609892463,0.8982858234155842,25
+"sensor check, one-sided",cimmyt-wheat-genomics-phenomics,swap1,50.07765109843785,0.5208864964909365,25
+"sensor check, two-sided",cimmyt-wheat-genomics-phenomics,swap1,50.001189807990166,0.5186974454425679,25
+poe_agree,cimmyt-wheat-genomics-phenomics,swap1,62.05739852421601,1.085656417003266,25
+gate,cimmyt-wheat-genomics-phenomics,swap1,50.13766232288553,0.5789309325753846,25
+TMC,cimmyt-wheat-genomics-phenomics,swap1,50.116485205715726,0.48413434718007253,25
+QMF,cimmyt-wheat-genomics-phenomics,swap1,50.13927094180238,0.5206962712126021,25
+PDF,cimmyt-wheat-genomics-phenomics,swap1,51.13553658436978,0.491208840733332,25
+mgcecdl,cimmyt-wheat-genomics-phenomics,swap1,50.09916510071856,0.5297105528846685,25
+consensus_mreg,cimmyt-wheat-genomics-phenomics,swap1,58.653423082550205,0.8367666242702804,25
+zero-share reference,cimmyt-wheat-genomics-phenomics,swap1,50.0,0.0,25
+published score,forage-grasses-drought,attenuation1,35.4215461025513,1.5623389948745585,25
+agreement term alone,forage-grasses-drought,attenuation1,54.5636264689007,2.7177794372145385,25
+energy term alone,forage-grasses-drought,attenuation1,26.896056930535348,0.9034904484794938,25
+two-sided score,forage-grasses-drought,attenuation1,74.97352365755827,0.9242112890904893,25
+"sensor check, one-sided",forage-grasses-drought,attenuation1,27.15946691447131,0.8741428465042157,25
+"sensor check, two-sided",forage-grasses-drought,attenuation1,75.03326706603967,1.0358996380194314,25
+poe_agree,forage-grasses-drought,attenuation1,39.92157060870307,1.3119461115907483,25
+gate,forage-grasses-drought,attenuation1,30.806968497427643,2.094002435963779,25
+TMC,forage-grasses-drought,attenuation1,50.79851909143423,2.8770616618097344,25
+QMF,forage-grasses-drought,attenuation1,54.23237218821814,1.5114042068339075,25
+PDF,forage-grasses-drought,attenuation1,52.768336963576814,2.4112833923881345,25
+mgcecdl,forage-grasses-drought,attenuation1,39.845425394756134,7.970476152378565,25
+consensus_mreg,forage-grasses-drought,attenuation1,74.12436101224885,4.813702889341662,25
+zero-share reference,forage-grasses-drought,attenuation1,50.0,0.0,25
+published score,forage-grasses-drought,drift1,98.26990486120756,0.3174487596003091,25
+agreement term alone,forage-grasses-drought,drift1,50.92245965881809,7.610177894676891,25
+energy term alone,forage-grasses-drought,drift1,98.80185621775846,0.18543041210356162,25
+two-sided score,forage-grasses-drought,drift1,93.95621248387067,0.7534175356357132,25
+"sensor check, one-sided",forage-grasses-drought,drift1,98.79437009032037,0.18307677892659985,25
+"sensor check, two-sided",forage-grasses-drought,drift1,94.45084331562896,0.45805178548049963,25
+poe_agree,forage-grasses-drought,drift1,99.26187882577942,0.0995041951762486,25
+gate,forage-grasses-drought,drift1,90.61431684254627,2.9380477934041824,25
+TMC,forage-grasses-drought,drift1,70.2492848212797,5.630170480388584,25
+QMF,forage-grasses-drought,drift1,70.1152807843353,4.569031365029224,25
+PDF,forage-grasses-drought,drift1,71.53583360832815,4.145230976740374,25
+mgcecdl,forage-grasses-drought,drift1,70.23161284425538,13.708954344320343,25
+consensus_mreg,forage-grasses-drought,drift1,85.7396351574471,2.6393309804678027,25
+zero-share reference,forage-grasses-drought,drift1,50.0,0.0,25
+published score,forage-grasses-drought,drift5,96.41845618129008,0.8817398089418557,25
+agreement term alone,forage-grasses-drought,drift5,40.515890828609805,6.37608518210105,25
+energy term alone,forage-grasses-drought,drift5,98.78323348142285,0.22498847880115813,25
+two-sided score,forage-grasses-drought,drift5,91.52343772703892,0.9172935048658595,25
+"sensor check, one-sided",forage-grasses-drought,drift5,98.77409983160196,0.21417512740448563,25
+"sensor check, two-sided",forage-grasses-drought,drift5,94.37498412796165,0.5320093623540936,25
+poe_agree,forage-grasses-drought,drift5,97.87850241050644,0.5411461430525111,25
+gate,forage-grasses-drought,drift5,90.8164936081011,2.918279720637514,25
+TMC,forage-grasses-drought,drift5,70.18149031886905,5.541188883332014,25
+QMF,forage-grasses-drought,drift5,70.35403169848257,4.328950056701618,25
+PDF,forage-grasses-drought,drift5,71.14995260402954,3.241103777736178,25
+mgcecdl,forage-grasses-drought,drift5,67.91300086281524,15.496839559398714,25
+consensus_mreg,forage-grasses-drought,drift5,82.10221844005187,4.00521395603787,25
+zero-share reference,forage-grasses-drought,drift5,50.0,0.0,25
+published score,forage-grasses-drought,dropout1,,,0
+agreement term alone,forage-grasses-drought,dropout1,,,0
+energy term alone,forage-grasses-drought,dropout1,,,0
+two-sided score,forage-grasses-drought,dropout1,,,0
+"sensor check, one-sided",forage-grasses-drought,dropout1,,,0
+"sensor check, two-sided",forage-grasses-drought,dropout1,,,0
+poe_agree,forage-grasses-drought,dropout1,,,0
+gate,forage-grasses-drought,dropout1,,,0
+TMC,forage-grasses-drought,dropout1,,,0
+QMF,forage-grasses-drought,dropout1,,,0
+PDF,forage-grasses-drought,dropout1,,,0
+mgcecdl,forage-grasses-drought,dropout1,,,0
+consensus_mreg,forage-grasses-drought,dropout1,,,0
+zero-share reference,forage-grasses-drought,dropout1,,,0
+published score,forage-grasses-drought,dropout5,,,0
+agreement term alone,forage-grasses-drought,dropout5,,,0
+energy term alone,forage-grasses-drought,dropout5,,,0
+two-sided score,forage-grasses-drought,dropout5,,,0
+"sensor check, one-sided",forage-grasses-drought,dropout5,,,0
+"sensor check, two-sided",forage-grasses-drought,dropout5,,,0
+poe_agree,forage-grasses-drought,dropout5,,,0
+gate,forage-grasses-drought,dropout5,,,0
+TMC,forage-grasses-drought,dropout5,,,0
+QMF,forage-grasses-drought,dropout5,,,0
+PDF,forage-grasses-drought,dropout5,,,0
+mgcecdl,forage-grasses-drought,dropout5,,,0
+consensus_mreg,forage-grasses-drought,dropout5,,,0
+zero-share reference,forage-grasses-drought,dropout5,,,0
+published score,forage-grasses-drought,gauss1,95.96203616773462,0.5436652913350587,25
+agreement term alone,forage-grasses-drought,gauss1,53.79911377307878,8.073694232326352,25
+energy term alone,forage-grasses-drought,gauss1,95.95402408113374,0.5632781743081897,25
+two-sided score,forage-grasses-drought,gauss1,91.20966564463494,0.7518872482671527,25
+"sensor check, one-sided",forage-grasses-drought,gauss1,95.9359741175445,0.5593400886190517,25
+"sensor check, two-sided",forage-grasses-drought,gauss1,90.99334367087731,0.777774718727945,25
+poe_agree,forage-grasses-drought,gauss1,97.45321510799691,0.4482201346597237,25
+gate,forage-grasses-drought,gauss1,88.62387274849179,2.546115912236953,25
+TMC,forage-grasses-drought,gauss1,80.8347610829681,4.887569454998651,25
+QMF,forage-grasses-drought,gauss1,75.8229964666553,5.41927287041541,25
+PDF,forage-grasses-drought,gauss1,82.5796561281492,3.217467542969443,25
+mgcecdl,forage-grasses-drought,gauss1,75.38822487360147,12.58370718307156,25
+consensus_mreg,forage-grasses-drought,gauss1,92.42677683894907,1.5646618213591499,25
+zero-share reference,forage-grasses-drought,gauss1,50.0,0.0,25
+published score,forage-grasses-drought,gauss5,95.40890445203934,0.35351090529690515,25
+agreement term alone,forage-grasses-drought,gauss5,50.53933248806996,8.445989123127294,25
+energy term alone,forage-grasses-drought,gauss5,95.91263793523653,0.279944576650654,25
+two-sided score,forage-grasses-drought,gauss5,90.50670081281305,0.7048195929811046,25
+"sensor check, one-sided",forage-grasses-drought,gauss5,95.9101883801687,0.2773152657743632,25
+"sensor check, two-sided",forage-grasses-drought,gauss5,90.94384583743066,0.45283964068931,25
+poe_agree,forage-grasses-drought,gauss5,96.71782485915145,0.30841395689104506,25
+gate,forage-grasses-drought,gauss5,88.77909969803672,2.449918215625776,25
+TMC,forage-grasses-drought,gauss5,80.58424758699576,5.201934528146426,25
+QMF,forage-grasses-drought,gauss5,75.89392835812899,5.042623297659383,25
+PDF,forage-grasses-drought,gauss5,81.49877525701895,2.6496463733270965,25
+mgcecdl,forage-grasses-drought,gauss5,74.35699856964443,13.495673500789964,25
+consensus_mreg,forage-grasses-drought,gauss5,92.16028603694178,1.736542813417158,25
+zero-share reference,forage-grasses-drought,gauss5,50.0,0.0,25
+published score,forage-grasses-drought,partial25_1,45.446432723721365,0.9904348561812526,25
+agreement term alone,forage-grasses-drought,partial25_1,54.405921769134295,0.8107934933288188,25
+energy term alone,forage-grasses-drought,partial25_1,40.667276316897734,0.8320552228741145,25
+two-sided score,forage-grasses-drought,partial25_1,56.44018679628637,0.8939169183190373,25
+"sensor check, one-sided",forage-grasses-drought,partial25_1,40.767632981658586,0.8406864520861821,25
+"sensor check, two-sided",forage-grasses-drought,partial25_1,55.25062028773644,0.9480494983399858,25
+poe_agree,forage-grasses-drought,partial25_1,51.63619783281248,1.0988283438565156,25
+gate,forage-grasses-drought,partial25_1,45.25525807685998,1.9369633209562025,25
+TMC,forage-grasses-drought,partial25_1,57.8336994266856,2.194065107383804,25
+QMF,forage-grasses-drought,partial25_1,59.35604432569055,1.7352912177367807,25
+PDF,forage-grasses-drought,partial25_1,66.10158497368317,2.094372441826821,25
+mgcecdl,forage-grasses-drought,partial25_1,49.92228121761321,1.689438854613607,25
+consensus_mreg,forage-grasses-drought,partial25_1,71.44239129871234,1.977625528630044,25
+zero-share reference,forage-grasses-drought,partial25_1,100.0,0.0,25
+published score,forage-grasses-drought,partial25_5,44.82134725149862,0.8762866919003549,25
+agreement term alone,forage-grasses-drought,partial25_5,53.388239814081274,0.8802286037265172,25
+energy term alone,forage-grasses-drought,partial25_5,40.537187596424786,0.6349511296193739,25
+two-sided score,forage-grasses-drought,partial25_5,55.823586563092924,0.615190814308581,25
+"sensor check, one-sided",forage-grasses-drought,partial25_5,40.61663653144778,0.612267537110952,25
+"sensor check, two-sided",forage-grasses-drought,partial25_5,55.09963517589358,0.7799218895737858,25
+poe_agree,forage-grasses-drought,partial25_5,50.4656945736388,1.0173955240814738,25
+gate,forage-grasses-drought,partial25_5,45.63525278560926,1.800107011806558,25
+TMC,forage-grasses-drought,partial25_5,57.77132298949951,2.117101897966513,25
+QMF,forage-grasses-drought,partial25_5,59.32652002593237,1.450547363223735,25
+PDF,forage-grasses-drought,partial25_5,65.25328055125281,1.7395826553552292,25
+mgcecdl,forage-grasses-drought,partial25_5,49.928460054813165,1.5756555855407826,25
+consensus_mreg,forage-grasses-drought,partial25_5,69.9027586990947,1.945452243648286,25
+zero-share reference,forage-grasses-drought,partial25_5,100.0,0.0,25
+published score,forage-grasses-drought,partial50_1,42.21030493695061,1.571526333195373,25
+agreement term alone,forage-grasses-drought,partial50_1,58.068708595952245,1.4458934385443218,25
+energy term alone,forage-grasses-drought,partial50_1,32.43965307119454,0.7844602706073321,25
+two-sided score,forage-grasses-drought,partial50_1,67.47115484415684,1.3115118022370782,25
+"sensor check, one-sided",forage-grasses-drought,partial50_1,32.62934791448037,0.8147521514786653,25
+"sensor check, two-sided",forage-grasses-drought,partial50_1,65.67897046176581,1.4014604985327228,25
+poe_agree,forage-grasses-drought,partial50_1,51.52066024676723,1.4698028616179029,25
+gate,forage-grasses-drought,partial50_1,39.45043464382743,2.7337476626968384,25
+TMC,forage-grasses-drought,partial50_1,59.089336446016816,2.7979760116786245,25
+QMF,forage-grasses-drought,partial50_1,61.4291868777767,1.9411282761589856,25
+PDF,forage-grasses-drought,partial50_1,66.67719716092711,2.267565110376574,25
+mgcecdl,forage-grasses-drought,partial50_1,47.205669809587754,2.6772854517589195,25
+consensus_mreg,forage-grasses-drought,partial50_1,80.52012396660342,3.5229048125499687,25
+zero-share reference,forage-grasses-drought,partial50_1,100.0,0.0,25
+published score,forage-grasses-drought,partial50_5,40.74728137343802,1.5564582648459273,25
+agreement term alone,forage-grasses-drought,partial50_5,55.285285100275566,2.2714489603756136,25
+energy term alone,forage-grasses-drought,partial50_5,32.52742576122693,0.7182169391587223,25
+two-sided score,forage-grasses-drought,partial50_5,66.17174084718793,0.9670482671798227,25
+"sensor check, one-sided",forage-grasses-drought,partial50_5,32.72013836609037,0.691621941382845,25
+"sensor check, two-sided",forage-grasses-drought,partial50_5,65.61689755473495,1.0334167829640486,25
+poe_agree,forage-grasses-drought,partial50_5,48.386048547334205,1.2845662069840422,25
+gate,forage-grasses-drought,partial50_5,38.98489730043676,2.3621319609371376,25
+TMC,forage-grasses-drought,partial50_5,59.017850190647295,2.5834309152936012,25
+QMF,forage-grasses-drought,partial50_5,61.311018072877715,1.8771853005615402,25
+PDF,forage-grasses-drought,partial50_5,65.29162152407324,1.8918056223206487,25
+mgcecdl,forage-grasses-drought,partial50_5,46.69791585922232,3.0432599763683816,25
+consensus_mreg,forage-grasses-drought,partial50_5,77.20233850136037,3.5722998851881,25
+zero-share reference,forage-grasses-drought,partial50_5,100.0,0.0,25
+published score,forage-grasses-drought,partial75_1,42.16150800530539,2.243878357352937,25
+agreement term alone,forage-grasses-drought,partial75_1,60.2874322409857,1.7734031492102436,25
+energy term alone,forage-grasses-drought,partial75_1,29.54277392488515,0.9174523051332978,25
+two-sided score,forage-grasses-drought,partial75_1,76.23850154596458,1.079415125564129,25
+"sensor check, one-sided",forage-grasses-drought,partial75_1,29.77242803539343,0.9374131061673137,25
+"sensor check, two-sided",forage-grasses-drought,partial75_1,74.01092508921444,1.2813125056164405,25
+poe_agree,forage-grasses-drought,partial75_1,52.17968401116869,1.561855748147275,25
+gate,forage-grasses-drought,partial75_1,33.98645260497087,2.955011046267141,25
+TMC,forage-grasses-drought,partial75_1,58.37163969552502,2.567312783915655,25
+QMF,forage-grasses-drought,partial75_1,59.968406132686816,2.4370794298128864,25
+PDF,forage-grasses-drought,partial75_1,62.62845340225984,2.240631575820079,25
+mgcecdl,forage-grasses-drought,partial75_1,43.988528884939285,5.186498694894793,25
+consensus_mreg,forage-grasses-drought,partial75_1,83.21993776574496,5.286913096196362,25
+zero-share reference,forage-grasses-drought,partial75_1,100.0,0.0,25
+published score,forage-grasses-drought,partial75_5,39.46414485392336,2.4943636689856694,25
+agreement term alone,forage-grasses-drought,partial75_5,55.90222658148971,3.251249187651743,25
+energy term alone,forage-grasses-drought,partial75_5,29.610098409637008,0.7703746347956585,25
+two-sided score,forage-grasses-drought,partial75_5,74.47277251216556,0.7919942334912814,25
+"sensor check, one-sided",forage-grasses-drought,partial75_5,29.838050500417534,0.7436370549907076,25
+"sensor check, two-sided",forage-grasses-drought,partial75_5,74.12769353125297,0.7646063699049981,25
+poe_agree,forage-grasses-drought,partial75_5,46.92399881356937,1.3072510847452703,25
+gate,forage-grasses-drought,partial75_5,34.317742387597285,2.5020386422377694,25
+TMC,forage-grasses-drought,partial75_5,58.00730358102076,2.471824656189249,25
+QMF,forage-grasses-drought,partial75_5,60.11370625743728,2.705138620525224,25
+PDF,forage-grasses-drought,partial75_5,61.64907730567127,2.517320822110977,25
+mgcecdl,forage-grasses-drought,partial75_5,43.85037474649708,4.897624739002265,25
+consensus_mreg,forage-grasses-drought,partial75_5,79.35449441547239,5.355398275482663,25
+zero-share reference,forage-grasses-drought,partial75_5,100.0,0.0,25
+published score,forage-grasses-drought,swap1,67.17082160890298,4.471142541055864,25
+agreement term alone,forage-grasses-drought,swap1,74.83919375820561,6.043300438611134,25
+energy term alone,forage-grasses-drought,swap1,52.37658781305011,1.2940790295450026,25
+two-sided score,forage-grasses-drought,swap1,65.12623000003857,4.98252215752281,25
+"sensor check, one-sided",forage-grasses-drought,swap1,52.32108995430456,1.3114889980906517,25
+"sensor check, two-sided",forage-grasses-drought,swap1,51.290979743110114,1.405306297846879,25
+poe_agree,forage-grasses-drought,swap1,80.8611219805475,1.6197026400102836,25
+gate,forage-grasses-drought,swap1,48.14980207312613,1.8810718192097104,25
+TMC,forage-grasses-drought,swap1,57.143738678766006,0.9666714018576441,25
+QMF,forage-grasses-drought,swap1,49.274122758115546,2.1325469080481376,25
+PDF,forage-grasses-drought,swap1,60.15298228875496,1.0145552537107423,25
+mgcecdl,forage-grasses-drought,swap1,51.74812175537698,1.1726878011981416,25
+consensus_mreg,forage-grasses-drought,swap1,83.93408199539147,2.8451759776896033,25
+zero-share reference,forage-grasses-drought,swap1,50.0,0.0,25
+published score,wheat-breeding-multimodal,attenuation1,36.71138852455454,1.0942183654446413,25
+agreement term alone,wheat-breeding-multimodal,attenuation1,56.044707726271774,1.2278128285150527,25
+energy term alone,wheat-breeding-multimodal,attenuation1,26.884748380953514,0.8829459248130025,25
+two-sided score,wheat-breeding-multimodal,attenuation1,66.81860666665474,1.207329014744571,25
+"sensor check, one-sided",wheat-breeding-multimodal,attenuation1,27.54245297331015,0.7139372340401854,25
+"sensor check, two-sided",wheat-breeding-multimodal,attenuation1,68.87545693542553,0.9900580388282691,25
+poe_agree,wheat-breeding-multimodal,attenuation1,39.67657051580613,1.3815329715403528,25
+gate,wheat-breeding-multimodal,attenuation1,36.779037461282726,2.9135202658211625,25
+TMC,wheat-breeding-multimodal,attenuation1,53.652258377054174,2.6749267221091264,25
+QMF,wheat-breeding-multimodal,attenuation1,55.63021419941521,1.236170739740616,25
+PDF,wheat-breeding-multimodal,attenuation1,58.49577455936127,1.935165268979477,25
+mgcecdl,wheat-breeding-multimodal,attenuation1,46.012417967743104,2.506679057275535,25
+consensus_mreg,wheat-breeding-multimodal,attenuation1,63.129700716537435,2.1957963898788866,25
+zero-share reference,wheat-breeding-multimodal,attenuation1,50.84560934630628,0.41438066398614143,25
+published score,wheat-breeding-multimodal,drift1,95.30721305810201,0.4572428158352237,25
+agreement term alone,wheat-breeding-multimodal,drift1,52.77910330112623,4.759024255351299,25
+energy term alone,wheat-breeding-multimodal,drift1,99.44016694660343,0.1254366921729237,25
+two-sided score,wheat-breeding-multimodal,drift1,87.88653843614897,0.6403034590492931,25
+"sensor check, one-sided",wheat-breeding-multimodal,drift1,99.45430920739771,0.10770770899309597,25
+"sensor check, two-sided",wheat-breeding-multimodal,drift1,92.85218189572028,0.2903839957287939,25
+poe_agree,wheat-breeding-multimodal,drift1,95.57497273929734,0.33813321408628416,25
+gate,wheat-breeding-multimodal,drift1,80.85851295176727,5.678354466934654,25
+TMC,wheat-breeding-multimodal,drift1,65.5835648569193,4.84759199892274,25
+QMF,wheat-breeding-multimodal,drift1,61.86258789850523,2.0958717984101862,25
+PDF,wheat-breeding-multimodal,drift1,59.49864474702048,4.551270342913103,25
+mgcecdl,wheat-breeding-multimodal,drift1,62.27875277264774,13.178337203879405,25
+consensus_mreg,wheat-breeding-multimodal,drift1,65.4684014929964,4.305302970454339,25
+zero-share reference,wheat-breeding-multimodal,drift1,45.87024704538758,0.07318837810189376,25
+published score,wheat-breeding-multimodal,drift3,88.94091969956212,1.0464494248668754,25
+agreement term alone,wheat-breeding-multimodal,drift3,40.71208316266691,7.869693652725649,25
+energy term alone,wheat-breeding-multimodal,drift3,99.45644948300682,0.140060404420619,25
+two-sided score,wheat-breeding-multimodal,drift3,80.49830878587674,1.0920118118009523,25
+"sensor check, one-sided",wheat-breeding-multimodal,drift3,99.47238122372617,0.12150252257986803,25
+"sensor check, two-sided",wheat-breeding-multimodal,drift3,92.83930538901345,0.546883264969086,25
+poe_agree,wheat-breeding-multimodal,drift3,89.11548132557644,0.7647001768631584,25
+gate,wheat-breeding-multimodal,drift3,80.71776040360446,6.010882440844002,25
+TMC,wheat-breeding-multimodal,drift3,65.6736582372099,4.982585124863645,25
+QMF,wheat-breeding-multimodal,drift3,61.75330936039946,2.2265081332477754,25
+PDF,wheat-breeding-multimodal,drift3,60.04438005956912,4.728991960802409,25
+mgcecdl,wheat-breeding-multimodal,drift3,62.11565915605944,14.483331525337913,25
+consensus_mreg,wheat-breeding-multimodal,drift3,69.5364106894198,5.376292782053898,25
+zero-share reference,wheat-breeding-multimodal,drift3,45.81426547921017,0.2875288599558242,25
+published score,wheat-breeding-multimodal,dropout1,,,0
+agreement term alone,wheat-breeding-multimodal,dropout1,,,0
+energy term alone,wheat-breeding-multimodal,dropout1,,,0
+two-sided score,wheat-breeding-multimodal,dropout1,,,0
+"sensor check, one-sided",wheat-breeding-multimodal,dropout1,,,0
+"sensor check, two-sided",wheat-breeding-multimodal,dropout1,,,0
+poe_agree,wheat-breeding-multimodal,dropout1,,,0
+gate,wheat-breeding-multimodal,dropout1,,,0
+TMC,wheat-breeding-multimodal,dropout1,,,0
+QMF,wheat-breeding-multimodal,dropout1,,,0
+PDF,wheat-breeding-multimodal,dropout1,,,0
+mgcecdl,wheat-breeding-multimodal,dropout1,,,0
+consensus_mreg,wheat-breeding-multimodal,dropout1,,,0
+zero-share reference,wheat-breeding-multimodal,dropout1,,,0
+published score,wheat-breeding-multimodal,dropout3,,,0
+agreement term alone,wheat-breeding-multimodal,dropout3,,,0
+energy term alone,wheat-breeding-multimodal,dropout3,,,0
+two-sided score,wheat-breeding-multimodal,dropout3,,,0
+"sensor check, one-sided",wheat-breeding-multimodal,dropout3,,,0
+"sensor check, two-sided",wheat-breeding-multimodal,dropout3,,,0
+poe_agree,wheat-breeding-multimodal,dropout3,,,0
+gate,wheat-breeding-multimodal,dropout3,,,0
+TMC,wheat-breeding-multimodal,dropout3,,,0
+QMF,wheat-breeding-multimodal,dropout3,,,0
+PDF,wheat-breeding-multimodal,dropout3,,,0
+mgcecdl,wheat-breeding-multimodal,dropout3,,,0
+consensus_mreg,wheat-breeding-multimodal,dropout3,,,0
+zero-share reference,wheat-breeding-multimodal,dropout3,,,0
+published score,wheat-breeding-multimodal,gauss1,94.85236187612514,0.6440967511013082,25
+agreement term alone,wheat-breeding-multimodal,gauss1,61.03933431432662,2.6736209468334504,25
+energy term alone,wheat-breeding-multimodal,gauss1,96.88492376371845,0.4631487079955621,25
+two-sided score,wheat-breeding-multimodal,gauss1,88.14818473579182,0.5612161339216098,25
+"sensor check, one-sided",wheat-breeding-multimodal,gauss1,96.82414932325945,0.47304025928649873,25
+"sensor check, two-sided",wheat-breeding-multimodal,gauss1,90.47824345482648,0.4682474897813167,25
+poe_agree,wheat-breeding-multimodal,gauss1,95.36005838149063,0.39575006451113154,25
+gate,wheat-breeding-multimodal,gauss1,90.56513314227381,2.79468776321863,25
+TMC,wheat-breeding-multimodal,gauss1,88.59877730838183,2.5721749401055667,25
+QMF,wheat-breeding-multimodal,gauss1,65.37311011750276,1.2490301186723016,25
+PDF,wheat-breeding-multimodal,gauss1,77.11707295569994,2.1056413050127594,25
+mgcecdl,wheat-breeding-multimodal,gauss1,76.58333901817667,8.22381579222368,25
+consensus_mreg,wheat-breeding-multimodal,gauss1,79.80963018285337,2.134892545699693,25
+zero-share reference,wheat-breeding-multimodal,gauss1,45.85414093327714,0.09123187947887158,25
+published score,wheat-breeding-multimodal,gauss3,90.99129059721604,1.4469653817601746,25
+agreement term alone,wheat-breeding-multimodal,gauss3,56.628022739585624,1.8242457495439055,25
+energy term alone,wheat-breeding-multimodal,gauss3,96.89506934384812,0.26415124004669827,25
+two-sided score,wheat-breeding-multimodal,gauss3,84.10537966371692,1.3600281897341993,25
+"sensor check, one-sided",wheat-breeding-multimodal,gauss3,96.83349208610804,0.24481648919049745,25
+"sensor check, two-sided",wheat-breeding-multimodal,gauss3,90.39727055755363,0.4279786227520374,25
+poe_agree,wheat-breeding-multimodal,gauss3,89.42617057399026,0.5928516165202412,25
+gate,wheat-breeding-multimodal,gauss3,90.80333371527075,3.033822198270163,25
+TMC,wheat-breeding-multimodal,gauss3,88.71626085029696,2.2666775414166187,25
+QMF,wheat-breeding-multimodal,gauss3,65.57923585662317,1.4506856403282269,25
+PDF,wheat-breeding-multimodal,gauss3,77.45990839820406,2.005401221618944,25
+mgcecdl,wheat-breeding-multimodal,gauss3,76.297723787631,9.596244313379598,25
+consensus_mreg,wheat-breeding-multimodal,gauss3,84.23644104796549,2.5999129577521147,25
+zero-share reference,wheat-breeding-multimodal,gauss3,45.815731458718574,0.2240979266231582,25
+published score,wheat-breeding-multimodal,partial25_1,47.72547481850864,1.0610492229914759,25
+agreement term alone,wheat-breeding-multimodal,partial25_1,54.78187961540952,1.2281546514360604,25
+energy term alone,wheat-breeding-multimodal,partial25_1,44.036367514283995,0.8105058531039465,25
+two-sided score,wheat-breeding-multimodal,partial25_1,52.37334938100853,1.0579198859105057,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial25_1,44.392074036930914,0.7273196947882352,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial25_1,50.64118792444604,0.9073277337237767,25
+poe_agree,wheat-breeding-multimodal,partial25_1,50.691287344545486,0.9826105140008551,25
+gate,wheat-breeding-multimodal,partial25_1,46.95710272550692,2.760210063324438,25
+TMC,wheat-breeding-multimodal,partial25_1,59.12241762967974,1.1485079014463686,25
+QMF,wheat-breeding-multimodal,partial25_1,52.33727988530093,1.1457400274491358,25
+PDF,wheat-breeding-multimodal,partial25_1,61.36039587318598,1.8935032558506564,25
+mgcecdl,wheat-breeding-multimodal,partial25_1,46.828984668337114,1.7079087349358204,25
+consensus_mreg,wheat-breeding-multimodal,partial25_1,64.07154648600849,1.3874751849719074,25
+zero-share reference,wheat-breeding-multimodal,partial25_1,91.04871242235927,0.07784377133114917,25
+published score,wheat-breeding-multimodal,partial25_3,51.00253351761051,0.9454977324573967,25
+agreement term alone,wheat-breeding-multimodal,partial25_3,54.961793747480726,1.2272015783331476,25
+energy term alone,wheat-breeding-multimodal,partial25_3,46.91368207720905,0.6022504678210041,25
+two-sided score,wheat-breeding-multimodal,partial25_3,52.10524559009104,0.9500396255579941,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial25_3,47.48643171538077,0.5468400243181655,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial25_3,50.85968358255339,0.8868105791817341,25
+poe_agree,wheat-breeding-multimodal,partial25_3,52.38300281733252,0.6867235546266016,25
+gate,wheat-breeding-multimodal,partial25_3,39.96835569938713,3.2160390678465163,25
+TMC,wheat-breeding-multimodal,partial25_3,54.95002643442031,1.8349641511225228,25
+QMF,wheat-breeding-multimodal,partial25_3,43.75478626343143,1.2693902703959798,25
+PDF,wheat-breeding-multimodal,partial25_3,53.540699187808116,2.2847974224094347,25
+mgcecdl,wheat-breeding-multimodal,partial25_3,40.024487537229405,2.812498526085076,25
+consensus_mreg,wheat-breeding-multimodal,partial25_3,56.91226118837449,1.7282464341416064,25
+zero-share reference,wheat-breeding-multimodal,partial25_3,79.93036297613384,0.09443849118190989,25
+published score,wheat-breeding-multimodal,partial50_1,45.51031929537798,1.5289883473430852,25
+agreement term alone,wheat-breeding-multimodal,partial50_1,60.54738501443896,1.188037594639266,25
+energy term alone,wheat-breeding-multimodal,partial50_1,33.6239405816956,0.8011686945138128,25
+two-sided score,wheat-breeding-multimodal,partial50_1,62.26339398748253,1.182586344058527,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial50_1,34.11634625189887,0.7041482477271258,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial50_1,58.78203701201568,1.1302716615899406,25
+poe_agree,wheat-breeding-multimodal,partial50_1,50.619362645586754,1.1203141119164008,25
+gate,wheat-breeding-multimodal,partial50_1,42.7849275649591,3.971093580179414,25
+TMC,wheat-breeding-multimodal,partial50_1,63.388107353431714,1.202069387600286,25
+QMF,wheat-breeding-multimodal,partial50_1,55.71280685409319,1.3838810327398277,25
+PDF,wheat-breeding-multimodal,partial50_1,68.62199577419055,1.7839086625016063,25
+mgcecdl,wheat-breeding-multimodal,partial50_1,46.62314081200713,1.5823451918149463,25
+consensus_mreg,wheat-breeding-multimodal,partial50_1,69.62974232340108,1.31776979605512,25
+zero-share reference,wheat-breeding-multimodal,partial50_1,98.50006002520891,0.07751543762617637,25
+published score,wheat-breeding-multimodal,partial50_3,48.19183032104729,1.3935185036638826,25
+agreement term alone,wheat-breeding-multimodal,partial50_3,59.293973683288954,1.8053307039928452,25
+energy term alone,wheat-breeding-multimodal,partial50_3,36.005287741684576,0.9047790891361323,25
+two-sided score,wheat-breeding-multimodal,partial50_3,60.42863417653857,1.282230491532494,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial50_3,36.7245533207667,0.8020852808773935,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial50_3,58.26611989030958,0.8954995825990846,25
+poe_agree,wheat-breeding-multimodal,partial50_3,50.45312421617457,1.3083752181306798,25
+gate,wheat-breeding-multimodal,partial50_3,35.74909864226748,3.961626662718331,25
+TMC,wheat-breeding-multimodal,partial50_3,59.16074125248584,1.5541743629185067,25
+QMF,wheat-breeding-multimodal,partial50_3,46.54061110021963,1.5356013110985705,25
+PDF,wheat-breeding-multimodal,partial50_3,61.60265308897532,2.2172544122702496,25
+mgcecdl,wheat-breeding-multimodal,partial50_3,38.72905760201405,2.0227042907795636,25
+consensus_mreg,wheat-breeding-multimodal,partial50_3,63.52415514278895,1.4832358998103286,25
+zero-share reference,wheat-breeding-multimodal,partial50_3,96.44383920722032,0.05810282263516035,25
+published score,wheat-breeding-multimodal,partial75_1,45.4655716638494,1.7008788826810142,25
+agreement term alone,wheat-breeding-multimodal,partial75_1,62.852075169752936,1.2144639939867583,25
+energy term alone,wheat-breeding-multimodal,partial75_1,28.570836402985172,0.8111996390014031,25
+two-sided score,wheat-breeding-multimodal,partial75_1,74.1401466690143,0.8689974177939913,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial75_1,29.15355720562206,0.7531954354821,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial75_1,72.42760419737947,1.0009155130874314,25
+poe_agree,wheat-breeding-multimodal,partial75_1,50.73038463742797,1.4242910727265503,25
+gate,wheat-breeding-multimodal,partial75_1,37.62430570865819,4.44288808791878,25
+TMC,wheat-breeding-multimodal,partial75_1,62.1366317097335,1.8478096822835426,25
+QMF,wheat-breeding-multimodal,partial75_1,56.01819659098615,1.871977339779337,25
+PDF,wheat-breeding-multimodal,partial75_1,68.40092198662987,1.8403132627282095,25
+mgcecdl,wheat-breeding-multimodal,partial75_1,45.267018095086286,2.153986162725256,25
+consensus_mreg,wheat-breeding-multimodal,partial75_1,70.73356093584069,1.9163330405255814,25
+zero-share reference,wheat-breeding-multimodal,partial75_1,99.54732409760891,0.04752712469706477,25
+published score,wheat-breeding-multimodal,partial75_3,47.43203228897333,1.7104970117549327,25
+agreement term alone,wheat-breeding-multimodal,partial75_3,61.444337582418555,1.656419301052374,25
+energy term alone,wheat-breeding-multimodal,partial75_3,30.527722910766315,0.7887342630044992,25
+two-sided score,wheat-breeding-multimodal,partial75_3,71.874604476748,1.1700757684926464,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial75_3,31.347464050491,0.6038447928266942,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial75_3,71.474138606447,0.7401489452889636,25
+poe_agree,wheat-breeding-multimodal,partial75_3,49.845593154081605,1.885841967357534,25
+gate,wheat-breeding-multimodal,partial75_3,30.520251684819467,4.0483031275831625,25
+TMC,wheat-breeding-multimodal,partial75_3,57.60978523449347,2.0470625471937365,25
+QMF,wheat-breeding-multimodal,partial75_3,46.36873127780482,1.903990978365705,25
+PDF,wheat-breeding-multimodal,partial75_3,62.021395518092994,2.2755434975345024,25
+mgcecdl,wheat-breeding-multimodal,partial75_3,36.64975103364577,2.8931530496238,25
+consensus_mreg,wheat-breeding-multimodal,partial75_3,65.94441715035065,2.183106718870987,25
+zero-share reference,wheat-breeding-multimodal,partial75_3,98.94412208691898,0.03566316201427745,25
+published score,wheat-breeding-multimodal,partial_natural,53.048115887042805,4.233761323698759,25
+agreement term alone,wheat-breeding-multimodal,partial_natural,58.920846704712524,3.454063948753652,25
+energy term alone,wheat-breeding-multimodal,partial_natural,46.30101016488294,1.2635871626124626,25
+two-sided score,wheat-breeding-multimodal,partial_natural,62.7173909606842,1.679481010766819,25
+"sensor check, one-sided",wheat-breeding-multimodal,partial_natural,45.570677289996894,1.0935636300502927,25
+"sensor check, two-sided",wheat-breeding-multimodal,partial_natural,58.3479035258285,1.3057089484399425,25
+poe_agree,wheat-breeding-multimodal,partial_natural,58.649530223269096,2.333536171316037,25
+gate,wheat-breeding-multimodal,partial_natural,84.88752232954455,6.259651977311198,25
+TMC,wheat-breeding-multimodal,partial_natural,68.97079111139216,5.255942520381351,25
+QMF,wheat-breeding-multimodal,partial_natural,85.48666550737467,1.1488960251216112,25
+PDF,wheat-breeding-multimodal,partial_natural,74.10801966580775,3.235901787065798,25
+mgcecdl,wheat-breeding-multimodal,partial_natural,78.71162611779461,10.842831459424819,25
+consensus_mreg,wheat-breeding-multimodal,partial_natural,67.98824899484116,4.111696687433981,25
+zero-share reference,wheat-breeding-multimodal,partial_natural,100.0,0.0,25
+published score,wheat-breeding-multimodal,swap1,65.73864961036759,1.5147600986853342,25
+agreement term alone,wheat-breeding-multimodal,swap1,70.22153197124582,1.292730024578605,25
+energy term alone,wheat-breeding-multimodal,swap1,50.339750990611016,0.9416414840537054,25
+two-sided score,wheat-breeding-multimodal,swap1,66.08607828287312,1.8323761055801482,25
+"sensor check, one-sided",wheat-breeding-multimodal,swap1,50.48660403242762,0.9347041938720481,25
+"sensor check, two-sided",wheat-breeding-multimodal,swap1,50.505107775005,1.076291237549088,25
+poe_agree,wheat-breeding-multimodal,swap1,70.36947061117493,1.133407045800301,25
+gate,wheat-breeding-multimodal,swap1,48.34640802391238,1.3319931780320906,25
+TMC,wheat-breeding-multimodal,swap1,51.44050032640097,0.9065031194393413,25
+QMF,wheat-breeding-multimodal,swap1,50.11510451774332,0.9582851757271181,25
+PDF,wheat-breeding-multimodal,swap1,53.70369292345882,1.0161908172263054,25
+mgcecdl,wheat-breeding-multimodal,swap1,49.77705343323421,1.881349872687965,25
+consensus_mreg,wheat-breeding-multimodal,swap1,45.784320415741256,3.6116804038579957,25
+zero-share reference,wheat-breeding-multimodal,swap1,50.91815638569249,0.4611399809814282,25

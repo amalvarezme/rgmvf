@@ -1,0 +1,17 @@
+{
+ "forage-grasses-drought": {
+  "solver_60_s": 0.024133211001753807,
+  "solver_slow_s": 1.1820680490054656,
+  "leave_one_out_s": 0.001103207003325224
+ },
+ "wheat-breeding-multimodal": {
+  "solver_60_s": 0.02339394699083641,
+  "solver_slow_s": 1.1489915720012505,
+  "leave_one_out_s": 0.0009141480113612488
+ },
+ "cimmyt-wheat-genomics-phenomics": {
+  "solver_60_s": 0.09241322899470106,
+  "solver_slow_s": 4.6149473000114085,
+  "leave_one_out_s": 0.002853748999768868
+ }
+}

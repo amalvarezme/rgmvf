@@ -41,21 +41,20 @@ APPROVED = "pending operator approval"
 
 # ------------------------------------------------------------------------------------------------ arms and colours
 RED, BLUE, GREY, BLACK = "#c0282d", "#1f5fa8", "#8c8c8c", "#000000"
-# (marker, colour); published baselines keep their blue, neutral baselines their grey, amendment arms get one colour each
+# (marker, colour); published baselines keep their blue, neutral baselines their grey, the two methods close to RGMVF and the amendment arms get one colour each
 ARM = {"rgate10": ("D", RED), "tmc": ("o", BLUE), "qmf": ("s", BLUE), "pdf": ("^", BLUE),
-       "gate": ("v", GREY), "late_avg": ("<", GREY), "concat": (">", GREY), "consensus_mreg": ("p", GREY),
-       "mgcecdl": ("h", GREY), "hgb": ("X", BLACK),
+       "gate": ("v", GREY), "late_avg": ("<", GREY), "concat": (">", GREY), "consensus_mreg": ("p", "#2f7d4f"),
+       "mgcecdl": ("h", "#c2569a"), "hgb": ("X", BLACK),
        "energy-only": ("P", "#8a5a2b"), "agreement-only": ("*", "#1b9e9e"), "poe_agree": ("d", "#7b4fa3"),
        "sensor-check": ("8", "#d98a1b"), "keep-gate-only": ("s", "#d98a1b"), "conflict-factor-only": ("^", "#2a8c4a"),
-       "rgate9_vdrop": ("D", RED), "oracle": ("s", "#4d4d4d"), "bayes": ("o", "#4d4d4d")}
-NAME = {"rgate10": "RGMVF", "tmc": "TMC", "qmf": "QMF", "pdf": "PDF", "gate": "gate", "late_avg": "late_avg",
-        "concat": "concat", "consensus_mreg": "consensus_mreg", "mgcecdl": "mgcecdl", "hgb": "hgb",
+       "loo": ("D", RED), "rgate9_vdrop": ("D", RED), "oracle": ("s", "#4d4d4d"), "bayes": ("o", "#4d4d4d")}
+NAME = {"rgate10": "RGMVF (ours)", "tmc": "TMC", "qmf": "QMF", "pdf": "PDF", "gate": "gate", "late_avg": "late_avg",
+        "concat": "concat", "consensus_mreg": "Consensus", "mgcecdl": "M-GCECDL", "hgb": "hgb",
         "energy-only": "energy-only", "agreement-only": "agreement-only", "poe_agree": "poe_agree",
         "sensor-check": "sensor-check", "keep-gate-only": "keep-gate-only", "conflict-factor-only": "conflict-factor-only",
-        "rgate9_vdrop": "RGMVF, no reliability-score channel", "oracle": "oracle", "bayes": "Bayes"}
-DS = ["cimmyt-wheat-genomics-phenomics", "forage-grasses-drought", "wheat-breeding-multimodal"]
-DSN = {"cimmyt-wheat-genomics-phenomics": "CIMMYT yield trial", "forage-grasses-drought": "Forage grasses",
-       "wheat-breeding-multimodal": "Wheat breeding multimodal"}
+        "loo": "RGMVF leave-one-out score (ours)", "rgate9_vdrop": "RGMVF, no reliability-score channel", "oracle": "oracle", "bayes": "Bayes"}
+DS = ["forage-grasses-drought", "wheat-breeding-multimodal", "cimmyt-wheat-genomics-phenomics"]
+DSN = {"cimmyt-wheat-genomics-phenomics": "CIMMYT", "forage-grasses-drought": "Forage", "wheat-breeding-multimodal": "WBMD"}
 DSK = {"cimmyt-wheat-genomics-phenomics": "CIMMYT", "forage-grasses-drought": "Forage", "wheat-breeding-multimodal": "WBMD"}
 HALF = {"cimmyt-wheat-genomics-phenomics": 3, "forage-grasses-drought": 5, "wheat-breeding-multimodal": 3}  # ceil(M/2)
 MINUS = "−"
@@ -99,6 +98,15 @@ def legend_under(fig, ax, handles, labels, ncol, gap=0.01, **kw):
     y = fig.transFigure.inverted().transform((0, bb.y0))[1] - gap
     return fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol, frameon=False,
                       columnspacing=0.9, handletextpad=0.25, borderaxespad=0.0, borderpad=0.0, **kw)
+
+
+def text_under_axes(fig, axes, text, gap=0.012):
+    """Place a centered note just below the lowest tick labels of `axes`, so it never overlaps them."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    y0 = min(a.get_tightbbox(r).y0 for a in axes)
+    y = fig.transFigure.inverted().transform((0, y0))[1] - gap
+    return fig.text(0.5, y, text, ha="center", va="top", fontsize=plt.rcParams["xtick.labelsize"])
 
 
 def note_under(fig, leg, text, gap=0.012):
@@ -188,9 +196,8 @@ def fig_ranks():
         for di, (_, dl) in enumerate(dsets):
             ax.annotate(dl, xy=((di * 4 + 2.0) / grid.shape[1], 1.015), xycoords="axes fraction", ha="center", va="bottom",
                         fontsize=plt.rcParams["xtick.labelsize"], style="normal")
-    fig.text(0.5, 0.0, "Cell: mean Friedman rank within dataset and training regime (1 = best); grey: no per-view score.\n"
-             "Detection: Gaussian noise, swap and drift blocks only.", ha="center", va="bottom",
-             fontsize=plt.rcParams["xtick.labelsize"])
+    text_under_axes(fig, [ax], "Cell: mean Friedman rank within dataset and training regime (1 = best); gray: no per-view score.\n"
+                    "Detection: Gaussian noise, swap and drift blocks only.", gap=0.02)
     save(fig, "rd-ranks", W_TXT, "results_real_v5/e_s1/table_s1_by_regime.csv, results_real_v5/e_s1/ranking_e_s1.json",
          "restructure/poc/results_real_v5/e_s1/summary.json")
 
@@ -221,9 +228,9 @@ def fig_detection():
         for kind, k, x in slots:
             cond = f"{kind}1" if k == "1" else f"{kind}{HALF[ds]}"
             sub = both[(both.Dataset == ds) & (both.Condition == cond)].set_index("arm")
+            missing = [a for a in DET_ARMS if a not in sub.index]
+            assert not missing, f"{ds} {cond}: in the legend and not in the data: {missing}"
             for i, a in enumerate(DET_ARMS):
-                if a not in sub.index:
-                    continue
                 m, c = ARM[a]
                 big = a == "rgate10"
                 ax.errorbar(x + offs[i], sub.loc[a, "mean"], yerr=sub.loc[a, "sd"], color=c, lw=0.55, capsize=0, fmt="none", zorder=2)
@@ -238,7 +245,7 @@ def fig_detection():
             ax.spines[sp].set_visible(False)
     axes[-1].set_xlim(-0.55, 5.0)
     axes[-1].set_xticks([s[2] for s in slots], [s[0] for s in slots])
-    header(axes[0], r"one view corrupted ($M_c=1$)", y=1.0)
+    header(axes[0], "one view corrupted", y=1.0)
     axes[0].texts[-1].set_position((0.30, 1.0))
     axes[0].annotate("half of the views corrupted", xy=(3.95, 1.0), xycoords=("data", "axes fraction"), ha="center", va="bottom",
                      fontsize=plt.rcParams["xtick.labelsize"])
@@ -252,6 +259,31 @@ def fig_detection():
 # ------------------------------------------------------------------------------------------------ 3. rd-relevance
 REL4 = ["rgate10", "tmc", "qmf", "pdf"]
 PUB = ["tmc", "qmf", "pdf"]
+REL_OWN = ["mgcecdl", "gate"]                  # methods close to RGMVF, read on their own networks
+RELARMS = ["loo", "rgate10", "fw"] + PUB + REL_OWN   # the leave-one-out arm first and drawn largest; the others are comparators
+REL_LABEL = {"loo": "RGMVF leave-one-out score (ours)", "rgate10": "Relevance weight (comparator)", "fw": "Fusion weight $w_m$",
+             "tmc": "TMC", "qmf": "QMF", "pdf": "PDF", "mgcecdl": "M-GCECDL", "gate": "gate"}
+R2A = V5 / "e_r2/table_r2a.csv"                  # E-R2: the fusion-weight ranking of the same RGMVF networks
+R3A = V5 / "e_r3/table_r3a.csv"                  # faithfulness of every relevance arm (leave-one-out, head, relevance, converged)
+R1_LOO_DIR = V5 / "e_r1_loo/run"                 # E-R1 rerun with the leave-one-out score
+
+
+def load_loo_arm():
+    """Mean and SD over the 25 pairs of the leave-one-out arm, per dataset (table_r3a.csv); stability has no SD."""
+    t = pd.read_csv(R3A)
+    t = t[t.arm == "leave-one-out"].set_index("dataset")
+    assert set(DS) <= set(t.index), "table_r3a.csv has no leave-one-out row for every dataset"
+    return {ds: {"shapley_spearman": (float(t.loc[ds, "shapley_spearman_mean"]), float(t.loc[ds, "shapley_spearman_std"])),
+                 "deletion_gap": (float(t.loc[ds, "deletion_gap_mean"]), float(t.loc[ds, "deletion_gap_std"])),
+                 "stability": (float(t.loc[ds, "stability"]), None)} for ds in DS}
+
+
+def load_r1_loo():
+    """E-R1 cells of the thermal leave-one-out score, its mixed-model date slope and Page's trend test."""
+    cells = pd.read_csv(R1_LOO_DIR / "fig_r1_cells.csv")
+    mm = json.loads((R1_LOO_DIR / "mixed_model.json").read_text())["date_order"]
+    page = json.loads((R1_LOO_DIR / "summary.json").read_text())["page"]
+    return cells, mm, page
 
 
 def relevance_top():
@@ -267,12 +299,12 @@ def relevance_top():
     pdel = {}
     for m in re.finditer(r"- (\S+) deletion gap rgate10 - (\w+): (-?[\d.]+), p ([\d.e-]+)", sec):
         pdel[(m.group(1), m.group(2))] = (float(m.group(3)), float(m.group(4)))
-    rel = main[(main.condition == "clean") & main.metric.isin(["rel_shapley_spearman", "rel_deletion_gap"]) & main.arm.isin(REL4)]
+    rel = main[(main.condition == "clean") & main.metric.isin(["rel_shapley_spearman", "rel_deletion_gap"]) & main.arm.isin(REL4 + REL_OWN)]
     g = rel.groupby(["metric", "dataset", "arm"]).value.agg(["mean", "std", "count"])
     out = {}
     for ds in DS:
         out[ds] = {"above": all(pdel[(ds, a)][0] > 0 and pdel[(ds, a)][1] < 0.05 for a in PUB)}
-        for a in REL4:
+        for a in REL4 + REL_OWN:
             sp, dg = g.loc[("rel_shapley_spearman", ds, a)], g.loc[("rel_deletion_gap", ds, a)]
             assert sp["count"] == 25 and dg["count"] == 25
             out[ds][a] = {"shapley_spearman": (float(sp["mean"]), float(sp["std"])), "deletion_gap": (float(dg["mean"]), float(dg["std"])),
@@ -280,36 +312,53 @@ def relevance_top():
     return out
 
 
+def load_fw_arm():
+    """E-R2 fusion-weight ranking of the RGMVF networks (table_r2a.csv): mean and SD over the 25 pairs."""
+    t = pd.read_csv(R2A)
+    t = t[t.arm == "fusion-weight relevance"].set_index("dataset")
+    assert set(DS) <= set(t.index) and (t.deletion_gap_count == 25).all()
+    return {ds: {"shapley_spearman": (float(t.loc[ds, "shapley_spearman_mean"]), float(t.loc[ds, "shapley_spearman_std"])),
+                 "deletion_gap": (float(t.loc[ds, "deletion_gap_mean"]), float(t.loc[ds, "deletion_gap_std"])),
+                 "stability": (float(t.loc[ds, "stability"]), None)} for ds in DS}
+
+
 def fig_relevance():
     top = relevance_top()
-    cells = pd.read_csv(V5 / "e_r1/fig_r1_cells.csv")
-    mm = json.loads((V5 / "e_r1/mixed_model.json").read_text())["date_order"]
-    page = json.loads((V5 / "e_r1/summary.json").read_text())["page"]
+    for ds, v in load_loo_arm().items():
+        top[ds]["loo"] = v
+    for ds, v in load_fw_arm().items():
+        top[ds]["fw"] = v
+    cells, mm, page = load_r1_loo()
     z = (mm["ci_high"] - mm["ci_low"]) / (2 * mm["se"])
     assert abs(z - 1.96) < 0.01, f"CI is not a 95% Wald interval (z={z:.3f})"
     style(W_TXT, 0.9)
     fig = plt.figure()
-    gs = fig.add_gridspec(3, 3, hspace=0.8, wspace=0.22, left=0.21, right=0.98, top=0.92, bottom=0.02, height_ratios=[1.25, 1, 0.34])
-    panels = [("shapley_spearman", "Shapley agreement\n(Spearman)", (-0.05, 0.75)), ("deletion_gap", "deletion gap\n(points)", (-2, 22)),
+    gs = fig.add_gridspec(3, 3, hspace=0.9, wspace=0.32, left=0.21, right=0.98, top=0.92, bottom=0.02, height_ratios=[1.75, 1, 0.75])
+    panels = [("shapley_spearman", "Shapley agreement\n(Spearman)", (-0.05, 0.75)), ("deletion_gap", "deletion gap\n(points)", (-2, 32)),
               ("stability", "stability\nacross seeds", (0, 1.0))]
-    ylab = ["CIMMYT\nyield trial", "Forage\ngrasses", "Wheat breeding\nmultimodal"]
-    slot, first = 0.2, None
+    ylab = [DSK[ds] for ds in DS]
+    slot, first = 0.115, None
     for key, label, xl in panels:
         spec = gs[0, panels.index((key, label, xl))]
         ax = fig.add_subplot(spec) if first is None else fig.add_subplot(spec, sharey=first)
         first = first or ax
         for gi, ds in enumerate(DS):
             yg = len(DS) - 1 - gi
-            for ai, a in enumerate(REL4):
+            for ai, a in enumerate(RELARMS):
                 mu, sd = top[ds][a][key]
-                yp = yg + (1.5 - ai) * slot
-                m, c = ARM[a]
+                yp = yg + ((len(RELARMS) - 1) / 2 - ai) * slot
+                m, c = ARM["rgate10"] if a == "fw" else ARM[a]
+                big = a == "loo"
+                if a == "rgate10":
+                    c = "#e8a0a3"                  # the solved weight is a comparator now: same family, lighter
+                if a == "fw":
+                    m, c = "P", "#7a1a1e"          # the fusion weight of the same networks: same family, darker
                 if sd is not None:
-                    ax.plot([mu - sd, mu + sd], [yp, yp], color=c, lw=0.8 if a == "rgate10" else 0.5, alpha=1 if a == "rgate10" else 0.6, zorder=2)
-                ax.plot(mu, yp, marker=m, ms=4.2 if a == "rgate10" else 3.0, color=c, mec="white" if a == "rgate10" else c, mew=0.3, ls="none", zorder=3)
+                    ax.plot([mu - sd, mu + sd], [yp, yp], color=c, lw=0.8 if big else 0.5, alpha=1 if big else 0.6, zorder=2)
+                ax.plot(mu, yp, marker=m, ms=4.2 if big else 3.0, color=c, mec="white" if big else c, mew=0.3, ls="none", zorder=3)
                 if a == "rgate10" and key == "deletion_gap" and top[ds]["above"]:
-                    ax.annotate("*", xy=(mu, yp), xytext=(8, -3), textcoords="offset points", ha="center", va="center",
-                                fontsize=plt.rcParams["axes.labelsize"] + 1, fontweight="bold")
+                    ax.annotate("*", xy=(mu, yp), xytext=(8, -1), textcoords="offset points", ha="center", va="center",
+                                fontsize=plt.rcParams["axes.labelsize"] + 1, fontweight="bold", color="#c0505b")
         for yv in (0.5, 1.5):
             ax.axhline(yv, color="0.88", lw=0.6, zorder=0)
         ax.set_ylim(-0.5, 2.5)
@@ -318,7 +367,7 @@ def fig_relevance():
         if ax is not first:
             ax.tick_params(labelleft=False)
         ax.set_xlim(*xl)
-        ax.set_xticks({"shapley_spearman": [0, 0.5], "deletion_gap": [0, 10, 20], "stability": [0, 0.5, 1]}[key])
+        ax.set_xticks({"shapley_spearman": [0, 0.5], "deletion_gap": [0, 10, 20, 30], "stability": [0, 0.5, 1]}[key])
         header(ax, label)
         for sp in ("top", "right", "left"):
             ax.spines[sp].set_visible(False)
@@ -330,25 +379,32 @@ def fig_relevance():
     data = {d: cells[cells.date == d].w.to_numpy().tolist() for d in order}
     kit.distribution_plot(axb, data, kind="box")
     axb.set_xlabel("date, ordered by increasing soil-water deficit")
-    axb.set_ylabel("thermal-view\nrelevance weight")
+    axb.set_ylabel("thermal $\\Delta$")
     for sp in ("top", "right"):
         axb.spines[sp].set_visible(False)
     for patch in axb.patches:
         patch.set_facecolor("0.82")
-    header(axb, f"forage grasses, genotype-level. Page's trend test: p = {sci(page['p_one_sided'])} ({page['n_genotypes']} genotypes);\n"
+    header(axb, f"Forage, genotype-level. Page's trend test: p = {sci(page['p_one_sided'])} ({page['n_genotypes']} genotypes);\n"
                 f"mixed-model slope {mm['estimate']:.3f} per date, 95% CI [{mm['ci_low']:.3f}, {mm['ci_high']:.3f}]")
     axl = fig.add_subplot(gs[2, :])
     axl.axis("off")
-    handles = [mk(a, ms=4.2 if a == "rgate10" else 3.4) for a in REL4] + [Line2D([], [], marker=r"$*$", color="black", ls="none", ms=6)]
-    labels = [NAME[a] for a in REL4] + ["deletion gap above TMC, QMF, PDF (p < 0.05)"]
+    handles = [mk("rgate10" if a == "fw" else a, ms=4.2 if a == "loo" else 3.4) for a in RELARMS]
+    handles[RELARMS.index("fw")].set_marker("P")
+    handles[RELARMS.index("fw")].set_color("#7a1a1e")
+    handles[RELARMS.index("fw")].set_markerfacecolor("#7a1a1e")
+    handles[RELARMS.index("rgate10")].set_color("#e8a0a3")
+    handles[RELARMS.index("rgate10")].set_markerfacecolor("#e8a0a3")
+    handles += [Line2D([], [], marker=r"$*$", color="#c0505b", ls="none", ms=6)]
+    labels = [REL_LABEL[a] for a in RELARMS] + ["relevance-weight gap above TMC, QMF, PDF (p < 0.05)"]
     axl.legend(handles, labels, loc="upper center", frameon=False, handletextpad=0.3, borderpad=0.0, bbox_to_anchor=(0.4, 1.0),
-               labelspacing=0.35, ncol=3, columnspacing=0.9)
+               labelspacing=0.35, ncol=2, columnspacing=0.9)
     axl.annotate("top: bars ±1 SD over 25 pairs; stability has one value per arm", xy=(0.4, -0.55), xycoords="axes fraction",
                  ha="center", va="top", fontsize=plt.rcParams["xtick.labelsize"])
     save(fig, "rd-relevance-v5", W_TXT,
          "results_real/main_metrics.csv, results_real/REPORT_rgate10.md, results_real_v4/main_metrics.csv (top); "
-         "results_real_v5/e_r1/fig_r1_cells.csv, results_real_v5/e_r1/mixed_model.json, results_real_v5/e_r1/summary.json (bottom)",
-         "restructure/poc/results_real_v5/e_r1/summary.json")
+         "results_real_v5/e_r3/table_r3a.csv (leave-one-out arm, top); results_real_v5/e_r2/table_r2a.csv (fusion weight, top); "
+         "results_real_v5/e_r1_loo/run/fig_r1_cells.csv, results_real_v5/e_r1_loo/run/mixed_model.json, results_real_v5/e_r1_loo/run/summary.json (bottom)",
+         "restructure/poc/results_real_v5/e_r1_loo/run/summary.json")
 
 
 # ------------------------------------------------------------------------------------------------ 4. rd-ablation
@@ -382,7 +438,7 @@ def fig_ablation():
             ax.errorbar(gi + offs[i], r["mean"], yerr=r["std"], color=c, lw=0.7, capsize=1.5, capthick=0.6, fmt="none", zorder=2)
             ax.plot(gi + offs[i], r["mean"], marker=m, ms=4.4 if a == "rgate10" else 3.4, color=c, mec="white" if a == "rgate10" else c, mew=0.3,
                     ls="none", zorder=3)
-    ax.set_xticks(range(3), ["CIMMYT", "Forage", "WBMD"])
+    ax.set_xticks(range(3), [DSK[ds] for ds in DS])
     ax.set_xlim(-0.5, 2.5)
     ax.set_ylabel("balanced accuracy (%)")
     for sp in ("top", "right"):
@@ -426,7 +482,7 @@ def fig_reliability():
     plt.rcParams.update({"boxplot.flierprops.marker": ".", "boxplot.flierprops.markersize": 1.2, "boxplot.flierprops.markeredgewidth": 0.0,
                          "boxplot.medianprops.color": "black"})
     fig, axes = plt.subplots(3, 2, sharex=True, gridspec_kw={"hspace": 0.16, "wspace": 0.42, "left": 0.2, "right": 0.99, "top": 0.93, "bottom": 0.17})
-    slugs = [("forage-grasses-drought", "Forage"), ("wheat-breeding-multimodal", "Wheat\nmultimodal"), ("cimmyt-wheat-genomics-phenomics", "CIMMYT")]
+    slugs = [("forage-grasses-drought", "Forage"), ("wheat-breeding-multimodal", "WBMD"), ("cimmyt-wheat-genomics-phenomics", "CIMMYT")]
     n_below = {}
     for r, (slug, name) in enumerate(slugs):
         for c, arm in enumerate(("rgate10", "tmc")):
@@ -449,15 +505,14 @@ def fig_reliability():
             for sp in ("top", "right"):
                 ax.spines[sp].set_visible(False)
             if r == 0:
-                header(ax, "RGMVF reliability score" if c == 0 else "TMC belief", y=1.03)
+                header(ax, "RGMVF (ours) score" if c == 0 else "TMC belief", y=1.03)
     for ax in axes[-1]:
         ax.tick_params(axis="x", labelrotation=45)
         for t in ax.get_xticklabels():
             t.set_ha("right")
             t.set_rotation_mode("anchor")
-    fig.text(0.5, 0.0, f"Dashed: floor {MINUS}{int(-floor)}, the score of an all-zero view.\n"
-             f"Axis linear in [{MINUS}5, 5], logarithmic beyond.",
-             ha="center", va="bottom", fontsize=plt.rcParams["xtick.labelsize"])
+    text_under_axes(fig, list(axes[-1]), f"Dashed: floor {MINUS}{int(-floor)}, the score of an all-zero view.\n"
+                    f"Axis linear in [{MINUS}5, 5], logarithmic beyond.", gap=0.02)
     save(fig, "rd-view-reliability-col", W_COL, "results_illus_v03/<dataset>|rgate10|<fold>.npz and <dataset>|tmc|<fold>.npz (rel, mask)",
          "restructure/poc/models.py (MISSING_PENALTY)")
 
@@ -548,7 +603,7 @@ def fig_shift():
     ax.tick_params(axis="y", length=0, pad=2)
     ax.set_ylim(-0.5, len(order) - 0.2)
     ax.set_xlim(-22, 22)
-    ax.set_xlabel("RGMVF minus best other arm, balanced accuracy (points)")
+    ax.set_xlabel("balanced-accuracy difference (points)")
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
     summary = {ds: {k: (float(v) if not isinstance(v, str) else v) for k, v in r.items()} for ds, r in rows.items()}

@@ -1,0 +1,31 @@
+{
+ "status": "fitted",
+ "formula": "thermal_relevance ~ date_order + C(predicted_class) + (1 | genotype)",
+ "method": "REML, random intercept (e_r1.random_intercept_reml)",
+ "date_order": {
+  "estimate": 0.028101613721018954,
+  "se": 0.0011604396460413704,
+  "ci_low": 0.025827193808545458,
+  "ci_high": 0.03037603363349245,
+  "z": 24.216350946714478,
+  "p_two_sided": 1.4965058732217874e-129
+ },
+ "predicted_class": {
+  "wald_chi2": 1192.952973248432,
+  "df": 2,
+  "p": 8.985728119994132e-260,
+  "coefficients": {
+   "class 1 - class 0": 0.024857207495366344,
+   "class 2 - class 0": 0.08616684774612918
+  }
+ },
+ "s2_genotype": 0.00014384678668887956,
+ "s2_residual": 0.00221373995926621,
+ "n_rows": 3174,
+ "n_genotypes": 390,
+ "classes": [
+  0,
+  1,
+  2
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "leave-one-out": {
+  "per_date_mean_over_genotypes": [
+   0.01983129345881611,
+   0.02365897511392752,
+   0.042335271550517556
+  ],
+  "rise_0_1": {
+   "share": 0.5248041775456919,
+   "wilcoxon_p": 0.12820326345158736,
+   "n_genotypes": 383
+  },
+  "rise_1_2": {
+   "share": 0.6538461538461539,
+   "wilcoxon_p": 6.33018263131735e-14,
+   "n_genotypes": 390
+  },
+  "per_class_date": [
+   {
+    "pred": 0,
+    "date_order": 1,
+    "mean": -0.008203730100372229,
+    "plants": 168
+   },
+   {
+    "pred": 0,
+    "date_order": 2,
+    "mean": -0.024203058311309762,
+    "plants": 156
+   },
+   {
+    "pred": 1,
+    "date_order": 0,
+    "mean": 0.00656652230592001,
+    "plants": 21
+   },
+   {
+    "pred": 1,
+    "date_order": 1,
+    "mean": 0.003547926689016408,
+    "plants": 435
+   },
+   {
+    "pred": 1,
+    "date_order": 2,
+    "mean": 0.011807125363393352,
+    "plants": 494
+   },
+   {
+    "pred": 2,
+    "date_order": 0,
+    "mean": 0.02173191415526363,
+    "plants": 879
+   },
+   {
+    "pred": 2,
+    "date_order": 1,
+    "mean": 0.0506791589573055,
+    "plants": 509
+   },
+   {
+    "pred": 2,
+    "date_order": 2,
+    "mean": 0.09229838828014181,
+    "plants": 512
+   }
+  ]
+ },
+ "relevance weight": {
+  "per_date_mean_over_genotypes": [
+   1.0043396764458379,
+   1.002695531050205,
+   1.158740207545945
+  ],
+  "rise_0_1": {
+   "share": 0.4516971279373368,
+   "wilcoxon_p": 0.2864395304891715,
+   "n_genotypes": 383
+  },
+  "rise_1_2": {
+   "share": 0.6128205128205129,
+   "wilcoxon_p": 4.1532708698162256e-10,
+   "n_genotypes": 390
+  },
+  "per_class_date": [
+   {
+    "pred": 0,
+    "date_order": 1,
+    "mean": 0.7695473759058153,
+    "plants": 168
+   },
+   {
+    "pred": 0,
+    "date_order": 2,
+    "mean": 0.6308072784667811,
+    "plants": 156
+   },
+   {
+    "pred": 1,
+    "date_order": 0,
+    "mean": 0.6855434522742316,
+    "plants": 21
+   },
+   {
+    "pred": 1,
+    "date_order": 1,
+    "mean": 0.769454029499628,
+    "plants": 435
+   },
+   {
+    "pred": 1,
+    "date_order": 2,
+    "mean": 0.7710403656436183,
+    "plants": 494
+   },
+   {
+    "pred": 2,
+    "date_order": 0,
+    "mean": 1.0253483905958114,
+    "plants": 879
+   },
+   {
+    "pred": 2,
+    "date_order": 1,
+    "mean": 1.2730123681175451,
+    "plants": 509
+   },
+   {
+    "pred": 2,
+    "date_order": 2,
+    "mean": 1.6963273842236959,
+    "plants": 512
+   }
+  ]
+ }
+}

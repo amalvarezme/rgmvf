@@ -1,0 +1,18 @@
+{
+ "primary_condition": "partial50_1",
+ "blind_spot_confirmed": [
+  "forage-grasses-drought",
+  "wheat-breeding-multimodal",
+  "cimmyt-wheat-genomics-phenomics"
+ ],
+ "accuracy_drop": [
+  "wheat-breeding-multimodal",
+  "cimmyt-wheat-genomics-phenomics"
+ ],
+ "two_sided_gain": [
+  "forage-grasses-drought",
+  "wheat-breeding-multimodal",
+  "cimmyt-wheat-genomics-phenomics"
+ ],
+ "two_sided_helps": true
+}

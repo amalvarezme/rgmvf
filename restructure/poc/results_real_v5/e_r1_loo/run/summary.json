@@ -1,0 +1,34 @@
+{
+ "experiment": "E-R1",
+ "seeds": [
+  42,
+  123,
+  456,
+  789,
+  1024
+ ],
+ "sources": {
+  "1024": "results_real_v5/e_r1_loo/forage_loo.npz",
+  "123": "results_real_v5/e_r1_loo/forage_loo.npz",
+  "42": "results_real_v5/e_r1_loo/forage_loo.npz",
+  "456": "results_real_v5/e_r1_loo/forage_loo.npz",
+  "789": "results_real_v5/e_r1_loo/forage_loo.npz"
+ },
+ "rows_total": 3489,
+ "rows_thermal_missing": 315,
+ "rows_used": 3174,
+ "predicted_class_stored": true,
+ "page": {
+  "L": 4809.0,
+  "p_one_sided": 7.019435223335548e-15,
+  "method": "asymptotic",
+  "n_genotypes": 383
+ },
+ "jonckheere": {
+  "z": 9.86756330918033,
+  "p_one_sided": 2.8772754809663406e-23,
+  "cells": 821,
+  "n_genotypes": 390
+ },
+ "mixed_model_status": "fitted"
+}

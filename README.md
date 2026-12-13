@@ -20,7 +20,11 @@ its views. In the code the proposed arm is `rgate10` (`restructure/poc/models.py
 | `restructure/poc/illus.py`, `*_plots.py` | Illustrative run and the paper's figures |
 | `restructure/poc/tests/` | Invariant tests (pytest) |
 | `restructure/poc/e_a1_report.py`, `e_d1.py`, `e_r1.py`, `e_r2.py`, `e_s1.py`, `v5_plots.py` | Ablation (E-A1), fair detection (E-D1), external relevance check (E-R1), relevance-channel ablation (E-R2), per-dataset ranking (E-S1) and the final figures |
-| `restructure/poc/results_real_v5/` | Result tables and significance tests of E-A1, E-D1, E-R1, E-R2 and E-S1 |
+| `restructure/poc/e_r3.py`, `e_r3_fusion.py`, `e_r1_loo.py`, `e_r1_closer.py` | Leave-one-out score against the relevance weight, the fusion weight and the head log-probability (E-R3), and E-R1 read on the leave-one-out score; both added after the declared experiments |
+| `restructure/poc/solver_check.py`, `solver_cycle.py`, `settled_time.py`, `shapley_time.py` | Convergence of the relevance solver and wall time of the rankings and of exact Shapley values (`results_solver/`) |
+| `restructure/poc/partial.py` | Partially missing views, E-P1 (`results_partial/`) |
+| `restructure/poc/identifiability.py` | Numerical check of Proposition 1 |
+| `restructure/poc/results_real_v5/` | Result tables and significance tests of E-A1, E-D1, E-R1, E-R2, E-R3 and E-S1 |
 | `restructure/poc/results_real_v4/` | Results of `rgate10` on the real data, overall ranking (`RANKING.md`) |
 | `restructure/poc/results_real/` | Results of the other arms on the real data |
 | `restructure/poc/results_synth_s20/` | Graded synthetic set, 20 seeds (`GRADED_TESTS.md`) |
